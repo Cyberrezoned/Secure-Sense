@@ -7,8 +7,9 @@ import { ArrowRight } from 'lucide-react';
 import { COMPANY_DESCRIPTION } from '@/lib/company';
 import { CALL_HREF } from '@/lib/contact';
 import { pageMetadata } from '@/lib/page-metadata';
+import { JsonLd, breadcrumbs } from '@/components/json-ld';
 
-export const metadata = pageMetadata('Company', COMPANY_DESCRIPTION, '/company');
+export const metadata = pageMetadata('About the Company', 'SuleZeen is a Lagos technology company working on agricultural trade records, security services, tech education and the ZeenTheCyber community.', '/company');
 
 const practices = [
   {
@@ -42,7 +43,7 @@ const brands = [
   {
     name: 'SuleZeen Studio',
     role: 'Creative and learning studio',
-    description: 'Content creation, social media management, AI-assisted workflows, monetization education, and cybersecurity and AI awareness for people building online.',
+    description: 'Training in cybersecurity, cloud engineering, software development and AI development, plus content creation, social media management and monetization education.',
     href: '/studio',
   },
 ];
@@ -50,13 +51,14 @@ const brands = [
 export default function CompanyPage() {
   return (
     <>
+      <JsonLd data={{ '@context': 'https://schema.org', '@graph': [breadcrumbs({ name: 'Company', path: '/company' })] }} />
       <section className="shell editorial-section">
         <p className="section-index">Company / Nigeria</p>
         <div className="mt-10 grid gap-10 lg:grid-cols-[1.2fr_1fr] lg:items-end lg:gap-20">
           <h1 className="editorial-title">SuleZeen.</h1>
           <p className="max-w-xl text-xl leading-relaxed text-muted-foreground md:text-2xl">{COMPANY_DESCRIPTION}</p>
         </div>
-        <p className="mt-12 border-t border-hairline pt-6 text-sm text-muted-foreground">See where it is. Know it arrived.</p>
+        <p className="mt-12 flex flex-wrap items-baseline justify-between gap-4 border-t border-hairline pt-6 text-sm text-muted-foreground">See where it is. Know it arrived.<Link href="/investors" className="text-link">Company bio for investors<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link></p>
       </section>
 
       <DeliveryAchievements />

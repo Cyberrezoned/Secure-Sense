@@ -1,4 +1,3 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, BookOpen, FileSearch, GraduationCap, Sparkles } from 'lucide-react';
 
@@ -8,7 +7,7 @@ import { SectionHeading } from '@/components/company/section-heading';
 import { ContentAnalysis } from '@/components/community/content-analysis';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { articles, formatArticleDate } from '@/lib/articles';
 import { emailHref } from '@/lib/contact';
 import { pageMetadata } from '@/lib/page-metadata';
 
@@ -18,11 +17,6 @@ export const metadata = pageMetadata(
   '/community'
 );
 
-const recentPosts = [
-  { id: 1, title: 'Understanding Zero-Day Vulnerabilities', author: 'SuleZeen Research', date: 'July 15, 2024', imageId: 'community-blog-1' },
-  { id: 2, title: 'A Guide to Phishing Attack Prevention', author: 'SuleZeen Research', date: 'July 12, 2024', imageId: 'community-blog-2' },
-];
-
 const resourceTracks = [
   {
     title: 'Threat intelligence',
@@ -31,7 +25,7 @@ const resourceTracks = [
   },
   {
     title: 'Learning and enablement',
-    copy: 'Material for analysts, engineers, founders, and trainees who need security knowledge organized by function.',
+    copy: 'Material for analysts, engineers, founders and people starting out.',
     icon: GraduationCap,
   },
   {
@@ -51,23 +45,18 @@ export default function CommunityPage() {
         actions={
           <Button asChild size="lg">
             <Link href="#analysis">
-              Try AI Analysis
+              Analyse an article
               <ArrowRight className="h-4 w-4" />
             </Link>
           </Button>
         }
-        stats={[
-          { value: 'Threat research', label: 'Curated by topic and trend' },
-          { value: 'AI moderation', label: 'Structured content review' },
-          { value: 'Learning hub', label: 'Resources for teams and trainees' },
-        ]}
       />
 
       <section className="shell py-20 md:py-24">
         <SectionHeading
-          eyebrow="Resource Tracks"
-          title="Organized around how people actually learn and browse."
-          description="Browse security reading, plan your learning and review advisory text with the article analysis tool."
+          eyebrow="What you will find"
+          title="Read, learn and check."
+          description="Threat explainers, learning material and an article analysis tool."
         />
         <div data-stagger className="mt-10 grid gap-5 md:grid-cols-3">
           {resourceTracks.map((track) => {
@@ -88,7 +77,7 @@ export default function CommunityPage() {
 
       <section id="analysis" className="shell pb-20 md:pb-24">
         <SectionHeading
-          eyebrow="AI Analysis"
+          eyebrow="Article analysis"
           title="Review a security article with a summary and suggested tags."
           description="Paste the source text for analysis, then check the generated summary and categories against the original before using them."
         />
@@ -97,12 +86,12 @@ export default function CommunityPage() {
             <div className="flex h-12 w-12 items-center justify-center rounded-md border border-primary/20 bg-primary/10 text-primary">
               <FileSearch className="h-5 w-5" />
             </div>
-            <h3 className="mt-6 font-headline text-2xl font-semibold text-foreground">Why this matters</h3>
+            <h3 className="mt-6 font-headline text-2xl font-semibold text-foreground">Before you rely on it</h3>
             <div className="mt-4 space-y-3">
               {[
-                'Review the content assessment alongside the original source.',
-                'Turn long-form articles into faster summaries for research teams and learners.',
-                'Use suggested categories and tags to organise your research.',
+                'The text you submit is sent to Google’s Gemini API. Do not paste confidential or personal information.',
+                'A summary can be wrong or leave things out. Check it against the original.',
+                'Treat suggested tags and the content review as a starting point, not a verdict.',
               ].map((item) => (
                 <div key={item} className="flex items-start gap-3">
                   <div className="mt-1 h-2.5 w-2.5 rounded-full bg-primary" />
@@ -117,55 +106,43 @@ export default function CommunityPage() {
 
       <section className="shell pb-20 md:pb-24">
         <SectionHeading
-          eyebrow="Security reading"
-          title="Research, explainers, and strategic security reading."
-          description="Read about zero-day vulnerabilities and the warning signs of phishing."
+          eyebrow="Articles"
+          title="Two guides to start with."
+          description="Zero-day vulnerabilities and phishing, with steps you can take."
         />
         <div data-stagger className="mt-10 grid gap-6 md:grid-cols-2">
-          {recentPosts.map((post) => {
-            const image = PlaceHolderImages.find((entry) => entry.id === post.imageId);
-
-            return (
-              <Card key={post.id} className="overflow-hidden rounded-lg border-hairline bg-card/75">
-                {image ? (
-                  <Image
-                    src={image.imageUrl}
-                    alt={image.description}
-                    width={640}
-                    height={360}
-                    className="aspect-[16/9] w-full object-cover"
-                  />
-                ) : null}
-                <CardHeader>
-                  <CardTitle className="font-headline text-2xl">{post.title}</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-sm text-muted-foreground">
-                    By {post.author} on {post.date}
-                  </p>
-                </CardContent>
-                <CardFooter>
-                  <Button asChild variant="ghost" className="px-0 text-primary hover:bg-transparent">
-                    <Link href={`/community/blog/${post.id}`}>
-                      Read Article
-                      <ArrowRight className="h-4 w-4" />
-                    </Link>
-                  </Button>
-                </CardFooter>
-              </Card>
-            );
-          })}
+          {articles.map((article) => (
+            <Card key={article.slug} className="rounded-lg border-hairline bg-card/75">
+              <CardHeader>
+                <CardTitle className="font-headline text-2xl">{article.title}</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-sm leading-7 text-muted-foreground">{article.summary}</p>
+                <p className="mt-3 text-xs text-muted-foreground">
+                  {article.author}, updated <time dateTime={article.updated}>{formatArticleDate(article.updated)}</time>
+                </p>
+              </CardContent>
+              <CardFooter>
+                <Button asChild variant="ghost" className="px-0 text-primary hover:bg-transparent">
+                  <Link href={`/community/blog/${article.slug}`}>
+                    Read<span className="sr-only">: {article.title}</span>
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                </Button>
+              </CardFooter>
+            </Card>
+          ))}
         </div>
       </section>
 
       <div className="shell pb-20 md:pb-24">
         <CtaBanner
           title="Need this research applied to your own environment?"
-          description="Research only pays off once it changes what you defend and in what order. Bring us your estate and we will map it."
+          description="Tell us what you run and what worries you, and we will scope the work with you."
           primaryHref={emailHref('Research and security program enquiry')}
-          primaryLabel="Discuss a Program"
+          primaryLabel="Discuss a programme"
           secondaryHref="/platform"
-          secondaryLabel="View the Platform"
+          secondaryLabel="See the security tools"
         />
       </div>
     </>

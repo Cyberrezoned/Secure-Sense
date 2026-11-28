@@ -767,3 +767,10 @@ details[open] > :not(summary) {
   --accent: 77 77% 65%; --accent-foreground: 162 33% 12%;
   --border: 162 20% 26%; --hairline: 162 20% 20%; --input: 162 15% 45%; --ring: 77 77% 65%;
 }
+
+/* A printed record of completion is just the certificate. */
+@media print {
+  body:has(.certificate) :is(header, footer, nav) {
+    display: none !important;
+  }
+}

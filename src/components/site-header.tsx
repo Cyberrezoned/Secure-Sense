@@ -24,6 +24,7 @@ const companyNavItems = [
   { href: '/supply-chain', label: 'Supply Chain' },
   { href: cybersecurityCommunity.href, label: cybersecurityCommunity.name },
   { href: '/studio', label: 'Studio' },
+  { href: '/learn', label: 'Courses' },
   { href: '/company', label: 'Company' },
 ];
 

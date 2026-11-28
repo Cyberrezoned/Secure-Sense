@@ -1,5 +1,28 @@
 import type {NextConfig} from 'next';
 
+// Applied to production builds only: the development server needs eval.
+// Inline scripts are allowed because Next, the theme script and the structured
+// data are inline; a nonce policy would force every page to render per request.
+// Images allow any https origin because news images come from publishers.
+// Course accounts talk to your Supabase project from the browser.
+const supabaseOrigin = process.env.NEXT_PUBLIC_SUPABASE_URL
+  ? ` ${new URL(process.env.NEXT_PUBLIC_SUPABASE_URL).origin}`
+  : '';
+
+const contentSecurityPolicy = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob: https:",
+  "font-src 'self' data:",
+  `connect-src 'self' https://va.vercel-scripts.com https://vitals.vercel-insights.com${supabaseOrigin}`,
+  "worker-src 'self' blob:",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'none'",
+].join('; ');
+
 const nextConfig: NextConfig = {
   // Do not re-enable `typescript.ignoreBuildErrors`. It was on, and it hid the
   // Next 16 change that made route `params` a Promise — every blog article
@@ -10,6 +33,7 @@ const nextConfig: NextConfig = {
       {
         source: '/(.*)',
         headers: [
+          ...(process.env.NODE_ENV === 'production' ? [{ key: 'Content-Security-Policy', value: contentSecurityPolicy }] : []),
           { key: 'X-Content-Type-Options', value: 'nosniff' },
           { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
           { key: 'X-Frame-Options', value: 'DENY' },
@@ -30,28 +54,6 @@ const nextConfig: NextConfig = {
         statusCode: 301,
       },
     ];
-  },
-  images: {
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: 'placehold.co',
-        port: '',
-        pathname: '/**',
-      },
-      {
-        protocol: 'https',
-        hostname: 'images.unsplash.com',
-        port: '',
-        pathname: '/**',
-      },
-      {
-        protocol: 'https',
-        hostname: 'picsum.photos',
-        port: '',
-        pathname: '/**',
-      },
-    ],
   },
 };
 

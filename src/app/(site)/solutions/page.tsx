@@ -71,33 +71,28 @@ export default function SolutionsPage() {
     <>
       <PageHero
         eyebrow="Industry Solutions"
-        title="Security posture looks different in every environment"
+        title="Security work shaped by your sector."
         description="SuleZeen tailors cybersecurity services to regulated sectors, growing product teams, and complex operational environments."
         actions={
           <>
             <Button asChild size="lg">
               <Link href={emailHref('Industry security enquiry')}>
-                Discuss Your Environment
+                Discuss your environment
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </Button>
             <Button asChild variant="outline" size="lg">
-              <Link href="/cybersecurity">Review Services</Link>
+              <Link href="/cybersecurity">Review services</Link>
             </Button>
           </>
         }
-        stats={[
-          { value: 'Regulated', label: 'Framework-heavy environments' },
-          { value: 'Product-led', label: 'Cloud and application risk' },
-          { value: 'Operational', label: 'Resilience-driven sectors' },
-        ]}
       />
 
       <section className="shell py-20 md:py-24">
         <SectionHeading
-          eyebrow="Sector Pages"
-          title="Built around business context, not just tooling."
-          description="Each industry card speaks to the pressure points that actually shape cybersecurity buying decisions."
+          eyebrow="Sectors"
+          title="Where we work."
+          description="Each sector brings its own regulations, data and operating limits."
         />
         <div data-stagger className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
           {sectors.map((sector) => {
@@ -118,9 +113,9 @@ export default function SolutionsPage() {
 
       <section className="shell pb-20 md:pb-24">
         <SectionHeading
-          eyebrow="Common Scenarios"
-          title="Different teams come in with different urgency."
-          description="These scenarios create a cleaner path from business problem to service, platform, and engagement route."
+          eyebrow="Common situations"
+          title="What usually brings teams to us."
+          description="Four starting points and the work each one involves."
         />
         <div data-stagger="fade" className="mt-10 grid gap-5 md:grid-cols-2">
           {scenarioCards.map((scenario) => (
@@ -141,12 +136,12 @@ export default function SolutionsPage() {
 
       <div className="shell pb-20 md:pb-24">
         <CtaBanner
-          title="Need a sector-specific security program rather than a generic package?"
-          description="Email us about your business environment, regulatory pressure, and the service mix your organization needs."
+          title="Tell us about your environment."
+          description="Share your sector, the obligations you work under and the help you need."
           primaryHref={emailHref('Industry security enquiry')}
-          primaryLabel="Scope by Industry"
+          primaryLabel="Email us"
           secondaryHref="/platform"
-          secondaryLabel="See the Platform"
+          secondaryLabel="See the security tools"
         />
       </div>
     </>

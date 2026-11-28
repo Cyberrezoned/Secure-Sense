@@ -71,6 +71,13 @@ export const metadata: Metadata = {
   },
   twitter: { card: 'summary_large_image', title: COMPANY_TITLE, description: COMPANY_DESCRIPTION, images: [SOCIAL_IMAGE] },
   robots: { index: true, follow: true },
+  // Search Console and Bing ownership checks, filled in from the environment.
+  verification: {
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined,
+    other: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION
+      ? { 'msvalidate.01': process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION }
+      : {},
+  },
 };
 
 export const viewport: Viewport = {

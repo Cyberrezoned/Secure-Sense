@@ -9,12 +9,12 @@ import { COMPANY_DESCRIPTION, practices, SULEZEEN_MVP_URL } from '@/lib/company'
 import { CALL_HREF } from '@/lib/contact';
 import { pageMetadata } from '@/lib/page-metadata';
 
-export const metadata = pageMetadata('Dispatch, Tracking and Verified Handover', COMPANY_DESCRIPTION, '/');
+export const metadata = pageMetadata('Dispatch, Tracking and Verified Handover', 'Dispatch vehicles, track produce in transit and confirm handover with the buyer. Built in Nigeria for agricultural marketplaces.', '/');
 
 const destinations = [
   { ...practices[0], icon: Layers3 },
   { ...practices[1], icon: ShieldCheck },
-  { name: 'Creative Studio', href: '/studio', summary: 'Creator learning paths, channel planning, and content production.', icon: Clapperboard },
+  { name: 'Creative Studio', href: '/studio', summary: 'Tech training, creator learning paths, and content production.', icon: Clapperboard },
 ];
 
 export default function HomePage() {
@@ -89,7 +89,7 @@ export default function HomePage() {
 
       <section className="shell editorial-section">
         <div className="grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-24">
-          <div data-reveal><p className="section-index">02 / SuleZeen Creative Studio</p><h2 className="mt-6 text-4xl font-medium leading-[1.08] tracking-tight sm:text-5xl">Learn to create.<br />Build a channel.<br />Learn to earn.</h2><p className="mt-6 max-w-lg text-base leading-8 text-muted-foreground">A creative studio helping young people and emerging creators learn practical skills, build channels, and explore earning online. Discover content services, social media management, digital products, brand partnerships, and channel revenue, alongside AI and online awareness.</p><Link href="/studio" className="text-link mt-8">Explore the Creative Studio<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link></div>
+          <div data-reveal><p className="section-index">02 / SuleZeen Creative Studio</p><h2 className="mt-6 text-4xl font-medium leading-[1.08] tracking-tight sm:text-5xl">Learn to create.<br />Build a channel.<br />Learn to earn.</h2><p className="mt-6 max-w-lg text-base leading-8 text-muted-foreground">Train in cybersecurity, cloud engineering, software development or AI development. Or learn content creation, social media management, digital products and channel revenue, with AI and online awareness throughout.</p><Link href="/studio" className="text-link mt-8">Explore the Creative Studio<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link></div>
           <div data-reveal data-reveal-delay="2" className="studio-sheet">
             <div className="flex justify-between gap-4 border-b border-primary/30 pb-5"><p className="section-index">Inside the Studio / The remix desk</p><span className="font-code text-xs text-primary">001</span></div>
             <p className="mt-10 text-xs uppercase tracking-widest text-muted-foreground">An idea becomes a content plan</p>

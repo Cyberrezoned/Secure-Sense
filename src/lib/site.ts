@@ -24,3 +24,9 @@ export const SOCIAL_IMAGE = {
   height: 630,
   alt: 'SuleZeen — See where it is. Know it arrived.',
 };
+
+/** Public social profiles, set per environment as comma-separated https URLs. */
+export const SOCIAL_PROFILES = (process.env.NEXT_PUBLIC_SOCIAL_LINKS ?? '')
+  .split(',')
+  .map(value => value.trim())
+  .filter(value => value.startsWith('https://'));

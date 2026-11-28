@@ -257,3 +257,18 @@
 .worksheetResult .primaryLink { border: 1px solid #697f68; color: var(--studio-accent); font-size: 12px; }
 @media (max-width: 900px) { .earnChoices button { padding: 18px 35px 18px 18px; } .earnChoices button > strong { font-size: 17px; } .earnFacts, .earnSteps, .earnHeadline { padding: 25px; gap: 23px; } .earnSteps aside { padding-left: 23px; } .sprintBody, .offerWorksheet { padding: 25px; gap: 25px; } .sprintButtons button > span { font-size: 9px; } .sprintButtons button > strong { font-size: 13px; } }
 @media (max-width: 640px) { .creatorManifesto > div { grid-template-columns: 1fr; gap: 18px; } .creatorManifesto a { grid-column: 1; } .heroActions { gap: 0 20px; } .heroActions .textCta { margin-top: 15px; } .earnChoices { grid-template-columns: 1fr 1fr; } .earnChoices button { min-height: 130px; } .earnChoices button .kicker { font-size: 8px; } .earnChoices button > strong { font-size: 16px; } .earnHeadline, .earnFacts, .earnSteps, .sprintBody, .offerWorksheet { grid-template-columns: 1fr; } .earnHeadline, .earnFacts, .earnSteps { padding: 23px; } .earnFacts { gap: 25px; } .earnSteps aside { padding-left: 0; border-left: 0; border-top: 1px solid hsl(var(--foreground) / .2); padding-top: 24px; } .launchBrief { padding: 23px; } .launchInputs { grid-template-columns: 1fr; } .sprintButtons { grid-template-columns: repeat(3, minmax(0, 1fr)); } .sprintButtons button { padding: 15px 10px; } .sprintBody, .offerWorksheet { padding: 23px; } .worksheetResult { padding: 23px; } .offerWorksheet h3 { font-size: 26px; } }
+/* Tech education tracks: one colour field per track, from the Studio palette. */
+.trackGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 42px; }
+.track { display: flex; flex-direction: column; min-width: 0; border: 1px solid hsl(var(--foreground) / .3); background: hsl(var(--background)); scroll-margin-top: 7rem; }
+.trackHead { padding: 28px 30px; background: var(--studio-accent); color: var(--studio-ink); }
+.track:nth-child(2) .trackHead { background: var(--studio-lilac); }
+.track:nth-child(3) .trackHead { background: var(--studio-peach); }
+.track:nth-child(4) .trackHead { background: var(--studio-ink); color: var(--studio-paper); }
+.studio .trackHead h3 { margin-top: 14px; color: inherit; font-size: clamp(1.6rem, 2.6vw, 2.2rem); font-weight: 500; letter-spacing: -.04em; line-height: 1.12; }
+.trackHead p { margin-top: 12px; max-width: 440px; font-size: 14px; line-height: 1.8; }
+.trackTopics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 18px; align-content: start; flex: 1; padding: 14px 30px; font-size: 13px; line-height: 1.6; }
+.trackTopics li { padding-block: 10px; border-bottom: 1px solid hsl(var(--foreground) / .12); }
+.trackFoot { padding: 4px 30px 26px; }
+.trackFoot .output { margin-top: 8px; margin-bottom: 18px; }
+@media (max-width: 900px) { .trackGrid { grid-template-columns: 1fr; } }
+@media (max-width: 480px) { .trackHead, .trackFoot { padding-inline: 21px; } .trackTopics { grid-template-columns: 1fr; padding-inline: 21px; } }

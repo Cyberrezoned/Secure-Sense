@@ -8,8 +8,12 @@ import { z } from 'zod';
 import PricingRequestEmail from '@/emails/PricingRequestEmail';
 import sendResendEmail from '@/lib/resend';
 import { CONTACT_EMAIL } from '@/lib/contact';
+import { allowRequest } from '@/lib/rate-limit';
 
 export type AnalysisResult = AnalyzeArticleOutput;
+
+const MAX_ANALYSIS_CHARS = 20_000;
+const TEN_MINUTES = 600;
 
 const SENDER_DOMAIN = process.env.RESEND_SENDER_DOMAIN || 'zeenthecyber.online';
 
@@ -21,6 +25,12 @@ export async function analyzeContent(
 
   if (!content || content.length < 50) {
     return { error: 'Please provide at least 50 characters of content to analyze.' };
+  }
+  if (content.length > MAX_ANALYSIS_CHARS) {
+    return { error: `Please keep the text under ${MAX_ANALYSIS_CHARS.toLocaleString('en-GB')} characters.` };
+  }
+  if (!(await allowRequest('analysis', { max: 5, windowSeconds: TEN_MINUTES }))) {
+    return { error: 'You have run several analyses. Please wait a few minutes and try again.' };
   }
 
   try {
@@ -51,6 +61,12 @@ const pricingRequestSchema = z.object({
 });
 
 export async function requestPricing(_prevState: unknown, formData: FormData) {
+  // A field people cannot see. Only an automated filler completes it, so answer
+  // as if it worked and send nothing.
+  if (formData.get('website')) {
+    return { success: 'Thank you for your request! Our team will be in touch with you shortly.' };
+  }
+
   // Use .getAll to handle multiple checkboxes with the same name
   const services = formData.getAll('services');
   const data = {
@@ -77,6 +93,10 @@ export async function requestPricing(_prevState: unknown, formData: FormData) {
           : 'Please fill out all required fields.',
       fieldErrors,
     };
+  }
+
+  if (!(await allowRequest('enquiry', { max: 5, windowSeconds: TEN_MINUTES }))) {
+    return { error: `Several enquiries were just sent from your connection. Please wait a few minutes or email ${CONTACT_EMAIL}.` };
   }
 
   const requestData = validatedFields.data;

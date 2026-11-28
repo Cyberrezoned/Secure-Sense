@@ -11,10 +11,12 @@ import securityStyles from './cybersecurity.module.css';
 import { WorkflowExplorer } from '@/components/company/workflow-explorer';
 import { cybersecurityCommunity } from '@/lib/company';
 import { pageMetadata } from '@/lib/page-metadata';
+import { JsonLd, breadcrumbs } from '@/components/json-ld';
+import { SITE_URL } from '@/lib/site';
 import { emailHref, GOOGLE_MEET_HREF, SECURITY_REVIEW_EMAIL_HREF, SECURITY_REVIEW_WHATSAPP_HREF } from '@/lib/contact';
 
 export const metadata = pageMetadata(
-  cybersecurityCommunity.name,
+  'Nigerian Cybersecurity Community',
   cybersecurityCommunity.description,
   cybersecurityCommunity.href,
 );
@@ -97,6 +99,19 @@ const industryPractices = [
 export default function CybersecurityPage() {
   return (
     <div className={`${styles.page} ${securityStyles.security}`} data-motion-area="cyber">
+      <JsonLd data={{
+        '@context': 'https://schema.org',
+        '@graph': [
+          breadcrumbs({ name: 'ZeenTheCyber', path: '/cybersecurity' }),
+          ...services.map(service => ({
+            '@type': 'Service' as const,
+            name: service.title,
+            description: service.scope,
+            areaServed: 'NG',
+            provider: { '@id': `${SITE_URL}/#organization` },
+          })),
+        ],
+      }} />
       <section className={`${styles.container} ${styles.hero} ${securityStyles.heroWithMosaic}`} aria-labelledby="security-title">
         <div className={styles.heroCopy}>
           <p className={styles.eyebrow}>Secure today. Stronger tomorrow.</p>

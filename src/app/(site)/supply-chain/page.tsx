@@ -7,9 +7,10 @@ import { Button } from '@/components/ui/button';
 import { practices, SULEZEEN_MVP_URL } from '@/lib/company';
 import { CALL_HREF } from '@/lib/contact';
 import { pageMetadata } from '@/lib/page-metadata';
+import { JsonLd, breadcrumbs } from '@/components/json-ld';
 
 export const metadata = pageMetadata(
-  'Supply Chain',
+  'Agricultural Supply Chain Tracking',
   'Web3-led agricultural trade infrastructure for Nigeria: dispatch, produce tracking, verified handover, and planned on-chain milestones on Base.',
   '/supply-chain',
 );
@@ -40,6 +41,7 @@ const participants = [
 export default function SupplyChainPage() {
   return (
     <div data-motion-area="supply">
+      <JsonLd data={{ '@context': 'https://schema.org', '@graph': [breadcrumbs({ name: 'Supply Chain', path: '/supply-chain' })] }} />
       <section className="border-b border-hairline">
         <div className="shell editorial-section">
           <p className="section-index">Practice 01 / Web3 and Supply Chain</p>

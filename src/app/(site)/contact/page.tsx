@@ -7,11 +7,12 @@ import { RequestQuoteForm } from '@/components/request-a-quote/request-quote-for
 import { Button } from '@/components/ui/button';
 import { pageMetadata } from '@/lib/page-metadata';
 import { studioInterest } from '@/lib/studio-growth';
+import { TECH_INTEREST_PREFIX } from '@/lib/studio-tracks';
 import { CALL_HREF, CONTACT_EMAIL, CONTACT_EMAIL_HREF, GOOGLE_MEET_HREF, WHATSAPP_DISPLAY, WHATSAPP_HREF } from '@/lib/contact';
 
 export const metadata = pageMetadata(
   'Contact',
-  'Speak with SuleZeen about commodity supply-chain infrastructure, security services, or the ZeenTheCyber cybersecurity community.',
+  'Contact SuleZeen in Lagos about supply-chain work, security services, Studio training or the ZeenTheCyber community.',
   '/contact'
 );
 
@@ -25,7 +26,7 @@ const contactCards = [
   },
   {
     title: 'Direct email',
-    description: 'For quick coordination, partnership inquiries, or follow-up on ongoing work.',
+    description: 'For partnership enquiries or follow-up on current work.',
     icon: Mail,
     action: CONTACT_EMAIL_HREF,
     actionLabel: CONTACT_EMAIL,
@@ -62,16 +63,11 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
             </Button>
           </>
         }
-        stats={[
-          { value: 'Email', label: 'Your enquiry, straight to our inbox' },
-          { value: 'WhatsApp', label: 'A direct conversation on your device' },
-          { value: 'Lagos', label: 'Based in Nigeria. Open to conversations everywhere.' },
-        ]}
       />
 
       <section className="shell py-20 md:py-24">
         <SectionHeading
-          eyebrow="Contact Paths"
+          eyebrow="Ways to reach us"
           title="Choose how you want to reach us."
           description="Use your email app, start a WhatsApp conversation or send the details below."
         />
@@ -99,8 +95,8 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
 
       <section id="engagement-form" className="shell scroll-mt-24 pb-20 md:pb-24">
         <SectionHeading
-          eyebrow={securityReview ? 'Security review introduction' : 'Engagement Form'}
-          title={interest ? 'Let’s plan your next step as a creator.' : securityReview ? 'Email us about your security review.' : 'Put your enquiry in our inbox.'}
+          eyebrow={securityReview ? 'Security review introduction' : 'Enquiry form'}
+          title={interest?.startsWith(TECH_INTEREST_PREFIX) ? 'Tell us what you want to learn.' : interest ? 'Let’s plan your next step as a creator.' : securityReview ? 'Email us about your security review.' : 'Put your enquiry in our inbox.'}
           description={interest ? `Your interest: ${interest}. Tell us where you are starting and what you want help with. Your enquiry goes to ${CONTACT_EMAIL}.` : securityReview ? `Tell us what your buyer is asking for, your deadline and any known gaps. Your request goes to ${CONTACT_EMAIL} so we can arrange a free 15-minute introductory conversation.` : `Tell us about your organisation, the community resource, service or partnership you are interested in. This form sends your details to ${CONTACT_EMAIL}.`}
         />
         <div className="mt-10 surface p-6 md:p-8">
@@ -110,12 +106,12 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
 
       <div className="shell pb-20 md:pb-24">
         <CtaBanner
-          title="Want to explore SuleZeen before you submit?"
-          description="Review community resources, security tools or the company story, then return here when you are ready to discuss the next step."
-          primaryHref="/platform"
-          primaryLabel="View Platform"
-          secondaryHref="/company"
-          secondaryLabel="View Company"
+          title="Not ready to write yet?"
+          description="Read about the company or try the security tools first."
+          primaryHref="/company"
+          primaryLabel="About SuleZeen"
+          secondaryHref="/platform"
+          secondaryLabel="Security tools"
         />
       </div>
     </>

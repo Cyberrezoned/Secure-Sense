@@ -2,11 +2,13 @@
 import { CyberText } from '@/components/cybersecurity/cyber-logo';
 
 import { useActionState, useState } from 'react';
+import Link from 'next/link';
 import { useFormStatus } from 'react-dom';
 import { CheckCircle2, Loader2, XCircle } from 'lucide-react';
 
 import { requestPricing } from '@/lib/actions';
 import { CONTACT_EMAIL, emailHref } from '@/lib/contact';
+import { TECH_INTEREST_PREFIX } from '@/lib/studio-tracks';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -14,7 +16,7 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 
 const serviceOptions = [
-  { id: 'studio', label: 'Creative Studio: Content, Social Media and Training' },
+  { id: 'studio', label: 'Studio: Tech Training, Content and Social Media' },
   { id: 'supply-chain', label: 'Commodity Supply-Chain Infrastructure' },
   { id: 'zeenthecyber', label: 'ZeenTheCyber Community Inquiry' },
   { id: 'pentesting', label: 'Penetration Testing and Red Teaming' },
@@ -53,7 +55,8 @@ export function RequestQuoteForm({ studioInterest, securityReview = false }: { s
   const [state, formAction] = useActionState(requestPricing, {} as any);
   const isSecurityReview = securityReview && !studioInterest;
   const subject = isSecurityReview ? 'Security review call request' : studioInterest ? `Studio enquiry: ${studioInterest}` : 'SuleZeen enquiry';
-  const defaultMessage = studioInterest ? `I would like help with: ${studioInterest}.\n\nWhere I am starting:\nWhat I want to create or earn from:\nThe support I need:\nMy time and budget for learning:\n\nPlease share current formats, fees, and availability.` : isSecurityReview ? 'I would like a free 15-minute introductory call about a buyer security review.\n\nWhat the buyer is asking for (questionnaire, penetration test or audit readiness):\nDecision deadline:\nKnown security or evidence gaps:\n\nPlease follow up to arrange a time and discuss the next step.' : '';
+  const techEnquiry = !!studioInterest?.startsWith(TECH_INTEREST_PREFIX);
+  const defaultMessage = techEnquiry ? `I would like to learn: ${studioInterest!.slice(TECH_INTEREST_PREFIX.length)}.\n\nWhat I already know:\nWhat I want to be able to do:\nHours I can give each week:\n\nPlease share current formats, fees, and availability.` : studioInterest ? `I would like help with: ${studioInterest}.\n\nWhere I am starting:\nWhat I want to create or earn from:\nThe support I need:\nMy time and budget for learning:\n\nPlease share current formats, fees, and availability.` : isSecurityReview ? 'I would like a free 15-minute introductory call about a buyer security review.\n\nWhat the buyer is asking for (questionnaire, penetration test or audit readiness):\nDecision deadline:\nKnown security or evidence gaps:\n\nPlease follow up to arrange a time and discuss the next step.' : '';
   const [emailDraftHref, setEmailDraftHref] = useState(() => emailHref(subject, defaultMessage));
 
   function updateEmailDraft(form: HTMLFormElement) {
@@ -84,9 +87,13 @@ export function RequestQuoteForm({ studioInterest, securityReview = false }: { s
 
   return (
     <form action={formAction} onChange={event => updateEmailDraft(event.currentTarget)} className="space-y-8">
+      <div className="absolute -left-[9999px]" aria-hidden="true">
+        <label htmlFor="website">Leave this field empty</label>
+        <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+      </div>
       <div className="grid gap-5 md:grid-cols-2">
         <div className="space-y-2">
-          <Label htmlFor="contactName">Contact Name</Label>
+          <Label htmlFor="contactName">Contact name</Label>
           <Input id="contactName" name="contactName" placeholder="Your full name" className="h-12 rounded-md border-input bg-surface" />
         </div>
         <div className="space-y-2">
@@ -125,7 +132,7 @@ export function RequestQuoteForm({ studioInterest, securityReview = false }: { s
           <select
             id="industry"
             name="industry"
-            defaultValue={studioInterest ? 'Media / Creator Economy' : ''}
+            defaultValue={studioInterest && !techEnquiry ? 'Media / Creator Economy' : ''}
             className="h-12 w-full rounded-md border border-input bg-surface px-4 text-sm text-foreground outline-none ring-offset-background transition focus-visible:ring-2 focus-visible:ring-ring"
           >
             <option value="">Select industry</option>
@@ -140,7 +147,7 @@ export function RequestQuoteForm({ studioInterest, securityReview = false }: { s
 
       <div className="grid gap-5 md:grid-cols-2">
         <div className="space-y-2">
-          <Label htmlFor="timeline">Project Timeline</Label>
+          <Label htmlFor="timeline">Timeline</Label>
           <select
             id="timeline"
             name="timeline"
@@ -156,7 +163,7 @@ export function RequestQuoteForm({ studioInterest, securityReview = false }: { s
           </select>
         </div>
         <div className="space-y-2">
-          <Label htmlFor="message">{isSecurityReview ? 'What is holding up the review?' : 'Program Notes'}</Label>
+          <Label htmlFor="message">{isSecurityReview ? 'What is holding up the review?' : 'Your message'}</Label>
           <Textarea
             id="message"
             name="message"
@@ -169,9 +176,9 @@ export function RequestQuoteForm({ studioInterest, securityReview = false }: { s
       </div>
 
       <fieldset className="space-y-4">
-        <legend className="text-base font-medium text-foreground">Services of Interest</legend>
+        <legend className="text-base font-medium text-foreground">What do you need help with?</legend>
         <p className="mt-1 text-sm text-muted-foreground">
-          Select one or more functions so we can scope the right workflow.
+          Choose at least one.
         </p>
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {serviceOptions.map((service) => (
@@ -184,9 +191,6 @@ export function RequestQuoteForm({ studioInterest, securityReview = false }: { s
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <p className="font-medium text-foreground"><CyberText>{service.label}</CyberText></p>
-                  <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                    Add this scope to the engagement request.
-                  </p>
                 </div>
                 <div className="mt-1 h-4 w-4 rounded-full border border-input bg-background transition-colors duration-150 group-has-[:checked]:border-primary group-has-[:checked]:bg-primary" />
               </div>
@@ -210,6 +214,7 @@ export function RequestQuoteForm({ studioInterest, securityReview = false }: { s
         <p className="max-w-2xl text-sm leading-7 text-muted-foreground">
           Your enquiry goes to <span className="font-medium text-foreground">{CONTACT_EMAIL}</span>.
           {isSecurityReview ? ' We will reply to agree a time for your free 15-minute introductory call. Further work is scoped separately.' : ' We will reply to the email address you provide.'}
+          {' '}See how we handle your details in our <Link href="/privacy" className="underline underline-offset-4">privacy policy</Link>.
         </p>
         <SubmitButton securityReview={isSecurityReview} />
         <p className="w-full text-sm text-muted-foreground">

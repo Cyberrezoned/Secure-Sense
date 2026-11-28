@@ -43,6 +43,8 @@ export function ContentAnalysis() {
             name="content"
             placeholder="Paste your security article text here (min. 50 characters)..."
             rows={8}
+            aria-label="Article text to analyse"
+            maxLength={20000}
             className="bg-background"
           />
           <SubmitButton />

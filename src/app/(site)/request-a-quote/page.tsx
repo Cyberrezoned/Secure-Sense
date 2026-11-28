@@ -32,11 +32,6 @@ export default function RequestQuotePage() {
             </Button>
           </>
         }
-        stats={[
-          { value: 'One form', label: 'Scope several services in a single request' },
-          { value: 'Costed reply', label: 'We respond with an approach and a price' },
-          { value: 'Direct to the team', label: 'Reviewed by the people who deliver the work' },
-        ]}
         aside={
           <div className="space-y-4">
             {[
@@ -46,8 +41,8 @@ export default function RequestQuotePage() {
                 icon: Shield,
               },
               {
-                title: 'Program engagements',
-                description: 'Compliance transformation, managed defense, and security operations maturity programs.',
+                title: 'Ongoing programmes',
+                description: 'Compliance readiness, detection and response, and security operations work.',
                 icon: ClipboardCheck,
               },
             ].map((item) => {
@@ -71,9 +66,9 @@ export default function RequestQuotePage() {
 
       <section className="shell py-20 md:py-24">
         <SectionHeading
-          eyebrow="Engagement Intake"
-          title="Send the details once, then move into technical discovery."
-          description="The form below captures organization context, service mix, and timing so the response can be aligned to the real security problem."
+          eyebrow="Enquiry form"
+          title="Tell us what you need."
+          description="Describe your organisation, the work you have in mind and your timing. We will reply by email."
         />
         <div className="mt-10 surface p-6 md:p-8">
           <RequestQuoteForm />

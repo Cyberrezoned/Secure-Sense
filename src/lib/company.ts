@@ -10,7 +10,7 @@ export const cybersecurityCommunity = {
 } as const;
 
 export const COMPANY_NEXT_CHAPTER =
-  'SuleZeen Studio brings together content creation, social media management, AI-assisted production, and digital awareness for people building online.';
+  'SuleZeen Studio brings together tech training, content creation, social media management, AI-assisted production, and digital awareness for people building online.';
 
 export const COMPANY_TAGLINE = 'See where it is. Know it arrived.';
 export const COMPANY_TITLE = 'SuleZeen | Dispatch, Tracking and Verified Handover';
@@ -21,8 +21,9 @@ export const COMPANY_PURPOSE =
 export const studio = {
   name: 'SuleZeen Studio',
   tagline: 'Create. Build a channel. Learn to earn.',
-  description: 'Learn to create content, build a channel, and explore ways to earn online with SuleZeen Studio. Practical creator skills, AI, social media services, digital products, and online awareness for young people and emerging creators.',
-  audience: 'For young people, emerging creators, freelancers, and small businesses turning creativity into useful skills and income opportunities.',
+  description: 'SuleZeen Studio teaches cybersecurity, cloud engineering, software development and AI development, alongside content creation, social media and ways to earn online.',
+  metaDescription: 'Learn cybersecurity, cloud, software and AI development, content creation and ways to earn online with SuleZeen Studio in Nigeria.',
+  audience: 'For young people, emerging creators, freelancers, and small businesses building skills they can earn from.',
   formats: ['Practical tutorials', 'Content production', 'Workshops and training', 'Awareness programs'],
   series: [
     { title: 'Create with AI', description: 'Turn a brief into ideas, scripts, visuals, and edits. Learn to give useful instructions, check outputs, and keep your own voice.', example: 'From a rough idea to a publishable story.', output: 'A creative brief, script, and reviewed draft' },

@@ -1,3 +1,5 @@
+import { techInterest } from '@/lib/studio-tracks';
+
 export const earningPaths = [
   {
     id: 'creator-services', name: 'Content services & UGC', category: 'Sell a skill',
@@ -82,6 +84,8 @@ export function studioContactHref(pathId: string) {
 
 export function studioInterest(pathId: unknown) {
   if (typeof pathId !== 'string') return undefined;
+  const tech = techInterest(pathId);
+  if (tech) return tech;
   if (pathId === 'channel-launch') return 'Channel building and a 12-week creator plan';
   if (pathId === 'youth-program') return 'Youth creator training and digital earning skills';
   return earningPaths.find(path => path.id === pathId)?.name;
