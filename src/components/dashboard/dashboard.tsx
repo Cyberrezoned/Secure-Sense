@@ -25,6 +25,8 @@ import {
   Layers3,
   Moon,
   ClipboardCheck,
+  Cloud,
+  Code2,
   Database,
   Search,
   PencilLine,
@@ -39,7 +41,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { usePrefersReducedMotion } from '@/hooks/use-prefers-reduced-motion';
 import type { DashboardData, Lab, Strand } from '@/data/courses';
-import { useProgress } from '@/lib/learn/progress';
+import { emptyProgress, mergeProgress, useProgress, writeProgress, type DailyAttempt } from '@/lib/learn/progress';
 import { Modal } from './modal';
 import { LabExperiment } from './lab-experiment';
 import { readLocal, saveLocal, tapSound } from './preferences';
@@ -55,7 +57,7 @@ const nav = [
 type Tab = (typeof nav)[number]['name'];
 const HOME = '/learn/dashboard';
 const productIcons = { 'supply-chain': Truck, cyber: ShieldCheck, studio: Clapperboard } as const;
-const subjectIcons = [Cpu, Database, Clapperboard];
+const subjectIcons = [Cpu, Database, Clapperboard, ShieldCheck, Cloud, Code2];
 const labIcons = [ClipboardCheck, BarChart3, PencilLine, ShieldCheck];
 type Overlay =
   | { kind: 'tour' | 'challenge' | 'diagrams' }
@@ -87,26 +89,37 @@ function Reveal({
 function dateKey(date: Date) {
   return [date.getFullYear(), date.getMonth() + 1, date.getDate()].join('-');
 }
-function readAnswers(key: string, challenge: DashboardData['challenge']): number[] {
+/** Import the old device-only record once, before a guest adopts an account. */
+function migrateDashboard(labs: Lab[], challenge: DashboardData['challenge']) {
   try {
-    const saved: unknown = JSON.parse(readLocal('challenge.' + challenge.id + '.' + key) || '[]');
-    return Array.isArray(saved) &&
-      saved.length <= challenge.questions.length &&
-      saved.every(
-        (n, i) =>
-          Number.isInteger(n) &&
-          n >= 0 &&
-          n < challenge.questions[i].options.length,
-      )
-      ? saved
-      : [];
-  } catch {
-    return [];
-  }
+    if (readLocal('dashboardMigrated') === '1') return;
+    const prefix = 'courses.challenge.' + challenge.id + '.';
+    const challenges: Record<string, DailyAttempt> = {};
+    for (const key of Object.keys(localStorage).filter(key => key.startsWith(prefix))) {
+      let answers: unknown;
+      try { answers = JSON.parse(localStorage.getItem(key) ?? 'null'); } catch { continue; }
+      if (!Array.isArray(answers) || answers.length > challenge.questions.length ||
+          !answers.every((n, i) => Number.isInteger(n) && n >= 0 && n < challenge.questions[i].options.length)) continue;
+      challenges[challenge.id + '.' + key.slice(prefix.length)] = {
+        answers, xp: answers.length === challenge.questions.length ? challenge.reward : 0,
+      };
+    }
+    const recordedXp = Object.values(challenges).reduce((sum, attempt) => sum + attempt.xp, 0);
+    const legacy = {
+      ...emptyProgress, challenges,
+      labs: labs.filter(item => readLocal('lab.' + item.slug) === 'done').map(item => item.slug),
+      legacyXp: Math.max(0, (Number(readLocal('earned')) || 0) - recordedXp),
+    };
+    if (legacy.labs.length || Object.keys(challenges).length || legacy.legacyXp) {
+      writeProgress(current => current.owner ? current : mergeProgress(current, legacy));
+    }
+    saveLocal('dashboardMigrated', '1');
+  } catch { /* Browser storage may be disabled. */ }
 }
 export function Dashboard({ lab, data }: { lab?: Lab; data: DashboardData }) {
   const { catalog, subjects, strands, labs, products, challenge, tour } = data;
-  const { name, done } = useProgress();
+  const { name, done, labs: completed, challenges, legacyXp } = useProgress();
+  const earned = Object.values(challenges).reduce((sum, attempt) => sum + attempt.xp, legacyXp);
   const firstName = name.trim().split(/\s+/)[0] ?? '';
   const initial = firstName ? firstName.charAt(0).toUpperCase() : <CircleUserRound size={20} aria-hidden="true" />;
   const [tab, setTab] = useState<Tab>(lab ? 'Labs' : 'Home');
@@ -116,9 +129,6 @@ export function Dashboard({ lab, data }: { lab?: Lab; data: DashboardData }) {
   const [overlay, setOverlay] = useState<Overlay | null>(null);
   const [step, setStep] = useState(0);
   const [query, setQuery] = useState('');
-  const [answers, setAnswers] = useState<number[]>([]);
-  const [completed, setCompleted] = useState<string[]>([]);
-  const [earned, setEarned] = useState(0);
   const { resolvedTheme, setTheme } = useTheme();
   const reduced = usePrefersReducedMotion();
 
@@ -137,12 +147,7 @@ export function Dashboard({ lab, data }: { lab?: Lab; data: DashboardData }) {
     syncTab();
     window.addEventListener('hashchange', syncTab);
     setSound(readLocal('sound') === 'on');
-    setCompleted(
-      labs
-        .filter((item) => readLocal('lab.' + item.slug) === 'done')
-        .map((item) => item.slug),
-    );
-    setEarned(Number(readLocal('earned')) || 0);
+    migrateDashboard(labs, challenge);
     const saved = readLocal('subject');
     if (saved && catalog.some(course => course.subject === saved)) setSubject(saved);
     if (!lab && readLocal('welcome') !== 'shown') {
@@ -156,11 +161,10 @@ export function Dashboard({ lab, data }: { lab?: Lab; data: DashboardData }) {
       window.clearInterval(interval);
       window.removeEventListener('hashchange', syncTab);
     };
-  }, [catalog, labs, lab]);
+  }, [catalog, labs, lab, challenge]);
   const day = now ? dateKey(now) : '';
-  useEffect(() => {
-    if (day) setAnswers(readAnswers(day, challenge));
-  }, [day, challenge]);
+  const attemptId = challenge.id + '.' + day;
+  const answers = challenges[attemptId]?.answers ?? [];
   const course = catalog.find(item => item.subject === subject) ?? catalog[0];
   const featured = course.modules[0].lessons[0];
   const hour = now?.getHours() ?? 18;
@@ -183,13 +187,14 @@ export function Dashboard({ lab, data }: { lab?: Lab; data: DashboardData }) {
   const close = () => setOverlay(null);
   function answer(index: number) {
     if (!activeQuestion || !day) return;
-    const next = [...answers, index];
-    setAnswers(next);
-    saveLocal('challenge.' + challenge.id + '.' + day, JSON.stringify(next));
-    if (next.length === challenge.questions.length) {
-      setEarned(earned + challenge.reward);
-      saveLocal('earned', String(earned + challenge.reward));
-    }
+    writeProgress(current => {
+      const saved = current.challenges[attemptId]?.answers ?? [];
+      if (saved.length !== answers.length) return current;
+      const next = [...saved, index];
+      return { ...current, challenges: { ...current.challenges, [attemptId]: {
+        answers: next, xp: next.length === challenge.questions.length ? challenge.reward : 0,
+      } } };
+    });
   }
   function labCards() {
     return (
@@ -545,8 +550,7 @@ export function Dashboard({ lab, data }: { lab?: Lab; data: DashboardData }) {
                 lab={lab}
                 completed={completed.includes(lab.slug)}
                 finish={() => {
-                  saveLocal('lab.' + lab.slug, 'done');
-                  setCompleted([...completed, lab.slug]);
+                  writeProgress(current => ({ ...current, labs: [...new Set([...current.labs, lab.slug])] }));
                 }}
               />
             ) : (

@@ -54,10 +54,8 @@ export function ProjectForm({ course }: { course: string }) {
     const loading = getSupabase();
     if (loading && user) {
       const supabase = await loading;
-      // A resubmission replaces the earlier one and returns to the review queue.
-      await supabase.from('project_submissions').delete().eq('user_id', user.id).eq('course', course);
-      const { error } = await supabase.from('project_submissions').insert({
-        user_id: user.id, email: user.email, course, link: record.link, notes: record.notes,
+      const { error } = await supabase.rpc('submit_course_project', {
+        p_course: course, p_link: record.link, p_notes: record.notes,
       });
       setNotice(error ? 'Saved in this browser, but it did not reach us. Please try again.' : 'Submitted for review.');
       if (!error) setReview({ status: 'submitted', feedback: null });

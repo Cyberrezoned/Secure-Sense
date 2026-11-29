@@ -6,7 +6,8 @@ import { ArrowLeft } from 'lucide-react';
 import { LessonBody } from '@/components/learn/lesson-body';
 import { LessonComplete } from '@/components/learn/lesson-complete';
 import { QuizForm } from '@/components/learn/quiz-form';
-import { courseSteps, courses, findCourse } from '@/lib/learn';
+import { UnlockGate } from '@/components/learn/unlock-gate';
+import { courseSteps, courses, findCourse, prerequisiteFor } from '@/lib/learn';
 import { pageMetadata } from '@/lib/page-metadata';
 
 type StepPageProps = { params: Promise<{ course: string; step: string }> };
@@ -61,6 +62,7 @@ export default async function StepPage({ params }: StepPageProps) {
         {lesson ? <p className="mt-3 text-sm text-muted-foreground">About {lesson.minutes} minutes</p> : null}
       </header>
 
+      <UnlockGate requires={prerequisiteFor(course)}>
       {lesson ? (
         <article>
           <LessonBody body={lesson.body} />
@@ -86,6 +88,7 @@ export default async function StepPage({ params }: StepPageProps) {
           nextLabel={next ? 'Continue' : 'Go to the project'}
         />
       )}
+      </UnlockGate>
 
       {previous ? (
         <p className="mt-10 border-t border-hairline pt-5 text-sm">

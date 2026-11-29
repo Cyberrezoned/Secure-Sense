@@ -27,6 +27,8 @@ export type Course = {
   audience: string;
   prerequisites: string[];
   outcomes: string[];
+  /** Slug of the course a learner must finish first. Advanced courses unlock this way. */
+  requires?: string;
   modules: Module[];
   project: { title: string; brief: string; deliverables: string[]; checks: string[] };
 };

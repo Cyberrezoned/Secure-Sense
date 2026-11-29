@@ -20,6 +20,18 @@ const presentation: Record<string, Subject> = {
     subject: 'Content creation', cover: 'storyboard', alt: 'Three storyboard frames showing a delivery being counted and signed for',
     diagrams: [{ title: 'From brief to reviewed draft', steps: ['Define the audience', 'Write a brief', 'Generate a draft', 'Check and edit'] }],
   },
+  'introduction-to-cybersecurity': {
+    subject: 'Cybersecurity', cover: 'classifier', alt: 'Layered worksheets showing three dispatch records classified as signed or in review',
+    diagrams: [{ title: 'How an attack is stopped', steps: ['Spot the warning signs', 'Pause and verify', 'Contain the damage', 'Report and recover'] }],
+  },
+  'introduction-to-cloud-computing': {
+    subject: 'Cloud computing', cover: 'analysis', alt: 'An illustrated worksheet comparing delivery totals with a bar chart',
+    diagrams: [{ title: 'From code to a live website', steps: ['Write the page', 'Push to Git', 'Host builds it', 'Served over HTTPS'] }],
+  },
+  'introduction-to-software-development': {
+    subject: 'Software development', cover: 'classifier', alt: 'Layered worksheets showing three dispatch records classified as signed or in review',
+    diagrams: [{ title: 'From idea to working program', steps: ['Inputs', 'Processing', 'Outputs', 'Test and fix'] }],
+  },
 };
 
 // Only this public projection of the local curriculum is sent to the browser.
@@ -29,7 +41,7 @@ const catalog = courses.map(course => {
     subject: course.title, cover: 'classifier', alt: 'A set of learning cards', diagrams: [],
   };
   return {
-    ...subject, href, title: course.title, description: course.tagline,
+    ...subject, href, title: course.title, description: course.tagline, level: course.level,
     modules: course.modules.map(module => ({
       slug: module.slug, title: module.title, description: module.summary,
       lessons: module.lessons.map(lesson => ({
@@ -147,5 +159,5 @@ const strands = catalog.flatMap(course => course.modules.map(module => ({
   ...module, cover: course.cover, alt: course.alt, featured: featuredModules.includes(module.slug),
 })));
 
-export const dashboardData = { catalog, strands, subjects: catalog.map(course => course.subject), labs, products, challenge, tour };
+export const dashboardData = { catalog, strands, subjects: catalog.filter(course => course.level !== 'Advanced').map(course => course.subject), labs, products, challenge, tour };
 export type DashboardData = typeof dashboardData;

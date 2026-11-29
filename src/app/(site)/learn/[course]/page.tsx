@@ -4,8 +4,9 @@ import { notFound } from 'next/navigation';
 
 import { JsonLd, breadcrumbs } from '@/components/json-ld';
 import { CourseOutline } from '@/components/learn/course-outline';
+import { UnlockGate } from '@/components/learn/unlock-gate';
 import { ShareLinks } from '@/components/share-links';
-import { courseSteps, courses, findCourse, lessonCount, studyHours } from '@/lib/learn';
+import { courseSteps, courses, findCourse, lessonCount, prerequisiteFor, studyHours } from '@/lib/learn';
 import { pageMetadata } from '@/lib/page-metadata';
 import { SITE_URL } from '@/lib/site';
 
@@ -25,6 +26,7 @@ export default async function CoursePage({ params }: CoursePageProps) {
 
   const path = `/learn/${course.slug}`;
   const steps = courseSteps(course);
+  const requires = prerequisiteFor(course);
 
   return (
     <div className="shell py-14 md:py-20">
@@ -49,6 +51,7 @@ export default async function CoursePage({ params }: CoursePageProps) {
       <header className="mt-6 max-w-3xl">
         <h1 className="display-1">{course.title}</h1>
         <p className="lede mt-5">{course.summary}</p>
+        {requires ? <p className="mt-5 text-sm font-semibold">Advanced course. Opens after you finish <Link href={`/learn/${requires.slug}`} className="underline underline-offset-4">{requires.title}</Link>.</p> : null}
         <p className="mt-5 text-sm">{course.level}. Free. {lessonCount(course)} lessons, about {studyHours(course)} hours with activities. {course.audience}</p>
       </header>
 
@@ -66,6 +69,7 @@ export default async function CoursePage({ params }: CoursePageProps) {
 
       <div className="mt-12">
         <h2 className="mb-6 font-headline text-2xl font-semibold">Course contents</h2>
+        <UnlockGate requires={requires}>
         <CourseOutline
           course={course.slug}
           modules={course.modules.map(module => ({
@@ -74,6 +78,7 @@ export default async function CoursePage({ params }: CoursePageProps) {
             steps: steps.filter(step => step.module === module.slug).map(({ slug, title, minutes }) => ({ slug, title, minutes })),
           }))}
         />
+        </UnlockGate>
       </div>
 
       <div className="mt-10 flex flex-wrap gap-x-8 gap-y-3">

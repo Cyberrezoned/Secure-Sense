@@ -27,8 +27,9 @@ const sections: LegalSection[] = [
       ['Messages you send us', 'Whatever you include when you email or message us on WhatsApp, together with your contact details.'],
       ['Article analysis', 'The text you paste into the analysis tool. It is sent to Google’s Gemini API to produce a summary, tags and a content review. Do not paste confidential or personal information.'],
       ['Course accounts', 'If you sign in to our courses: your email address, the lessons and quizzes you complete, your quiz scores, the name you put on your record of completion, and the project links and notes you send us. Our reviewers can see your submissions.'],
+      ['Course emails', 'If you have a course account we email you sign-in links when you ask for them. We also send a welcome email, your results when you finish a course, the outcome of a project review, and a reminder if you have not studied for a week. Every one of these has a link to stop them; sign-in links still arrive when you request one.'],
       ['Technical logs', 'Our hosting provider records standard request information such as IP address, browser, pages requested and time. We also use your IP address briefly to limit repeated form submissions and abuse.'],
-      ['Usage measurement', 'On our hosted site we use Vercel Web Analytics and Speed Insights to see which pages are visited and how quickly they load. They are designed to work without advertising cookies and report in aggregate.'],
+      ['Usage measurement', 'On our hosted site we use Vercel Web Analytics and Speed Insights to see which pages are visited and how quickly they load, and Cloudflare Web Analytics for aggregate traffic and performance. They are designed to work without advertising cookies and report in aggregate.'],
     ],
   },
   {
@@ -46,7 +47,7 @@ const sections: LegalSection[] = [
     heading: 'Why we use it',
     items: [
       ['To answer you', 'To reply to enquiries and take steps you ask for before any agreement.'],
-      ['To run the tools you choose', 'To return an analysis when you submit text. You can decline by not using the tool.'],
+      ['To run the tools you choose', 'To return an analysis when you submit text, and to keep your course progress and send course emails when you sign in. You can decline by not using the tool, and stop course emails at any time.'],
       ['To keep the site safe and working', 'To prevent abuse, fix faults and understand which pages are useful. We rely on our legitimate interest in running a secure service.'],
       ['To meet legal duties', 'Where the law requires us to keep or disclose information.'],
     ],
@@ -58,7 +59,9 @@ const sections: LegalSection[] = [
     items: [
       ['Vercel', 'Hosting, request logs and usage measurement.'],
       ['Resend', 'Delivery of enquiry emails to our inbox.'],
-      ['Supabase', 'Course sign-in, progress and project submissions, where course accounts are open.'],
+      ['Our own server', 'Course sign-in, progress and project submissions are stored in a Supabase database that we run on our own server.'],
+      ['Zoho', 'Sending course sign-in links and course emails from our mailbox.'],
+      ['Cloudflare', 'Delivering the site, protecting it from attacks, and aggregate traffic analytics.'],
       ['Google', 'Processing of text submitted to the article analysis tool.'],
       ['Upstash', 'Counting recent submissions to limit abuse, where enabled.'],
       ['News publishers', 'The news sections load images directly from publishers’ servers, which receive your IP address and browser details as with any web request.'],
