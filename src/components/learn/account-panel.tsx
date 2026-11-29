@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { writeProgress, emptyProgress } from '@/lib/learn/progress';
 import { accountsEnabled, getSupabase } from '@/lib/learn/supabase';
 
 export function AccountPanel() {
@@ -13,6 +14,59 @@ export function AccountPanel() {
   const [signedIn, setSignedIn] = useState<string | null>(null);
   const [notice, setNotice] = useState('');
   const [busy, setBusy] = useState(false);
+  const [emails, setEmails] = useState<boolean | null>(null);
+  const [confirmDelete, setConfirmDelete] = useState(false);
+
+  /** Calls the account endpoint as the signed-in learner. */
+  async function account(method: 'GET' | 'PATCH' | 'DELETE', body?: unknown) {
+    const loading = getSupabase();
+    if (!loading) return null;
+    const { data } = await (await loading).auth.getSession();
+    if (!data.session) return null;
+    return fetch('/api/learn/account', {
+      method,
+      headers: { authorization: `Bearer ${data.session.access_token}`, ...(body ? { 'content-type': 'application/json' } : {}) },
+      body: body ? JSON.stringify(body) : undefined,
+    });
+  }
+
+  useEffect(() => {
+    if (!signedIn) { setEmails(null); return; }
+    let active = true;
+    account('GET').then(async response => {
+      if (active && response?.ok) setEmails(((await response.json()) as { emails: boolean }).emails);
+    }).catch(() => {});
+    return () => { active = false; };
+  }, [signedIn]);
+
+  async function toggleEmails() {
+    if (emails === null) return;
+    setBusy(true);
+    const response = await account('PATCH', { emails: !emails }).catch(() => null);
+    if (response?.ok) {
+      setEmails(!emails);
+      setNotice(!emails ? 'Course emails are on.' : 'Course emails are off. Sign-in links still arrive when you ask for one.');
+    } else {
+      setNotice('We could not save that. Please try again.');
+    }
+    setBusy(false);
+  }
+
+  async function deleteAccount() {
+    if (!confirmDelete) { setConfirmDelete(true); return; }
+    setBusy(true);
+    const response = await account('DELETE').catch(() => null);
+    if (response?.ok) {
+      const loading = getSupabase();
+      if (loading) await (await loading).auth.signOut().catch(() => {});
+      writeProgress(() => emptyProgress);
+      setNotice('Your account and everything saved in it have been deleted.');
+    } else {
+      setNotice('We could not delete the account. Please email admin@zeenthecyber.online.');
+    }
+    setConfirmDelete(false);
+    setBusy(false);
+  }
 
   useEffect(() => {
     const loading = getSupabase();
@@ -61,6 +115,31 @@ export function AccountPanel() {
           <div className="mt-5 flex flex-wrap gap-3">
             <Button asChild><Link href="/learn">Go to courses</Link></Button>
             <Button variant="outline" onClick={signOut}>Sign out</Button>
+          </div>
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-hairline pt-5">
+            <div>
+              <p className="font-semibold">Course emails</p>
+              <p className="text-sm leading-6 text-muted-foreground">Welcome, results, project reviews and an occasional reminder.</p>
+            </div>
+            <button
+              type="button"
+              role="switch"
+              aria-checked={emails === true}
+              aria-label="Course emails"
+              disabled={emails === null || busy}
+              onClick={toggleEmails}
+              className="inline-flex min-h-11 min-w-20 items-center justify-center border border-input px-4 text-sm font-semibold disabled:opacity-50 aria-checked:bg-primary aria-checked:text-primary-foreground"
+            >
+              {emails === null ? '…' : emails ? 'On' : 'Off'}
+            </button>
+          </div>
+          <div className="mt-5 border-t border-hairline pt-5">
+            <p className="font-semibold">Delete your account</p>
+            <p className="text-sm leading-6 text-muted-foreground">Removes your account, saved progress, project submissions and email settings. This cannot be undone.</p>
+            <Button variant={confirmDelete ? 'destructive' : 'outline'} className="mt-3" disabled={busy} onClick={deleteAccount}>
+              {confirmDelete ? 'Yes, delete everything' : 'Delete account'}
+            </Button>
+            {confirmDelete ? <Button variant="ghost" className="ml-2 mt-3" onClick={() => setConfirmDelete(false)}>Cancel</Button> : null}
           </div>
         </>
       ) : (

@@ -78,6 +78,7 @@ const sections: LegalSection[] = [
     heading: 'Your rights',
     paragraphs: [
       'Under the Nigeria Data Protection Act 2023 you can ask us for a copy of your personal information, ask us to correct or delete it, restrict or object to its use, ask for it in a portable form, and withdraw consent where we rely on it. Email us to make a request. We may need to confirm who you are.',
+      'If you have a course account you can do two of these yourself on your account page: turn course emails off or on, and delete your account together with your saved progress, project submissions and email settings.',
       'You can also complain to the Nigeria Data Protection Commission.',
     ],
   },

@@ -3,6 +3,7 @@ import { courseSteps, courses, findCourse } from './index';
 import { sendLearnerMail, type LearnerMessage } from './mail';
 import { normalise, type Progress } from './progress-shape';
 import { PASS_PERCENT, stageComplete, stepId } from './rules';
+import { service } from './server';
 
 type User = { id: string; email?: string; email_confirmed_at?: string | null };
 type ProgressRow = { user_id: string; data: unknown; updated_at: string };
@@ -12,21 +13,6 @@ type Sent = { user_id: string; kind: string; sent_at: string };
 const DAY = 24 * 60 * 60 * 1000;
 /** Keep each run small: Zoho limits sending, and a function has a time limit. */
 const MAX_PER_RUN = 60;
-
-function service() {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!url || !key) return null;
-  return async <T>(path: string, init: RequestInit = {}): Promise<T> => {
-    const response = await fetch(`${url}${path}`, {
-      ...init,
-      cache: 'no-store',
-      headers: { apikey: key, authorization: `Bearer ${key}`, 'content-type': 'application/json', ...init.headers },
-    });
-    if (!response.ok) throw new Error(`Supabase ${path.split('?')[0]} answered ${response.status}`);
-    return (response.status === 204 || response.status === 201 ? null : await response.json()) as T;
-  };
-}
 
 async function allUsers(call: NonNullable<ReturnType<typeof service>>) {
   const users: User[] = [];
@@ -56,6 +42,8 @@ function nextMessage(user: User & { email: string }, progress: Progress, updated
     return { kind, message: {
       ...base,
       subject: passed ? `Your ${title} project passed` : `Feedback on your ${title} project`,
+      heading: passed ? 'Your project passed.' : 'Your project needs a little more work.',
+      preheader: passed ? `We reviewed your ${title} project. Your record of completion is ready.` : `We reviewed your ${title} project and left feedback.`,
       paragraphs: [
         passed ? `Good news: we reviewed your final project for ${title} and it passed.` : `We reviewed your final project for ${title}. It needs some more work before it passes.`,
         ...(item.feedback ? [`Reviewer feedback:\n${item.feedback}`] : []),
@@ -78,8 +66,10 @@ function nextMessage(user: User & { email: string }, progress: Progress, updated
     return { kind, message: {
       ...base,
       subject: `You finished ${course.title}`,
+      heading: 'Course complete. Well done.',
+      preheader: `Your quiz results for ${course.title}${unlocked.length ? `, and ${unlocked[0].title} is now open` : ''}.`,
       paragraphs: [
-        `Well done. You have completed every lesson and quiz in ${course.title}.`,
+        `You have completed every lesson and quiz in ${course.title}.`,
         'Your quiz results:',
         scores.join('\n'),
         hasProject ? 'Your final project is saved. If you sent it for review, we will email you when it has been checked.' : 'One step left for your record of completion: save your final project.',
@@ -95,12 +85,16 @@ function nextMessage(user: User & { email: string }, progress: Progress, updated
     return { kind: 'welcome', message: {
       ...base,
       subject: 'Welcome to SuleZeen Studio courses',
+      heading: 'Welcome. Your course account is ready.',
+      preheader: 'Your progress now saves to your account, on any device.',
       paragraphs: [
-        'Your course account is ready. Your progress now saves to your account, so you can continue on any device.',
-        'How the courses work:\n- Read each short lesson and try the activity\n- Pass each module quiz with 70% or more\n- Save a final project to print a record of completion\n- Finish an introduction course to unlock its advanced course',
+        'Your progress now saves to your account, so you can pick up on your phone where you left off on your laptop.',
+        'How the courses work:',
+        '- Read each short lesson and try the activity\n- Pass each module quiz with 70% or more\n- Save a final project to print a record of completion\n- Finish an introduction course to unlock its advanced course',
         'You can see your progress, quiz results and project reviews at any time on your account page.',
       ],
       action: { label: 'Choose a course', href: '/learn' },
+      note: 'Courses cover AI, data analytics, content creation, cybersecurity, cloud computing and software development. They are free.',
     } satisfies LearnerMessage };
   }
 
@@ -118,6 +112,8 @@ function nextMessage(user: User & { email: string }, progress: Progress, updated
       return { kind: `nudge:${new Date(now).toISOString().slice(0, 10)}`, message: {
         ...base,
         subject: `Pick up ${course.title} where you left off`,
+        heading: 'Ready for your next lesson?',
+        preheader: `Next up in ${course.title}: ${step.title}.`,
         paragraphs: [
           `You have completed ${finished} of ${steps.length} steps in ${course.title}.`,
           `Your next step is "${step.title}". Most lessons take about 10 to 15 minutes.`,
@@ -131,7 +127,7 @@ function nextMessage(user: User & { email: string }, progress: Progress, updated
 
 export type FollowUpReport = { learners: number; sent: number; failed: number; skipped: number; dryRun: boolean; kinds: Record<string, number> };
 
-export async function runFollowUps({ dryRun = false, now = Date.now() } = {}): Promise<FollowUpReport | { error: string }> {
+export async function runFollowUps({ dryRun = false, now = Date.now(), onlyUser }: { dryRun?: boolean; now?: number; onlyUser?: string } = {}): Promise<FollowUpReport | { error: string }> {
   const call = service();
   if (!call) return { error: 'Supabase is not configured.' };
 
@@ -149,7 +145,7 @@ export async function runFollowUps({ dryRun = false, now = Date.now() } = {}): P
   }
 
   const report: FollowUpReport = { learners: users.length, sent: 0, failed: 0, skipped: 0, dryRun, kinds: {} };
-  for (const user of users) {
+  for (const user of onlyUser ? users.filter(item => item.id === onlyUser) : users) {
     if (report.sent + report.failed >= MAX_PER_RUN) break;
     const sent = sentBy.get(user.id) ?? new Map<string, number>();
     if (!user.email || !user.email_confirmed_at || sent.has('unsubscribed')) { report.skipped++; continue; }
@@ -191,4 +187,25 @@ export async function unsubscribeLearner(userId: string) {
     headers: { prefer: 'resolution=ignore-duplicates,return=minimal' },
     body: JSON.stringify({ user_id: userId, kind: 'unsubscribed' }),
   });
+}
+
+/** Turn follow-up emails back on for a learner. */
+export async function resubscribeLearner(userId: string) {
+  const call = service();
+  if (!call) throw new Error('Supabase is not configured.');
+  await call(`/rest/v1/learner_mail?user_id=eq.${userId}&kind=eq.unsubscribed`, { method: 'DELETE' });
+}
+
+export async function learnerWantsEmails(userId: string) {
+  const call = service();
+  if (!call) throw new Error('Supabase is not configured.');
+  const rows = await call<Array<{ kind: string }>>(`/rest/v1/learner_mail?select=kind&user_id=eq.${userId}&kind=eq.unsubscribed`);
+  return rows.length === 0;
+}
+
+/** Delete a learner's account. Progress, submissions and email records go with it (on delete cascade). */
+export async function deleteLearner(userId: string) {
+  const call = service();
+  if (!call) throw new Error('Supabase is not configured.');
+  await call(`/auth/v1/admin/users/${userId}`, { method: 'DELETE' });
 }
