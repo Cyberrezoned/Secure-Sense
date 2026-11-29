@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { ArrowDown, ArrowRight, ArrowUpRight, Clapperboard, Layers3, ShieldCheck } from 'lucide-react';
 import { WorkflowExplorer } from '@/components/company/workflow-explorer';
 import { CtaBanner } from '@/components/company/cta-banner';
+import { ProductReel } from '@/components/company/product-reel';
 import { COMPANY_DESCRIPTION, practices, SULEZEEN_MVP_URL } from '@/lib/company';
 import { CALL_HREF } from '@/lib/contact';
 import { pageMetadata } from '@/lib/page-metadata';
@@ -42,6 +43,8 @@ export default function HomePage() {
           <a href="#explore" className="flex items-center gap-3 text-xs font-medium">Explore SuleZeen<ArrowDown className="hero-arrow-cue h-4 w-4" aria-hidden="true" /></a>
         </div>
       </section>
+
+      <ProductReel />
 
       <nav id="explore" aria-label="Explore SuleZeen" className="shell scroll-mt-24 pb-12">
         <div className="practice-directory" data-stagger>

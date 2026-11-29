@@ -19,6 +19,7 @@ const routes: Array<{ path: string; priority: number; changeFrequency: 'daily' |
   { path: '/request-a-quote', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/investors', priority: 0.8, changeFrequency: 'monthly' },
   { path: '/learn', priority: 0.9, changeFrequency: 'weekly' },
+  { path: '/learn/dashboard', priority: 0.6, changeFrequency: 'monthly' },
   { path: '/privacy', priority: 0.3, changeFrequency: 'monthly' },
   { path: '/terms', priority: 0.3, changeFrequency: 'monthly' },
 ];

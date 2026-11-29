@@ -19,7 +19,7 @@ export default function LearnPage() {
         <p className="section-index">SuleZeen Studio / Online courses</p>
         <h1 className="editorial-title mt-8 max-w-4xl">Learn AI and data at your own pace.</h1>
         <p className="lede mt-8 max-w-2xl">Free courses with short lessons, activities, quizzes and a final project. Start without an account.</p>
-        <p className="mt-6"><Link href="/learn/account" className="text-link">Your account<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link></p>
+        <p className="mt-6 flex flex-wrap gap-6"><Link href="/learn/dashboard" className="text-link">Open learning dashboard<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link><Link href="/learn/account" className="text-link">Your account<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link></p>
       </section>
 
       <section className="shell pb-20 md:pb-24" aria-label="Courses">
