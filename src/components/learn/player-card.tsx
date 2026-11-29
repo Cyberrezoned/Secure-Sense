@@ -4,7 +4,7 @@ import { motion } from 'motion/react';
 import { BarChart3, BookOpen, Brain, Clapperboard, Cloud, Code2, ShieldCheck, Star, type LucideIcon } from 'lucide-react';
 import { usePrefersReducedMotion } from '@/hooks/use-prefers-reduced-motion';
 import { useProgress } from '@/lib/learn/progress';
-import { PASS_PERCENT, stageComplete } from '@/lib/learn/rules';
+import { learnerStats, XP_PER_LEVEL } from '@/lib/learn/stats';
 import type { CourseSummary } from './learner-results';
 
 /** Each course's badge colour and icon, matched by words in its address. */
@@ -18,8 +18,6 @@ const looks: Array<{ match: string; Icon: LucideIcon; colour: string }> = [
 ];
 export const courseLook = (slug: string) => looks.find(look => slug.includes(look.match)) ?? { Icon: BookOpen, colour: '#bdf35c' };
 
-const XP_PER_LEVEL = 250;
-
 /**
  * A game-style summary of real progress: lessons, quizzes passed, projects
  * saved and courses finished earn XP; nothing here is invented.
@@ -27,14 +25,9 @@ const XP_PER_LEVEL = 250;
 export function PlayerCard({ email, courses }: { email: string; courses: CourseSummary[] }) {
   const progress = useProgress();
   const still = usePrefersReducedMotion();
-  const quizSteps = new Set(courses.flatMap(course => course.quizzes.map(quiz => `${course.slug}/${quiz.step}`)));
-  const lessons = progress.done.filter(id => !quizSteps.has(id)).length;
-  const quizzes = Object.entries(progress.quizzes).filter(([, score]) => score >= PASS_PERCENT).length;
-  const projects = Object.keys(progress.projects).length;
-  const finished = courses.filter(course => stageComplete(progress.done, course.slug, course.steps));
-  const xp = lessons * 10 + quizzes * 25 + projects * 50 + finished.length * 100;
-  const level = Math.floor(xp / XP_PER_LEVEL) + 1;
-  const intoLevel = xp % XP_PER_LEVEL;
+  const stats = learnerStats(progress, courses.map(course => ({ slug: course.slug, steps: course.steps, quizSteps: course.quizzes.map(quiz => quiz.step) })));
+  const { lessons, quizzes, xp, level, intoLevel } = stats;
+  const finished = courses.filter(course => stats.finished.includes(course.slug));
   const name = progress.name.trim() || email.split('@')[0];
 
   return (

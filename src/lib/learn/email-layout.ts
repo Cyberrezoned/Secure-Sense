@@ -11,6 +11,8 @@ export type EmailContent = {
   heading: string;
   /** Plain-text paragraphs. A paragraph whose lines all start with "- " becomes a list. */
   paragraphs: string[];
+  /** A titled list of links, for example the latest headlines. Shown after the button. */
+  links?: { heading: string; items: Array<{ title: string; href: string; meta?: string }> };
   /** A one-time code shown large, for example the 6-digit sign-up code. */
   code?: { label: string; value: string };
   action?: { label: string; href: string };
@@ -72,6 +74,10 @@ ${action ? `<table role="presentation" cellpadding="0" cellspacing="0" border="0
 <a href="${escapeHtml(action.href)}" style="display:inline-block;padding:14px 24px;font-family:${font};font-size:15px;font-weight:bold;color:${ink};text-decoration:none">${escapeHtml(action.label)} &rarr;</a>
 </td></tr></table>
 <p style="margin:0 0 18px;font-family:${font};font-size:12px;line-height:1.6;color:${muted}">If the button does not work, copy this link into your browser:<br><a href="${escapeHtml(action.href)}" style="color:${muted};word-break:break-all">${escapeHtml(action.href)}</a></p>` : ''}
+${content.links?.items.length ? `<p style="margin:8px 0 10px;font-family:${font};font-size:12px;letter-spacing:1px;text-transform:uppercase;font-weight:bold;color:${ink}">${escapeHtml(content.links.heading)}</p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 20px">${content.links.items.map(item => `<tr><td style="padding:10px 0 10px 12px;border-left:3px solid ${lime};border-bottom:1px solid #e3e7df">
+<a href="${escapeHtml(item.href)}" style="font-family:${font};font-size:15px;line-height:1.4;font-weight:bold;color:${ink};text-decoration:none">${escapeHtml(item.title)}</a>${item.meta ? `<br><span style="font-family:${font};font-size:12px;color:${muted}">${escapeHtml(item.meta)}</span>` : ''}
+</td></tr>`).join('')}</table>` : ''}
 ${content.note ? `<p style="margin:0 0 18px;font-family:${font};font-size:13px;line-height:1.6;color:${muted}">${escapeHtml(content.note)}</p>` : ''}
 </td></tr>
 <tr><td style="padding:20px 28px 28px;border-top:1px solid #e3e7df;font-family:${font};font-size:12px;line-height:1.6;color:${muted}">
@@ -90,6 +96,7 @@ export function renderEmailText(content: EmailContent) {
     ...content.paragraphs,
     ...(content.code ? [`${content.code.label}: ${content.code.value}`] : []),
     ...(content.action ? [`${content.action.label}: ${content.action.href}`] : []),
+    ...(content.links?.items.length ? [`${content.links.heading}:\n${content.links.items.map(item => `- ${item.title}${item.meta ? ` (${item.meta})` : ''}: ${item.href}`).join('\n')}`] : []),
     ...(content.note ? [content.note] : []),
     '--',
     content.footer.replace('{link}', content.footerLink ? `${content.footerLink.label}: ${content.footerLink.href}` : ''),

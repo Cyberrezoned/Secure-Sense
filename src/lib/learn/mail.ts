@@ -53,6 +53,7 @@ export type LearnerMessage = {
   /** Paragraphs of plain text. A paragraph whose lines all start with "- " becomes a list. */
   paragraphs: string[];
   action?: { label: string; href: string };
+  links?: EmailContent['links'];
   note?: string;
 };
 
@@ -62,6 +63,7 @@ export async function sendLearnerMail(message: LearnerMessage) {
     heading: message.heading ?? message.subject,
     paragraphs: message.paragraphs,
     action: message.action && { ...message.action, href: message.action.href.startsWith('http') ? message.action.href : `${SITE_URL}${message.action.href}` },
+    links: message.links,
     note: message.note,
     footer: 'You get these emails because you have a SuleZeen Studio course account. {link}',
     footerLink: { label: 'Stop course emails', href: unsubscribeUrl(message.userId) },

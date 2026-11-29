@@ -9,6 +9,7 @@ import { runFollowUps } from '@/lib/learn/follow-up';
 import { mailConfigured } from '@/lib/learn/mail';
 import { normalise } from '@/lib/learn/progress-shape';
 import { stageComplete, stepId } from '@/lib/learn/rules';
+import { learnerStats } from '@/lib/learn/stats';
 
 export const dynamic = 'force-dynamic';
 export const metadata: Metadata = {
@@ -80,7 +81,13 @@ export default async function LearningAdminPage() {
     const record = normalise(row?.data);
     const finished = courses.filter(course => stageComplete(record.done, course.slug, courseSteps(course).map(step => step.slug)));
     const active = courses.filter(course => !finished.includes(course) && courseSteps(course).some(step => record.done.includes(stepId(course.slug, step.slug))));
+    const stats = learnerStats(record, courses.map(course => {
+      const steps = courseSteps(course);
+      return { slug: course.slug, steps: steps.map(step => step.slug), quizSteps: steps.filter(step => step.kind === 'quiz').map(step => step.slug) };
+    }));
     return {
+      xp: stats.xp,
+      level: stats.level,
       id: user.id,
       email: user.email ?? 'unknown',
       joined: user.created_at,
@@ -112,13 +119,14 @@ export default async function LearningAdminPage() {
             <div className="mt-4 overflow-x-auto border border-hairline">
               <table className="w-full min-w-[640px] text-left text-sm">
                 <thead className="bg-surface text-xs text-muted-foreground">
-                  <tr><th className="p-3 font-medium">Email</th><th className="p-3 font-medium">Last active</th><th className="p-3 font-medium">Steps</th><th className="p-3 font-medium">Finished</th><th className="p-3 font-medium">In progress</th><th className="p-3 font-medium">Emails</th></tr>
+                  <tr><th className="p-3 font-medium">Email</th><th className="p-3 font-medium">Last active</th><th className="p-3 font-medium">Level / XP</th><th className="p-3 font-medium">Steps</th><th className="p-3 font-medium">Finished</th><th className="p-3 font-medium">In progress</th><th className="p-3 font-medium">Emails</th></tr>
                 </thead>
                 <tbody>
                   {learnerRows.map(learner => (
                     <tr key={learner.id} className="border-t border-hairline align-top">
                       <td className="break-all p-3">{learner.email}{learner.confirmed ? '' : ' (not confirmed)'}</td>
                       <td className="whitespace-nowrap p-3">{learner.lastActive ? new Date(learner.lastActive).toLocaleDateString('en-GB', { dateStyle: 'medium' }) : 'Never'}</td>
+                      <td className="whitespace-nowrap p-3 tabular-nums">{learner.level} / {learner.xp}</td>
                       <td className="p-3 tabular-nums">{learner.steps}</td>
                       <td className="p-3">{learner.finished.join(', ') || 'None'}</td>
                       <td className="p-3">{learner.active.join(', ') || 'None'}</td>

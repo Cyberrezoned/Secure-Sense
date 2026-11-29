@@ -17,15 +17,27 @@ export function ProgressSync() {
     loading.then(supabase => {
       if (!active) return;
 
+      let pending = false;
+      const save = () => {
+        window.clearTimeout(timer);
+        if (!userId || !pending) return;
+        pending = false;
+        supabase.from('learner_progress')
+          .upsert({ user_id: userId, data: readProgress(), updated_at: new Date().toISOString() })
+          .then(({ error }) => { if (error) { pending = true; console.error('Progress was not saved to your account.'); } });
+      };
       const push = () => {
         if (!userId) return;
+        pending = true;
         window.clearTimeout(timer);
-        timer = window.setTimeout(() => {
-          supabase.from('learner_progress')
-            .upsert({ user_id: userId, data: readProgress(), updated_at: new Date().toISOString() })
-            .then(({ error }) => { if (error) console.error('Progress was not saved to your account.'); });
-        }, 800);
+        timer = window.setTimeout(save, 800);
       };
+      // Save straight away when the learner switches tab or closes the page,
+      // so the account and its results never miss the last lesson.
+      const onHide = () => { if (document.visibilityState === 'hidden') save(); };
+      document.addEventListener('visibilitychange', onHide);
+      window.addEventListener('pagehide', save);
+      cleanups.push(() => { document.removeEventListener('visibilitychange', onHide); window.removeEventListener('pagehide', save); });
 
       const adopt = async (id: string) => {
         const { data, error } = await supabase.from('learner_progress').select('data').eq('user_id', id).maybeSingle();
