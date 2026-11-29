@@ -1,0 +1,25 @@
+# SuleZeen: branded sign-in emails and sign-up rules. Loaded through
+# COMPOSE_FILE in .env (docker-compose.yml:docker-compose.override.yml).
+services:
+  email-templates:
+    image: nginx:1.27-alpine
+    container_name: supabase-email-templates
+    restart: unless-stopped
+    volumes:
+      - ./email-templates:/usr/share/nginx/html:ro
+  auth:
+    depends_on:
+      - email-templates
+    environment:
+      GOTRUE_MAILER_TEMPLATES_CONFIRMATION: http://email-templates/confirmation.html
+      GOTRUE_MAILER_SUBJECTS_CONFIRMATION: "Your SuleZeen Studio verification code"
+      GOTRUE_MAILER_TEMPLATES_MAGIC_LINK: http://email-templates/magic_link.html
+      GOTRUE_MAILER_SUBJECTS_MAGIC_LINK: "Your SuleZeen Studio sign-in code"
+      GOTRUE_MAILER_TEMPLATES_RECOVERY: http://email-templates/recovery.html
+      GOTRUE_MAILER_SUBJECTS_RECOVERY: "Reset your SuleZeen Studio password"
+      GOTRUE_MAILER_TEMPLATES_INVITE: http://email-templates/invite.html
+      GOTRUE_MAILER_SUBJECTS_INVITE: "You are invited to SuleZeen Studio courses"
+      GOTRUE_MAILER_TEMPLATES_EMAIL_CHANGE: http://email-templates/email_change.html
+      GOTRUE_MAILER_SUBJECTS_EMAIL_CHANGE: "Confirm your new email address"
+      GOTRUE_MAILER_OTP_LENGTH: "6"
+      GOTRUE_PASSWORD_MIN_LENGTH: "8"

@@ -10,41 +10,45 @@ import { renderEmailHtml, type EmailContent } from '../src/lib/learn/email-layou
 
 const signInFooter = 'You received this because someone asked to sign in to SuleZeen Studio courses with this email address. If that was not you, you can ignore this email; nothing will change.';
 const link = '{{ .ConfirmationURL }}';
+const code = '{{ .Token }}';
 
 const templates: Record<string, { subject: string; content: EmailContent }> = {
   confirmation: {
-    subject: 'Confirm your email for SuleZeen Studio courses',
+    subject: 'Your SuleZeen Studio verification code',
     content: {
-      preheader: 'One tap to confirm your email and start saving your course progress.',
-      heading: 'Confirm your email to start learning.',
+      preheader: 'Your verification code is inside. It expires in one hour.',
+      heading: 'Verify your email to finish creating your account.',
       paragraphs: [
-        'Welcome to SuleZeen Studio courses. Confirm this email address and you will be signed in, with your progress saved to your account on any device.',
+        'Welcome to SuleZeen Studio courses. Enter this code on the sign-up screen to verify your email. Your account is then active and your progress saves to it on any device.',
       ],
-      action: { label: 'Confirm and sign in', href: link },
-      note: 'This link works once and expires in one hour. Open it on the device where you want to study.',
+      code: { label: 'Your verification code', value: code },
+      action: { label: 'Or verify with one tap', href: link },
+      note: 'The code and link work once and expire in one hour. Never share this code: SuleZeen will never ask you for it.',
       footer: signInFooter,
     },
   },
   magic_link: {
-    subject: 'Your SuleZeen Studio sign-in link',
+    subject: 'Your SuleZeen Studio sign-in code',
     content: {
-      preheader: 'Tap to sign in. No password needed.',
+      preheader: 'Your sign-in code is inside. It expires in one hour.',
       heading: 'Sign in to your courses.',
-      paragraphs: ['Tap the button below to sign in to SuleZeen Studio courses. There is no password to remember.'],
-      action: { label: 'Sign in', href: link },
-      note: 'This link works once and expires in one hour. Open it on the device where you want to study.',
+      paragraphs: ['Enter this code on the sign-in screen, or use the button to sign in on this device.'],
+      code: { label: 'Your sign-in code', value: code },
+      action: { label: 'Sign in with one tap', href: link },
+      note: 'The code and link work once and expire in one hour. Never share this code: SuleZeen will never ask you for it.',
       footer: signInFooter,
     },
   },
   recovery: {
-    subject: 'Get back into your SuleZeen Studio account',
+    subject: 'Reset your SuleZeen Studio password',
     content: {
-      preheader: 'Use this link to get back into your course account.',
-      heading: 'Get back into your account.',
-      paragraphs: ['We received a request to recover your SuleZeen Studio course account. Tap the button to sign in.'],
-      action: { label: 'Recover my account', href: link },
-      note: 'This link works once and expires in one hour.',
-      footer: 'If you did not ask for this, ignore this email. Your account stays as it is.',
+      preheader: 'Your password reset code is inside. It expires in one hour.',
+      heading: 'Reset your password.',
+      paragraphs: ['We received a request to reset the password on your SuleZeen Studio course account. Enter this code on the reset screen, then choose a new password.'],
+      code: { label: 'Your reset code', value: code },
+      action: { label: 'Or reset with one tap', href: link },
+      note: 'The code and link work once and expire in one hour. Never share this code.',
+      footer: 'If you did not ask for this, ignore this email. Your password stays as it is.',
     },
   },
   email_change: {

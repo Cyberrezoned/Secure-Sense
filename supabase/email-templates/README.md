@@ -17,3 +17,11 @@ nginx container (`supabase-email-templates`, defined in
 them. After copying new files, restart auth:
 
     docker compose up -d --force-recreate auth
+
+`docker-compose.override.yml` in this folder is a copy of the file on the
+server. Besides the templates it sets `GOTRUE_MAILER_OTP_LENGTH` (6-digit
+codes) and `GOTRUE_PASSWORD_MIN_LENGTH` (8). The server's `.env` must list it:
+`COMPOSE_FILE=docker-compose.yml:docker-compose.override.yml`.
+
+Sign-up, sign-in and recovery emails show the 6-digit code (`{{ .Token }}`)
+that the account page asks for, with the link as a fallback.

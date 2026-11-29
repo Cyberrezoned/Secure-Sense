@@ -11,6 +11,8 @@ export type EmailContent = {
   heading: string;
   /** Plain-text paragraphs. A paragraph whose lines all start with "- " becomes a list. */
   paragraphs: string[];
+  /** A one-time code shown large, for example the 6-digit sign-up code. */
+  code?: { label: string; value: string };
   action?: { label: string; href: string };
   /** Small print under the button, for example how long a link lasts. */
   note?: string;
@@ -64,6 +66,8 @@ export function renderEmailHtml(content: EmailContent) {
 <tr><td style="padding:32px 28px 12px">
 <h1 style="margin:0 0 20px;font-family:${font};font-size:24px;line-height:1.25;color:${ink}">${escapeHtml(content.heading)}</h1>
 ${content.paragraphs.map(paragraph).join('\n')}
+${content.code ? `<p style="margin:4px 0 8px;font-family:${font};font-size:12px;letter-spacing:1px;text-transform:uppercase;color:${muted}">${escapeHtml(content.code.label)}</p>
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 22px"><tr><td style="background:${ink};border-bottom:4px solid ${lime};padding:16px 26px;font-family:'Courier New', Courier, monospace;font-size:32px;font-weight:bold;letter-spacing:10px;color:${lime}">${escapeHtml(content.code.value)}</td></tr></table>` : ''}
 ${action ? `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:8px 0 20px"><tr><td style="background:${lime}">
 <a href="${escapeHtml(action.href)}" style="display:inline-block;padding:14px 24px;font-family:${font};font-size:15px;font-weight:bold;color:${ink};text-decoration:none">${escapeHtml(action.label)} &rarr;</a>
 </td></tr></table>
@@ -84,6 +88,7 @@ export function renderEmailText(content: EmailContent) {
   return [
     content.heading,
     ...content.paragraphs,
+    ...(content.code ? [`${content.code.label}: ${content.code.value}`] : []),
     ...(content.action ? [`${content.action.label}: ${content.action.href}`] : []),
     ...(content.note ? [content.note] : []),
     '--',

@@ -1,7 +1,7 @@
 {
-  "confirmation": "Confirm your email for SuleZeen Studio courses",
-  "magic_link": "Your SuleZeen Studio sign-in link",
-  "recovery": "Get back into your SuleZeen Studio account",
+  "confirmation": "Your SuleZeen Studio verification code",
+  "magic_link": "Your SuleZeen Studio sign-in code",
+  "recovery": "Reset your SuleZeen Studio password",
   "email_change": "Confirm your new email address",
   "invite": "You are invited to SuleZeen Studio courses"
 }
