@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowRight, CalendarDays, CircleCheck, Coins, Mail, Phone, Settings, ShieldCheck, Tag, Users } from 'lucide-react';
 import { CyberLogo } from '@/components/cybersecurity/cyber-logo';
+import { FloatingCta } from '@/components/cybersecurity/floating-cta';
 import { JsonLd, breadcrumbs } from '@/components/json-ld';
 import { pageMetadata } from '@/lib/page-metadata';
 import { SITE_URL } from '@/lib/site';
@@ -188,6 +189,7 @@ export default async function SecurityServicePage({ params }: ServicePageProps) 
           })}
         </div>
       </section>
+      <FloatingCta />
     </div>
   );
 }

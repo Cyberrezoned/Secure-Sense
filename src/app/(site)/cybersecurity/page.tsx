@@ -3,7 +3,7 @@ import { CyberLogo } from '@/components/cybersecurity/cyber-logo';
 import { DeliveryAchievements } from '@/components/company/delivery-achievements';
 import { StandardsSlider } from '@/components/company/standards-slider';
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, CircleCheck } from 'lucide-react';
 import { SecurityShowcase } from '@/components/cybersecurity/security-showcase';
 import { ComplianceFrameworks } from '@/components/cybersecurity/compliance-frameworks';
 import styles from './reference.module.css';
@@ -14,11 +14,12 @@ import { pageMetadata } from '@/lib/page-metadata';
 import { JsonLd, breadcrumbs } from '@/components/json-ld';
 import { SITE_URL } from '@/lib/site';
 import { ServicesShowcase } from '@/components/cybersecurity/services-showcase';
+import { FloatingCta } from '@/components/cybersecurity/floating-cta';
 import { emailHref, GOOGLE_MEET_HREF, SECURITY_REVIEW_EMAIL_HREF, SECURITY_REVIEW_WHATSAPP_HREF } from '@/lib/contact';
 
 export const metadata = pageMetadata(
-  'Nigerian Cybersecurity Community',
-  cybersecurityCommunity.description,
+  'Cybersecurity Services in Nigeria',
+  'Penetration testing, PCI DSS and ISO 27001 readiness, detection and response, and security engineering for Nigerian businesses. Book a free 15-minute call with ZeenTheCyber.',
   cybersecurityCommunity.href,
 );
 
@@ -72,6 +73,14 @@ const services = [
     outputs: 'Architecture recommendations, configuration changes, and implementation checks agreed with your engineering team.',
     boundary: 'System ownership, change approvals, and verification criteria are established before implementation.',
   },
+];
+
+const painPoints = [
+  { problem: 'A big client sent us a 200-question security questionnaire.', fix: 'We get your controls and evidence in order so you can answer with confidence.', slug: 'compliance-engineering', action: 'Compliance engineering' },
+  { problem: 'Our acquirer wants proof we are PCI DSS compliant.', fix: 'A fixed-price readiness engagement that gets you there in 4–6 weeks.', slug: 'pci-dss-readiness', action: 'PCI DSS readiness' },
+  { problem: 'We have never had a penetration test.', fix: 'Ethical hackers find what an attacker could reach, and show you how to close it.', slug: 'penetration-testing', action: 'Penetration testing' },
+  { problem: 'Our security tools fire alerts all day and nobody acts on them.', fix: 'Detections tuned to real threats, with a clear plan for when one fires.', slug: 'detection-and-response', action: 'Detection & response' },
+  { problem: 'We are moving to the cloud and are not sure it is locked down.', fix: 'Cloud, identity and code hardened by engineers who build alongside yours.', slug: 'security-engineering', action: 'Security engineering' },
 ];
 
 const groupServices = [
@@ -138,26 +147,84 @@ export default function CybersecurityPage() {
           })),
         ],
       }} />
+      <Link href="/cybersecurity/pci-dss-readiness" className={securityStyles.promoBar}>
+        <span className={securityStyles.promoTag}>New</span>
+        <span>PCI DSS readiness in 4–6 weeks at one fixed price.</span>
+        <span className={securityStyles.promoLink}>See the offer <ArrowRight size={15} aria-hidden="true" /></span>
+      </Link>
+
       <section className={`${styles.container} ${styles.hero} ${securityStyles.heroWithMosaic}`} aria-labelledby="security-title">
         <div className={styles.heroCopy}>
-          <p className={styles.eyebrow}>Secure today. Stronger tomorrow.</p>
-          <div className={styles.status}><span /> Research. Tools. Practical learning.</div>
-          <h1 id="security-title"><CyberLogo variant="hero" /><br />Cybersecurity,<br />put to work.</h1>
-          <p className={styles.intro}>We’re a Nigerian cybersecurity community for people learning, building, and working in security. Explore how phishing attacks work, see which vulnerabilities are being exploited, and learn how to protect the systems you use.</p>
+          <p className={securityStyles.heroBadge}><span /> Cybersecurity services for Nigerian businesses</p>
+          <h1 id="security-title" className={securityStyles.heroTitle}><CyberLogo variant="hero" /><br />Hackers don&apos;t wait.<br /><span>Neither should you.</span></h1>
+          <p className={styles.intro}>We find your weak spots before attackers do, lock down your systems, and get you audit-ready, so you can win bigger deals and stop worrying about the next breach.</p>
           <div className={styles.actions}>
-            <Link href="/community" className={styles.primary}>Explore the research <ArrowRight size={17} aria-hidden="true" /></Link>
-            <Link href="/platform" className={styles.secondary}>Open security tools</Link>
+            <a href={GOOGLE_MEET_HREF ?? SECURITY_REVIEW_WHATSAPP_HREF} className={`${styles.primary} ${securityStyles.heroCta}`}>Book a free 15-min call <ArrowRight size={17} aria-hidden="true" /></a>
+            <a href="#services" className={styles.secondary}>See our services</a>
           </div>
-          <a href="#community-resources-title" className={`${styles.inlineLink} mt-4`}>Browse community resources <ArrowRight size={16} aria-hidden="true" /></a>
+          <ul className={securityStyles.heroChecks} aria-label="Why teams start with us">
+            <li><CircleCheck size={17} aria-hidden="true" /> Free, no-obligation call</li>
+            <li><CircleCheck size={17} aria-hidden="true" /> Fixed quotes, no surprises</li>
+            <li><CircleCheck size={17} aria-hidden="true" /> 20+ security engineers</li>
+          </ul>
         </div>
         <SecurityShowcase />
       </section>
-      <div data-stagger="fade" className={`${styles.container} ${styles.capabilities}`} aria-label="Community focus areas">
-        <span>Security research</span><span>Practical learning</span><span>Cyber awareness</span><span>Security tools</span>
+
+      <div className={securityStyles.trustStrip} aria-label="Standards we work to">
+        <p>Built on the standards your auditors and partners trust</p>
+        <ul>{['ISO/IEC 27001', 'SOC 2', 'PCI DSS v4.0.1', 'NDPA', 'NIST CSF 2.0', 'OWASP', 'CIS Controls'].map(item => <li key={item}>{item}</li>)}</ul>
       </div>
+
+      <section className={securityStyles.statsBand} aria-label="ZeenTheCyber in numbers">
+        <dl className={styles.container}>
+          {[
+            ['20+', 'Security engineers across practices'],
+            ['6+', 'Penetration testing engagements delivered in 2026'],
+            ['4–6 wks', 'From kickoff to PCI DSS readiness'],
+            ['15 min', 'Free call to scope what you need'],
+          ].map(([value, label]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
+        </dl>
+      </section>
+
+      <section className={securityStyles.pains} aria-labelledby="pains-title">
+        <div className={styles.container}>
+          <p className={securityStyles.kicker}>Sound familiar?</p>
+          <h2 id="pains-title" className={securityStyles.punchTitle}>Security problems<br /><span>cost you deals.</span></h2>
+          <div className={securityStyles.painGrid}>
+            {painPoints.map(pain => <Link key={pain.problem} href={`/cybersecurity/${pain.slug}`} className={securityStyles.painCard}>
+              <p className={securityStyles.painQuote}>&ldquo;{pain.problem}&rdquo;</p>
+              <p className={securityStyles.painFix}><span>The fix:</span> {pain.fix}</p>
+              <span className={securityStyles.painMore}>{pain.action} <ArrowRight size={16} aria-hidden="true" /></span>
+            </Link>)}
+          </div>
+        </div>
+      </section>
 
       {/* Wrapped so the page rule for direct section[id] children does not restyle the navy band. */}
       <div><ServicesShowcase /></div>
+
+      <section className={securityStyles.steps} aria-labelledby="steps-title">
+        <div className={styles.container}>
+          <p className={securityStyles.kicker}>Getting started is easy</p>
+          <h2 id="steps-title" className={securityStyles.punchTitle}>Three steps to<br /><span>a safer business.</span></h2>
+          <ol className={securityStyles.stepGrid}>
+            {[
+              ['Book a free call', 'Tell us what is worrying you: a buyer questionnaire, an audit, a launch or a past incident. 15 minutes, no obligation.'],
+              ['Get a clear, fixed quote', 'We agree the scope, the deliverables and the timeline in writing, so you know exactly what you are paying for.'],
+              ['We deliver and hand over', 'Our engineers do the work, prove every finding, and hand your team the evidence, fixes and next steps.'],
+            ].map(([title, copy], index) => <li key={title}>
+              <span className={securityStyles.stepNumber}>{index + 1}</span>
+              <h3>{title}</h3>
+              <p>{copy}</p>
+            </li>)}
+          </ol>
+          <div className={securityStyles.stepsCta}>
+            <a href={GOOGLE_MEET_HREF ?? SECURITY_REVIEW_WHATSAPP_HREF} className={`${styles.primary} ${securityStyles.heroCta}`}>Book your free call now <ArrowRight size={17} aria-hidden="true" /></a>
+            <a href={SECURITY_REVIEW_EMAIL_HREF} className={styles.inlineLink}>Or email us your requirements <ArrowRight size={16} aria-hidden="true" /></a>
+          </div>
+        </div>
+      </section>
 
       <section className={securityStyles.overview} aria-label="Also from SuleZeen">
         <div className={styles.container}>
@@ -320,6 +387,7 @@ export default function CybersecurityPage() {
         </div>
       </section>
       <StandardsSlider />
+      <FloatingCta />
     </div>
   );
 }
