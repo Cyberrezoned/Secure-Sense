@@ -13,6 +13,7 @@ import { cybersecurityCommunity } from '@/lib/company';
 import { pageMetadata } from '@/lib/page-metadata';
 import { JsonLd, breadcrumbs } from '@/components/json-ld';
 import { SITE_URL } from '@/lib/site';
+import { PCI_DSS_OFFER } from '@/lib/offers';
 import { emailHref, GOOGLE_MEET_HREF, SECURITY_REVIEW_EMAIL_HREF, SECURITY_REVIEW_WHATSAPP_HREF } from '@/lib/contact';
 
 export const metadata = pageMetadata(
@@ -66,6 +67,27 @@ const services = [
     scope: 'Application hardening, cloud and identity reviews, and secure development practices.',
     outputs: 'Architecture recommendations, configuration changes, and implementation checks agreed with your engineering team.',
     boundary: 'System ownership, change approvals, and verification criteria are established before implementation.',
+  },
+];
+
+const groupServices = [
+  {
+    name: 'SuleZeen Studio',
+    description: 'Tech training, content creation, social media and AI-assisted production for people building online.',
+    href: '/studio',
+    action: 'Visit the Studio',
+  },
+  {
+    name: 'Courses',
+    description: 'Self-paced courses with lessons, quizzes, projects and certificates, starting with AI and data.',
+    href: '/learn',
+    action: 'Browse courses',
+  },
+  {
+    name: 'Supply chain',
+    description: 'Vehicle dispatch, produce tracking and verified buyer handover for Nigerian agricultural marketplaces.',
+    href: '/supply-chain',
+    action: 'See supply chain',
   },
 ];
 
@@ -130,9 +152,46 @@ export default function CybersecurityPage() {
         <span>Security research</span><span>Practical learning</span><span>Cyber awareness</span><span>Security tools</span>
       </div>
 
+      <section className={securityStyles.overview} aria-labelledby="services-overview-title">
+        <div className={styles.container}>
+          <p className={styles.eyebrow}>01 / Our services at a glance</p>
+          <h2 id="services-overview-title">What we can do<br /><span>for your organisation.</span></h2>
+          <div className={securityStyles.overviewGrid} data-stagger>
+            {services.map((service, index) => <a key={service.title} href="#security-scope" className={securityStyles.overviewCard}>
+              <span className={securityStyles.overviewIndex}>0{index + 1}</span>
+              <h3>{service.title}</h3>
+              <p>{service.scope}</p>
+              <span className={securityStyles.overviewMore}>See the handover <ArrowRight size={16} aria-hidden="true" /></span>
+            </a>)}
+          </div>
+          <Link href={PCI_DSS_OFFER.href} className={securityStyles.offerBanner}>
+            <div>
+              <p className={securityStyles.offerTag}>Fixed-price offer</p>
+              <h3>{PCI_DSS_OFFER.name}</h3>
+              <p>Gap assessment, remediation guidance, policies and an evidence pack to prepare you for PCI DSS v4.0.1 validation.</p>
+            </div>
+            <dl className={securityStyles.offerFacts}>
+              <div><dt>Fixed fee</dt><dd>₦{PCI_DSS_OFFER.fee.toLocaleString('en-NG')}</dd></div>
+              <div><dt>Timeline</dt><dd>{PCI_DSS_OFFER.timeline}</dd></div>
+            </dl>
+            <span className={securityStyles.offerMore}>View the offer <ArrowRight size={18} aria-hidden="true" /></span>
+          </Link>
+          <div className={securityStyles.groupStrip} aria-labelledby="group-services-title">
+            <p id="group-services-title" className={securityStyles.groupLabel}>Also from SuleZeen</p>
+            <div className={securityStyles.groupGrid}>
+              {groupServices.map(item => <Link key={item.name} href={item.href} className={securityStyles.groupItem}>
+                <strong>{item.name}</strong>
+                <span>{item.description}</span>
+                <span className={securityStyles.overviewMore}>{item.action} <ArrowRight size={16} aria-hidden="true" /></span>
+              </Link>)}
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section className={styles.explore} aria-labelledby="community-resources-title">
         <div className={styles.container}>
-          <p className={styles.eyebrow}>01 / Inside <CyberLogo variant="inline" /></p>
+          <p className={styles.eyebrow}>02 / Inside <CyberLogo variant="inline" /></p>
           <h2 id="community-resources-title" className="scroll-mt-24">Cybersecurity research<br /><span>and tools.</span></h2>
           <div className={styles.areaGrid} data-stagger>
             {communityAreas.map(area => <article key={area.name} className={styles.area}>
@@ -150,7 +209,7 @@ export default function CybersecurityPage() {
 
       <section id="security-scope" className="shell editorial-section scroll-mt-24">
         <div className="grid gap-6 md:grid-cols-[0.45fr_1fr] md:gap-16">
-          <p className="section-index">02 / Security services from SuleZeen</p>
+          <p className="section-index">03 / Security services from SuleZeen</p>
           <div>
             <h2 className="display-2 max-w-2xl">A defined scope.<br />A usable handover.</h2>
             <p className="lede mt-5 max-w-2xl">
@@ -185,7 +244,7 @@ export default function CybersecurityPage() {
       <section className="border-y border-hairline">
         <div className="shell editorial-section">
           <div className="grid gap-6 md:grid-cols-[0.45fr_1fr] md:gap-16">
-            <p className="section-index">03 / How the work moves</p>
+            <p className="section-index">04 / How the work moves</p>
             <div>
               <h2 className="display-2 max-w-2xl">A finding is the beginning.</h2>
               <p className="lede mt-5 max-w-2xl">
@@ -201,7 +260,7 @@ export default function CybersecurityPage() {
       <section className="shell editorial-section" aria-labelledby="enterprise-security-title">
         <div className="blueprint-panel grid gap-10 p-7 sm:p-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20 lg:p-14">
           <div>
-            <p className="font-code text-xs uppercase tracking-[0.12em] text-white/70">04 / Enterprise security, your way</p>
+            <p className="font-code text-xs uppercase tracking-[0.12em] text-white/70">05 / Enterprise security, your way</p>
             <h2 id="enterprise-security-title" className="mt-7 font-headline text-3xl font-semibold leading-tight sm:text-4xl">
               Security engineering<br />for enterprise teams.
             </h2>

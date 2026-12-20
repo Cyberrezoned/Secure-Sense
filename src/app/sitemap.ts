@@ -10,6 +10,7 @@ const routes: Array<{ path: string; priority: number; changeFrequency: 'daily' |
   { path: '/studio', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/supply-chain', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/cybersecurity', priority: 0.9, changeFrequency: 'monthly' },
+  { path: '/cybersecurity/pci-dss-readiness', priority: 0.8, changeFrequency: 'monthly' },
   { path: '/platform', priority: 0.9, changeFrequency: 'weekly' },
   { path: '/solutions', priority: 0.8, changeFrequency: 'monthly' },
   { path: '/integrations', priority: 0.7, changeFrequency: 'monthly' },
