@@ -7,9 +7,18 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { useProgress, writeProgress } from '@/lib/learn/progress';
-import { accountsEnabled, getSupabase } from '@/lib/learn/supabase';
+import { accountsEnabled, getLearnerApi } from '@/lib/learn/cloudflare';
 
 type Review = { status: string; feedback: string | null };
+
+function isReview(value: unknown): value is Review {
+  return typeof value === 'object' &&
+    value !== null &&
+    'status' in value &&
+    typeof value.status === 'string' &&
+    'feedback' in value &&
+    (value.feedback === null || typeof value.feedback === 'string');
+}
 
 export function ProjectForm({ course }: { course: string }) {
   const entry = useProgress().projects[course];
@@ -27,18 +36,48 @@ export function ProjectForm({ course }: { course: string }) {
   }, [entry]);
 
   useEffect(() => {
-    const loading = getSupabase();
+    const loading = getLearnerApi();
     if (!loading) return;
     let active = true;
-    loading.then(async supabase => {
-      const { data } = await supabase.auth.getSession();
-      const signedIn = data.session?.user;
-      if (!active || !signedIn?.email) return;
-      setUser({ id: signedIn.id, email: signedIn.email });
-      const { data: row } = await supabase.from('project_submissions').select('status, feedback').eq('course', course).maybeSingle();
-      if (active && row) setReview(row);
+    let requestId = 0;
+    let unsubscribe = () => {};
+    loading.then(supabase => {
+      const load = async (session: { user: { id: string; email: string } } | null) => {
+        const currentRequestId = ++requestId;
+        try {
+          const signedIn = session?.user;
+          if (!signedIn?.email) {
+            setUser(null);
+            setReview(null);
+            return;
+          }
+          setUser({ id: signedIn.id, email: signedIn.email });
+          const { data: row, error } = await supabase.from('project_submissions')
+            .select('status, feedback')
+            .eq('course', course)
+            .maybeSingle();
+          if (error) throw new Error(error.message ?? 'Could not load project review.');
+          if (!active || currentRequestId !== requestId) return;
+          if (row === null) {
+            setReview(null);
+          } else if (isReview(row)) {
+            setReview(row);
+          } else {
+            throw new Error('Project review response was invalid.');
+          }
+        } catch (error) {
+          if (!active || currentRequestId !== requestId) return;
+          console.error('Could not load the project submission.', error);
+          setUser(null);
+          setNotice('Could not verify your account or load the project review. Refresh and try again.');
+        }
+      };
+      const { data } = supabase.auth.onAuthStateChange((_event, session) => {
+        void load(session);
+      });
+      unsubscribe = () => data.subscription.unsubscribe();
     });
-    return () => { active = false; };
+    return () => { active = false; unsubscribe(); };
   }, [course]);
 
   async function submit(event: FormEvent) {
@@ -49,20 +88,25 @@ export function ProjectForm({ course }: { course: string }) {
     }
     setBusy(true);
     const record = { link: link.trim(), notes: notes.trim(), submittedAt: new Date().toISOString() };
-    writeProgress(current => ({ ...current, projects: { ...current.projects, [course]: record } }));
-
-    const loading = getSupabase();
-    if (loading && user) {
-      const supabase = await loading;
-      const { error } = await supabase.rpc('submit_course_project', {
-        p_course: course, p_link: record.link, p_notes: record.notes,
-      });
-      setNotice(error ? 'Saved in this browser, but it did not reach us. Please try again.' : 'Submitted for review.');
-      if (!error) setReview({ status: 'submitted', feedback: null });
-    } else {
-      setNotice('Saved in this browser. It has not been sent to anyone.');
+    try {
+      writeProgress(current => ({ ...current, projects: { ...current.projects, [course]: record } }));
+      const loading = getLearnerApi();
+      if (loading && user) {
+        const learnerApi = await loading;
+        const { error } = await learnerApi.rpc('submit_course_project', {
+          p_user_id: user.id, p_course: course, p_link: record.link, p_notes: record.notes,
+        });
+        setNotice(error ? 'Saved in this browser, but it did not reach us. Please try again.' : 'Submitted for review.');
+        if (!error) setReview({ status: 'submitted', feedback: null });
+      } else {
+        setNotice('Saved in this browser. It has not been sent to anyone.');
+      }
+    } catch (error) {
+      console.error('Could not submit the project.', error);
+      setNotice('Saved in this browser, but it did not reach us. Please try again.');
+    } finally {
+      setBusy(false);
     }
-    setBusy(false);
   }
 
   return (

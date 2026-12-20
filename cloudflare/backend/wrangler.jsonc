@@ -1,0 +1,29 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "secure-sense-api",
+  "account_id": "ff6d33615fc4ad9e1e52eccdf34028a5",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-08",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "observability": {
+    "enabled": true
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "secure-sense-db",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    "APP_ORIGINS": "https://www.zeenthecyber.online,https://secure-sense.vercel.app"
+  },
+  "routes": [
+    {
+      "pattern": "api.zeenthecyber.online",
+      "zone_name": "zeenthecyber.online",
+      "custom_domain": true
+    }
+  ]
+}

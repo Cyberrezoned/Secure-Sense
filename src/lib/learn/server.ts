@@ -25,6 +25,19 @@ export type Learner = { id: string; email: string };
  * expired one returns null.
  */
 export async function learnerFromRequest(request: Request): Promise<Learner | null> {
+  const cloudflareUrl = process.env.NEXT_PUBLIC_CLOUDFLARE_AUTH_URL?.replace(/\/$/, '') ?? 'https://api.zeenthecyber.online';
+  if (request.headers.get('cookie')) {
+    const response = await fetch(`${cloudflareUrl}/api/auth/get-session`, {
+      headers: { cookie: request.headers.get('cookie') ?? '' },
+      cache: 'no-store',
+    });
+    if (response.ok) {
+      const session = await response.json() as { session?: unknown; user?: { id?: string; email?: string } };
+      if (session.session && session.user?.id && session.user.email) {
+        return { id: session.user.id, email: session.user.email };
+      }
+    }
+  }
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const anon = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
   const token = request.headers.get('authorization')?.match(/^Bearer (\S+)$/)?.[1];

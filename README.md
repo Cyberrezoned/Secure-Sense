@@ -28,6 +28,10 @@ cp .env.example .env.local   # then fill in what you need
 npm run dev                  # http://localhost:9002
 ```
 
+## Cloudflare backend (fresh setup)
+
+The [Cloudflare Worker backend](./cloudflare/backend/README.md) now provides learner authentication and learner data (progress, project submissions and email preferences) through Better Auth + D1. It starts empty and does not import records from the crashed self-hosted Supabase instance, so former Supabase learners must create new accounts. The admin review page and scheduled course follow-up jobs still depend on the legacy Supabase configuration and are not yet moved to D1.
+
 ## Check before deploying
 
 ```bash
@@ -50,15 +54,13 @@ Every variable is listed with notes in [.env.example](.env.example).
 
 ## Courses
 
-Courses work without any setup: progress is saved in the learner's browser.
+Courses work without an account: progress is saved in the learner's browser. The production learner-account flow uses the Cloudflare API configured by `NEXT_PUBLIC_CLOUDFLARE_AUTH_URL`; account progress is synced to D1 when signed in.
 
-To add accounts and project review:
+The legacy `/admin/learning` review page and scheduled follow-up emails still use Supabase. To keep those legacy features working while they are being migrated:
 
-1. Create a Supabase project and run [supabase/schema.sql](supabase/schema.sql) in its SQL editor.
-2. Set the three Supabase variables from `.env.example`, then redeploy.
-3. In Supabase, under Authentication, set the site URL and add `https://your-domain/learn/account` as a redirect URL.
-4. Configure custom SMTP there (Resend works). Supabase's built-in email is for testing only.
-5. Review projects at `/admin/learning`, protected by the same credentials as `/admin`.
+1. Keep the legacy Supabase URL and server-only service role key configured in Vercel.
+2. Keep the old Supabase tables available for the admin page and scheduled follow-up route.
+3. New accounts and submissions in Cloudflare D1 will not appear in that legacy admin page or follow-up mailer yet.
 
 Lesson progress is reported by the learner's browser, so treat records of completion as self-reported.
 

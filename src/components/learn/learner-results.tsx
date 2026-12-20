@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { Check, Lock } from 'lucide-react';
 import { useProgress } from '@/lib/learn/progress';
 import { PASS_PERCENT, stageComplete, stepId } from '@/lib/learn/rules';
-import { getSupabase } from '@/lib/learn/supabase';
+import { getLearnerApi } from '@/lib/learn/cloudflare';
 
 export type CourseSummary = {
   slug: string;
@@ -24,19 +24,57 @@ const reviewLabel: Record<string, string> = { submitted: 'Waiting for review', p
 export function LearnerResults({ courses }: { courses: CourseSummary[] }) {
   const progress = useProgress();
   const [reviews, setReviews] = useState<Record<string, Review>>({});
+  const [reviewsError, setReviewsError] = useState<string | null>(null);
 
   useEffect(() => {
-    const loading = getSupabase();
+    const loading = getLearnerApi();
     if (!loading) return;
     let active = true;
+    let requestId = 0;
     let unsubscribe = () => {};
     loading.then(supabase => {
-      const load = () => supabase.from('project_submissions').select('course, status, feedback').then(({ data }) => {
-        if (active) setReviews(Object.fromEntries((data ?? []).map((row: Review) => [row.course, row])));
-      });
+      const load = async (currentRequestId: number) => {
+        const { data, error } = await supabase.from('project_submissions')
+          .select('course, status, feedback');
+        if (error) throw new Error(error.message ?? 'Could not load project reviews.');
+        if (!active || currentRequestId !== requestId) return;
+        const nextReviews: Record<string, Review> = {};
+        for (const row of data ?? []) {
+          if (
+            typeof row === 'object' &&
+            row !== null &&
+            'course' in row &&
+            typeof row.course === 'string' &&
+            'status' in row &&
+            typeof row.status === 'string' &&
+            'feedback' in row &&
+            (row.feedback === null || typeof row.feedback === 'string')
+          ) {
+            nextReviews[row.course] = {
+              course: row.course,
+              status: row.status,
+              feedback: row.feedback,
+            };
+          }
+        }
+        setReviews(nextReviews);
+        setReviewsError(null);
+      };
       const { data } = supabase.auth.onAuthStateChange((_event, session) => {
-        if (session) window.setTimeout(() => void load(), 0);
-        else if (active) setReviews({});
+        const currentRequestId = ++requestId;
+        if (session) {
+          window.setTimeout(() => {
+            if (currentRequestId !== requestId) return;
+            void load(currentRequestId).catch(error => {
+              if (!active || currentRequestId !== requestId) return;
+              console.error('Could not load project reviews.', error);
+              setReviewsError('Project reviews could not be loaded. Refresh and try again.');
+            });
+          }, 0);
+        } else if (active) {
+          setReviews({});
+          setReviewsError(null);
+        }
       });
       unsubscribe = () => data.subscription.unsubscribe();
     });
@@ -48,6 +86,7 @@ export function LearnerResults({ courses }: { courses: CourseSummary[] }) {
   return (
     <section className="mt-14" aria-labelledby="results-heading">
       <h2 id="results-heading" className="font-headline text-2xl font-semibold">Your learning</h2>
+      {reviewsError ? <p className="mt-4 text-sm text-destructive" role="status">{reviewsError}</p> : null}
       {started.length === 0 ? (
         <p className="mt-4 leading-7 text-muted-foreground">You have not started a course yet. <Link href="/learn" className="underline underline-offset-4">Choose a course</Link> to begin.</p>
       ) : null}

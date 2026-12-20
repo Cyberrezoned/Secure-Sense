@@ -6,7 +6,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { ArrowLeft, ArrowRight, BadgeCheck, LogOut, MailCheck, PartyPopper } from 'lucide-react';
 import { usePrefersReducedMotion } from '@/hooks/use-prefers-reduced-motion';
 import { emptyProgress, writeProgress } from '@/lib/learn/progress';
-import { accountsEnabled, getSupabase } from '@/lib/learn/supabase';
+import { accountsEnabled, cloudflareAuthUrl, getLearnerApi } from '@/lib/learn/cloudflare';
 import type { CourseSummary } from './learner-results';
 import { OtpInput } from './otp-input';
 import { PasswordInput } from './password-input';
@@ -21,15 +21,19 @@ const RESEND_SECONDS = 60;
 
 /** Plain-language messages for the errors Supabase Auth returns. */
 function explain(error: AuthError) {
-  const code = error?.code ?? '';
+  const code = (error?.code ?? '').toLowerCase();
   const message = (error?.message ?? '').toLowerCase();
   if (code === 'invalid_credentials') return 'That email and password do not match. Check them, or reset your password.';
-  if (code === 'email_not_confirmed') return 'Verify your email first. Enter the code we sent you, or send a new one.';
+  if (code === 'invalid_email_or_password' || code === 'email_not_verified' || code === 'email_not_confirmed') {
+    return code === 'email_not_verified' || code === 'email_not_confirmed'
+      ? 'Verify your email first. Enter the code we sent you, or send a new one.'
+      : 'That email and password do not match. Check them, or reset your password.';
+  }
   if (code === 'user_already_exists' || message.includes('already registered')) return 'An account with this email already exists. Sign in instead.';
   if (code === 'weak_password' || message.includes('password should be')) return `Choose a stronger password of at least ${MIN_PASSWORD} characters.`;
-  if (code === 'otp_expired' || message.includes('token has expired') || message.includes('invalid')) return 'That code is wrong or has expired. Check it, or send a new one.';
-  if (code.includes('rate_limit') || error?.status === 429) return 'Too many attempts. Wait a minute, then try again.';
-  if (code === 'email_address_invalid') return 'Enter a real email address.';
+  if (code === 'otp_expired' || code === 'invalid_otp' || message.includes('token has expired')) return 'That code is wrong or has expired. Check it, or send a new one.';
+  if (code === 'too_many_attempts' || code.includes('rate_limit') || error?.status === 429) return 'Too many attempts. Wait a minute, then try again.';
+  if (code === 'email_address_invalid' || code === 'invalid_email') return 'Enter a real email address.';
   if (message.includes('sending') || message.includes('email')) return 'We could not send the email right now. Please try again in a few minutes.';
   return 'Something went wrong. Please try again.';
 }
@@ -63,7 +67,7 @@ export function AccountPanel({ courses }: { courses: CourseSummary[] }) {
   modeRef.current = mode;
 
   useEffect(() => {
-    const loading = getSupabase();
+    const loading = getLearnerApi();
     if (!loading) return;
     let unsubscribe = () => {};
     let active = true;
@@ -89,13 +93,14 @@ export function AccountPanel({ courses }: { courses: CourseSummary[] }) {
 
   /** Calls the account endpoint as the signed-in learner. */
   async function account(method: 'GET' | 'PATCH' | 'DELETE', body?: unknown) {
-    const loading = getSupabase();
+    const loading = getLearnerApi();
     if (!loading) return null;
     const { data } = await (await loading).auth.getSession();
     if (!data.session) return null;
-    return fetch('/api/learn/account', {
+    return fetch(`${cloudflareAuthUrl}/api/learn/account`, {
       method,
-      headers: { authorization: `Bearer ${data.session.access_token}`, ...(body ? { 'content-type': 'application/json' } : {}) },
+      credentials: 'include',
+      headers: body ? { 'content-type': 'application/json' } : undefined,
       body: body ? JSON.stringify(body) : undefined,
     });
   }
@@ -104,8 +109,17 @@ export function AccountPanel({ courses }: { courses: CourseSummary[] }) {
     if (!signedIn) { setEmails(null); return; }
     let active = true;
     account('GET').then(async response => {
-      if (active && response?.ok) setEmails(((await response.json()) as { emails: boolean }).emails);
-    }).catch(() => {});
+      if (!response?.ok) throw new Error(`Account settings request failed (HTTP ${response?.status ?? 'no response'}).`);
+      const body: unknown = await response.json();
+      if (typeof body !== 'object' || body === null || !('emails' in body) || typeof body.emails !== 'boolean') {
+        throw new Error('Account settings response was invalid.');
+      }
+      if (active) setEmails(body.emails);
+    }).catch(error => {
+      if (!active) return;
+      console.error('Could not load course email settings.', error);
+      setNotice({ tone: 'error', text: 'Could not load your email settings. Refresh and try again.' });
+    });
     return () => { active = false; };
   }, [signedIn]);
 
@@ -125,8 +139,8 @@ export function AccountPanel({ courses }: { courses: CourseSummary[] }) {
     setCode('');
   }
 
-  async function run(task: (supabase: Awaited<NonNullable<ReturnType<typeof getSupabase>>>) => Promise<void>) {
-    const loading = getSupabase();
+  async function run(task: (learnerApi: Awaited<NonNullable<ReturnType<typeof getLearnerApi>>>) => Promise<void>) {
+    const loading = getLearnerApi();
     if (!loading || busy) return;
     setBusy(true);
     setNotice(null);
@@ -164,7 +178,7 @@ export function AccountPanel({ courses }: { courses: CourseSummary[] }) {
     });
   }
 
-  function verify(type: 'email' | 'recovery') {
+  function verify(type: 'email' | 'recovery' | 'magiclink') {
     return (event: FormEvent) => {
       event.preventDefault();
       if (code.length !== 6) return setNotice({ tone: 'error', text: 'Enter all 6 digits of the code.' });
@@ -178,8 +192,17 @@ export function AccountPanel({ courses }: { courses: CourseSummary[] }) {
         }
         setPassword(''); setConfirm(''); setCode('');
         if (type === 'recovery') setMode('signin');
+        if (type === 'email') {
+          const { data: sessionData } = await supabase.auth.getSession();
+          if (!sessionData.session) {
+            setMode('signin');
+            setCelebrate(false);
+            setNotice({ tone: 'ok', text: 'Email verified. Sign in with your password to continue.' });
+            return;
+          }
+        }
         setCelebrate(mode === 'verify');
-        setNotice({ tone: 'ok', text: mode === 'verify' ? 'Email verified. Your account is active.' : type === 'recovery' ? 'Password changed. You are signed in.' : 'You are signed in.' });
+        setNotice({ tone: 'ok', text: type === 'email' ? 'Email verified. You are signed in.' : type === 'recovery' ? 'Password changed. Sign in with your new password.' : 'You are signed in.' });
       });
     };
   }
@@ -224,16 +247,34 @@ export function AccountPanel({ courses }: { courses: CourseSummary[] }) {
   }
 
   async function signOut() {
-    const loading = getSupabase();
-    if (loading) await (await loading).auth.signOut();
-    setCelebrate(false);
-    go('signin', { tone: 'ok', text: 'Signed out. Your progress is kept in your account.' });
+    if (busy) return;
+    setBusy(true);
+    try {
+      const loading = getLearnerApi();
+      if (!loading) throw new Error('Learner accounts are unavailable.');
+      const { error } = await (await loading).auth.signOut();
+      if (error) {
+        console.error('Could not sign out.', error);
+        setNotice({ tone: 'error', text: 'Could not sign out. Please try again.' });
+        return;
+      }
+      setCelebrate(false);
+      go('signin', { tone: 'ok', text: 'Signed out. Your progress is kept in your account.' });
+    } catch (error) {
+      console.error('Could not sign out.', error);
+      setNotice({ tone: 'error', text: 'Could not sign out. Please try again.' });
+    } finally {
+      setBusy(false);
+    }
   }
 
   async function toggleEmails() {
     if (emails === null) return;
     setBusy(true);
-    const response = await account('PATCH', { emails: !emails }).catch(() => null);
+    const response = await account('PATCH', { emails: !emails }).catch(error => {
+      console.error('Could not update course email settings.', error);
+      return null;
+    });
     if (response?.ok) {
       setEmails(!emails);
       setNotice({ tone: 'ok', text: !emails ? 'Course emails are on.' : 'Course emails are off. Sign-in codes still arrive when you ask for one.' });
@@ -246,10 +287,22 @@ export function AccountPanel({ courses }: { courses: CourseSummary[] }) {
   async function deleteAccount() {
     if (!confirmDelete) { setConfirmDelete(true); return; }
     setBusy(true);
-    const response = await account('DELETE').catch(() => null);
+    const response = await account('DELETE').catch(error => {
+      console.error('Could not delete the learner account.', error);
+      return null;
+    });
     if (response?.ok) {
-      const loading = getSupabase();
-      if (loading) await (await loading).auth.signOut().catch(() => {});
+      const loading = getLearnerApi();
+      if (loading) {
+        try {
+          const { error } = await (await loading).auth.signOut();
+          if (error) console.error('The account was deleted, but the session could not be cleared.', error);
+        } catch (error) {
+          console.error('The account was deleted, but the session could not be cleared.', error);
+        }
+      }
+      setSignedIn(null);
+      setEmails(null);
       writeProgress(() => emptyProgress);
       go('signin', { tone: 'ok', text: 'Your account and everything saved in it have been deleted.' });
     } else {
@@ -286,7 +339,7 @@ export function AccountPanel({ courses }: { courses: CourseSummary[] }) {
         <p className="mt-5 flex items-center gap-2 break-all text-sm text-[#526054]"><BadgeCheck className="h-4 w-4 shrink-0 text-[#4f7d1f]" aria-hidden="true" />Signed in as {signedIn}</p>
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
           <Link href="/learn" className="auth-primary">Go to courses<ArrowRight className="h-5 w-5" aria-hidden="true" /></Link>
-          <button type="button" onClick={signOut} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border-2 border-[#c3cec5] font-bold hover:border-[#192820]"><LogOut className="h-4 w-4" aria-hidden="true" />Sign out</button>
+          <button type="button" disabled={busy} onClick={signOut} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border-2 border-[#c3cec5] font-bold hover:border-[#192820] disabled:opacity-50"><LogOut className="h-4 w-4" aria-hidden="true" />Sign out</button>
         </div>
         <div className="mt-6 flex items-center justify-between gap-3 border-t border-[#e3e7df] pt-5">
           <div>
@@ -382,7 +435,7 @@ export function AccountPanel({ courses }: { courses: CourseSummary[] }) {
               <p className="text-xs text-[#526054]">We email you a 6-digit code to verify your address before your account is active.</p>
             </form>
           ) : mode === 'verify' || mode === 'code-verify' ? (
-            <form onSubmit={verify('email')} className="space-y-5">
+            <form onSubmit={verify(mode === 'verify' ? 'email' : 'magiclink')} className="space-y-5">
               {back(mode === 'verify' ? 'signup' : 'code')}
               <div className="flex items-center gap-3">
                 <span className="badge-tile shrink-0" style={{ background: '#ffd166' }}><MailCheck className="h-6 w-6" aria-hidden="true" /></span>
