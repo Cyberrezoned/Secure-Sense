@@ -13,7 +13,7 @@ import { cybersecurityCommunity } from '@/lib/company';
 import { pageMetadata } from '@/lib/page-metadata';
 import { JsonLd, breadcrumbs } from '@/components/json-ld';
 import { SITE_URL } from '@/lib/site';
-import { PCI_DSS_OFFER } from '@/lib/offers';
+import { ServicesShowcase } from '@/components/cybersecurity/services-showcase';
 import { emailHref, GOOGLE_MEET_HREF, SECURITY_REVIEW_EMAIL_HREF, SECURITY_REVIEW_WHATSAPP_HREF } from '@/lib/contact';
 
 export const metadata = pageMetadata(
@@ -46,24 +46,28 @@ const communityAreas = [
 const services = [
   {
     title: 'Offensive security',
+    slug: 'penetration-testing',
     scope: 'Penetration testing and red teaming across web, API, cloud, and identity.',
     outputs: 'Reproducible findings, supporting evidence, prioritised remediation, and retest results for the agreed scope.',
     boundary: 'Targets, permitted techniques, access, and testing windows are agreed before assessment.',
   },
   {
     title: 'Detection & response',
+    slug: 'detection-and-response',
     scope: 'Detection engineering, alert tuning, and incident workflows across your SIEM, endpoint, and network security tools.',
     outputs: 'Detection rules, coverage reviews, triage procedures, and escalation paths for the monitored environment.',
     boundary: 'Monitoring hours, response commitments, and any 24/7 coverage are defined in the service agreement.',
   },
   {
     title: 'Compliance engineering',
+    slug: 'compliance-engineering',
     scope: 'Readiness programmes for ISO/IEC 27001, SOC 2, PCI DSS, Nigeria Data Protection Act obligations, and applicable CBN and SEC requirements.',
     outputs: 'Control mappings, an evidence register, gap assessments, and a remediation plan with named responsibilities.',
     boundary: 'The engagement supports audit readiness. Formal certification or assurance is determined by the relevant independent assessor.',
   },
   {
     title: 'Security engineering',
+    slug: 'security-engineering',
     scope: 'Application hardening, cloud and identity reviews, and secure development practices.',
     outputs: 'Architecture recommendations, configuration changes, and implementation checks agreed with your engineering team.',
     boundary: 'System ownership, change approvals, and verification criteria are established before implementation.',
@@ -152,30 +156,11 @@ export default function CybersecurityPage() {
         <span>Security research</span><span>Practical learning</span><span>Cyber awareness</span><span>Security tools</span>
       </div>
 
-      <section className={securityStyles.overview} aria-labelledby="services-overview-title">
+      {/* Wrapped so the page rule for direct section[id] children does not restyle the navy band. */}
+      <div><ServicesShowcase /></div>
+
+      <section className={securityStyles.overview} aria-label="Also from SuleZeen">
         <div className={styles.container}>
-          <p className={styles.eyebrow}>01 / Our services at a glance</p>
-          <h2 id="services-overview-title">What we can do<br /><span>for your organisation.</span></h2>
-          <div className={securityStyles.overviewGrid} data-stagger>
-            {services.map((service, index) => <a key={service.title} href="#security-scope" className={securityStyles.overviewCard}>
-              <span className={securityStyles.overviewIndex}>0{index + 1}</span>
-              <h3>{service.title}</h3>
-              <p>{service.scope}</p>
-              <span className={securityStyles.overviewMore}>See the handover <ArrowRight size={16} aria-hidden="true" /></span>
-            </a>)}
-          </div>
-          <Link href={PCI_DSS_OFFER.href} className={securityStyles.offerBanner}>
-            <div>
-              <p className={securityStyles.offerTag}>Fixed-price offer</p>
-              <h3>{PCI_DSS_OFFER.name}</h3>
-              <p>Gap assessment, remediation guidance, policies and an evidence pack to prepare you for PCI DSS v4.0.1 validation.</p>
-            </div>
-            <dl className={securityStyles.offerFacts}>
-              <div><dt>Fixed fee</dt><dd>₦{PCI_DSS_OFFER.fee.toLocaleString('en-NG')}</dd></div>
-              <div><dt>Timeline</dt><dd>{PCI_DSS_OFFER.timeline}</dd></div>
-            </dl>
-            <span className={securityStyles.offerMore}>View the offer <ArrowRight size={18} aria-hidden="true" /></span>
-          </Link>
           <div className={securityStyles.groupStrip} aria-labelledby="group-services-title">
             <p id="group-services-title" className={securityStyles.groupLabel}>Also from SuleZeen</p>
             <div className={securityStyles.groupGrid}>
@@ -191,7 +176,7 @@ export default function CybersecurityPage() {
 
       <section className={styles.explore} aria-labelledby="community-resources-title">
         <div className={styles.container}>
-          <p className={styles.eyebrow}>02 / Inside <CyberLogo variant="inline" /></p>
+          <p className={styles.eyebrow}>01 / Inside <CyberLogo variant="inline" /></p>
           <h2 id="community-resources-title" className="scroll-mt-24">Cybersecurity research<br /><span>and tools.</span></h2>
           <div className={styles.areaGrid} data-stagger>
             {communityAreas.map(area => <article key={area.name} className={styles.area}>
@@ -209,7 +194,7 @@ export default function CybersecurityPage() {
 
       <section id="security-scope" className="shell editorial-section scroll-mt-24">
         <div className="grid gap-6 md:grid-cols-[0.45fr_1fr] md:gap-16">
-          <p className="section-index">03 / Security services from SuleZeen</p>
+          <p className="section-index">02 / Security services from SuleZeen</p>
           <div>
             <h2 className="display-2 max-w-2xl">A defined scope.<br />A usable handover.</h2>
             <p className="lede mt-5 max-w-2xl">
@@ -227,6 +212,7 @@ export default function CybersecurityPage() {
                 <p className="section-index">0{index + 1}</p>
                 <h3 className="mt-3 text-2xl font-semibold leading-tight">{service.title}</h3>
                 <p className="mt-4 text-sm leading-7 text-muted-foreground">{service.scope}</p>
+                <Link href={`/cybersecurity/${service.slug}`} className={`${styles.inlineLink} mt-5`}>What it entails <ArrowRight size={16} aria-hidden="true" /></Link>
               </div>
               <div>
                 <p className="eyebrow">The handover</p>
@@ -244,7 +230,7 @@ export default function CybersecurityPage() {
       <section className="border-y border-hairline">
         <div className="shell editorial-section">
           <div className="grid gap-6 md:grid-cols-[0.45fr_1fr] md:gap-16">
-            <p className="section-index">04 / How the work moves</p>
+            <p className="section-index">03 / How the work moves</p>
             <div>
               <h2 className="display-2 max-w-2xl">A finding is the beginning.</h2>
               <p className="lede mt-5 max-w-2xl">
@@ -260,7 +246,7 @@ export default function CybersecurityPage() {
       <section className="shell editorial-section" aria-labelledby="enterprise-security-title">
         <div className="blueprint-panel grid gap-10 p-7 sm:p-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20 lg:p-14">
           <div>
-            <p className="font-code text-xs uppercase tracking-[0.12em] text-white/70">05 / Enterprise security, your way</p>
+            <p className="font-code text-xs uppercase tracking-[0.12em] text-white/70">04 / Enterprise security, your way</p>
             <h2 id="enterprise-security-title" className="mt-7 font-headline text-3xl font-semibold leading-tight sm:text-4xl">
               Security engineering<br />for enterprise teams.
             </h2>

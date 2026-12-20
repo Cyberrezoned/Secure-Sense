@@ -6,6 +6,7 @@ import { ArrowDown, ArrowRight, ArrowUpRight, Clapperboard, Layers3, ShieldCheck
 import { WorkflowExplorer } from '@/components/company/workflow-explorer';
 import { CtaBanner } from '@/components/company/cta-banner';
 import { ProductReel } from '@/components/company/product-reel';
+import { ServicesShowcase } from '@/components/cybersecurity/services-showcase';
 import { COMPANY_DESCRIPTION, practices, SULEZEEN_MVP_URL } from '@/lib/company';
 import { CALL_HREF } from '@/lib/contact';
 import { pageMetadata } from '@/lib/page-metadata';
@@ -45,6 +46,8 @@ export default function HomePage() {
       </section>
 
       <ProductReel />
+
+      <ServicesShowcase id="security-services" eyebrow="Security services from ZeenTheCyber" />
 
       <nav id="explore" aria-label="Explore SuleZeen" className="shell scroll-mt-24 pb-12">
         <div className="practice-directory" data-stagger>

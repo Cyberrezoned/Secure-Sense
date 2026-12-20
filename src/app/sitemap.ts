@@ -3,6 +3,7 @@ import type { MetadataRoute } from 'next';
 import { articles } from '@/lib/articles';
 import { courseSteps, courses } from '@/lib/learn';
 import { SITE_URL } from '@/lib/site';
+import { securityServices, servicePath } from '@/lib/services';
 
 /** Public routes only. The Signal Desk is deliberately absent. */
 const routes: Array<{ path: string; priority: number; changeFrequency: 'daily' | 'weekly' | 'monthly' }> = [
@@ -10,7 +11,7 @@ const routes: Array<{ path: string; priority: number; changeFrequency: 'daily' |
   { path: '/studio', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/supply-chain', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/cybersecurity', priority: 0.9, changeFrequency: 'monthly' },
-  { path: '/cybersecurity/pci-dss-readiness', priority: 0.8, changeFrequency: 'monthly' },
+  ...securityServices.map(service => ({ path: servicePath(service), priority: 0.8, changeFrequency: 'monthly' as const })),
   { path: '/platform', priority: 0.9, changeFrequency: 'weekly' },
   { path: '/solutions', priority: 0.8, changeFrequency: 'monthly' },
   { path: '/integrations', priority: 0.7, changeFrequency: 'monthly' },

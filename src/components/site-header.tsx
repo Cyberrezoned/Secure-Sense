@@ -30,6 +30,7 @@ const companyNavItems = [
 
 const communityNavItems = [
   { href: '/cybersecurity', label: 'Overview' },
+  { href: '/cybersecurity#services', label: 'Services' },
   { href: '/cybersecurity#news', label: 'News' },
   { href: '/community', label: 'Research' },
   { href: '/platform', label: 'Security tools' },

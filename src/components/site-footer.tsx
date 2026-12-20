@@ -55,7 +55,9 @@ const cyberFooterGroups = [
   {
     title: 'Security support',
     links: [
-      { href: '/cybersecurity#security-scope', label: 'Security services' },
+      { href: '/cybersecurity#services', label: 'Security services' },
+      { href: '/cybersecurity/pci-dss-readiness', label: 'PCI DSS readiness' },
+      { href: '/cybersecurity/penetration-testing', label: 'Penetration testing' },
       { href: '/solutions', label: 'Industry solutions' },
       { href: '/contact?securityReview=1', label: 'Request a security review' },
     ],
