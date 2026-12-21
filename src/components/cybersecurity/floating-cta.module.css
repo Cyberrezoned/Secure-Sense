@@ -1,6 +1,0 @@
-.cta { position: fixed; right: 24px; bottom: 24px; z-index: 40; display: inline-flex; align-items: center; gap: 10px; padding: 15px 22px; background: #7ee03a; color: #08233f; font-family: var(--font-sans), sans-serif; font-size: 15px; font-weight: 800; text-decoration: none; box-shadow: 0 16px 36px -12px #08233fb3; opacity: 0; transform: translateY(16px); pointer-events: none; transition: opacity .25s ease, transform .25s ease; }
-.visible { opacity: 1; transform: none; pointer-events: auto; }
-.cta:hover { background: #6fd12c; }
-.cta:focus-visible { outline: 2px solid #08233f; outline-offset: 3px; }
-@media (max-width: 640px) { .cta { left: 16px; right: 16px; bottom: 16px; justify-content: center; } }
-@media (prefers-reduced-motion: reduce) { .cta { transition: none; transform: none; } }

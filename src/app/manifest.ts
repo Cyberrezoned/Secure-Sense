@@ -1,11 +1,12 @@
 import type { MetadataRoute } from 'next';
+import { COMPANY_DESCRIPTION } from '@/lib/company';
 import { SITE_NAME } from '@/lib/site';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: SITE_NAME,
     short_name: SITE_NAME,
-    description: 'Dispatch, tracking and verified handover for agricultural marketplaces.',
+    description: COMPANY_DESCRIPTION,
     start_url: '/',
     display: 'standalone',
     background_color: '#F5F7EE',

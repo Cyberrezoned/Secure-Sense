@@ -1,28 +1,156 @@
 {
   "cyber": [
     {
-      "title": "Multiple Vulnerabilities in NGINX Could Allow for Remote Code Execution",
-      "url": "https://www.cisecurity.org/advisory/multiple-vulnerabilities-in-nginx-could-allow-for-remote-code-execution_2026-136",
-      "date": "2026-11-19T16:55:05+00:00",
+      "title": "Critical Keycloak flaw reportedly exploited to hijack accounts",
+      "url": "https://www.bleepingcomputer.com/news/security/critical-keycloak-flaw-reportedly-exploited-to-hijack-accounts/",
+      "date": "2026-12-21T03:53:54+00:00",
+      "publisher": "BleepingComputer",
+      "excerpt": "A critical Keycloak authentication bypass vulnerability is reportedly being exploited in attacks, allowing threat actors to take over user accounts, including administrators' accounts, without…",
+      "image": "https://www.bleepstatic.com/content/hl-images/2022/10/09/cyber-key.jpg"
+    },
+    {
+      "title": "Hacker sentenced for Russian-backed attacks on U.S. energy sector",
+      "url": "https://www.bleepingcomputer.com/news/security/hacker-sentenced-for-russian-backed-attacks-on-us-energy-sector/",
+      "date": "2026-12-20T15:26:44+00:00",
+      "publisher": "BleepingComputer",
+      "excerpt": "A hacker has been sentenced to 100 months in prison for working with a Russian state-sponsored attack group to breach and disrupt systems at…",
+      "image": "https://www.bleepstatic.com/content/hl-images/2026/10/08/Hacker_prison.jpg"
+    },
+    {
+      "title": "Mitel Details Eight Exploited MiCollab Flaws as CISA Sounds Alarm",
+      "url": "https://www.securityweek.com/mitel-details-eight-exploited-micollab-flaws-as-cisa-sounds-alarm/",
+      "date": "2026-12-20T11:00:00+00:00",
+      "publisher": "SecurityWeek",
+      "excerpt": "CISA has added all eight defects to its KEV catalog, urging federal civilian agencies to patch them within three days. The post Mitel Details…",
+      "image": "https://www.securityweek.com/wp-content/uploads/2026/11/Mitel.jpeg"
+    },
+    {
+      "title": "Fake fixes in OpenAI Codex, Claude Code GitHub Issues push malware",
+      "url": "https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/",
+      "date": "2026-12-19T15:26:32+00:00",
+      "publisher": "BleepingComputer",
+      "excerpt": "Threat actors are replying to GitHub bug reports with tailored fake fixes that trick users into running a PowerShell command that installs malware. The…",
+      "image": "https://www.bleepstatic.com/content/hl-images/2026/12/11/GitHub.jpg"
+    },
+    {
+      "title": "Konami breach impacts up to 2.24 million accounts dating back to 2003",
+      "url": "https://www.bleepingcomputer.com/news/security/konami-breach-impacts-up-to-224-million-accounts-dating-back-to-2003/",
+      "date": "2026-12-19T15:17:34+00:00",
+      "publisher": "BleepingComputer",
+      "excerpt": "Japanese gaming giant Konami disclosed that hackers accessed systems storing account data dating back to 2003 on its online store, Konami Style. [...]",
+      "image": "https://www.bleepstatic.com/content/hl-images/2026/12/18/konami.jpg"
+    },
+    {
+      "title": "Fresh Acronis cPanel Backup Plugin Flaws Exploited in Attacks",
+      "url": "https://www.securityweek.com/fresh-acronis-cpanel-backup-plugin-flaws-exploited-in-attacks/",
+      "date": "2026-12-19T12:58:06+00:00",
+      "publisher": "SecurityWeek",
+      "excerpt": "Acronis warns that two high-severity local privilege escalation flaws have been exploited in limited, targeted attacks. The post Fresh Acronis cPanel Backup Plugin Flaws…",
+      "image": "https://www.securityweek.com/wp-content/uploads/2024/07/Acronis.jpeg"
+    },
+    {
+      "title": "Russian Jailed in US for Role in ICS Hacking Spree",
+      "url": "https://www.securityweek.com/russian-jailed-in-us-for-role-in-ics-hacking-spree/",
+      "date": "2026-12-19T12:24:27+00:00",
+      "publisher": "SecurityWeek",
+      "excerpt": "Artem Revenskii worked with Sector16, a Russian government-sponsored group, on hacking operations targeting ICS and SCADA systems. The post Russian Jailed in US for…",
+      "image": "https://www.securityweek.com/wp-content/uploads/2024/03/hacker-sentenced-prison.jpeg"
+    },
+    {
+      "title": "Google Finds New Way to Trigger Critical Linux Kernel Flaw Without Multipath TCP",
+      "url": "https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html",
+      "date": "2026-12-19T07:23:54+00:00",
+      "publisher": "The Hacker News",
+      "excerpt": "A critical flaw in the Linux kernel's TCP code has been triggered over a single ordinary TCP connection, in a lab test that Google…",
+      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg1-f8jWAlpgO2yNXevoT48AZpPpg7bi8Ti4mrMpa2JB_amf2oHKqPnXxrIqvlLFe_5DtLWhTMKGJ5BGCsPyjvFcpax21IpFf5Yk4l3sA3ahcu7uo1AGapPjoVDmg2fpi1bg-_sfui7xqVsyje2rGLZv3MW0JdaXWqbVTUXbY116b_J0uJGfjr8wfd4F6c/s1600/linux-tcp%20%281%29.png"
+    },
+    {
+      "title": "Five Fake Meta Muse Apps on Apple's App Store Hijack Facebook Accounts Despite 2FA",
+      "url": "https://thehackernews.com/2026/12/five-fake-meta-muse-apps-on-apples-app.html",
+      "date": "2026-12-19T06:57:04+00:00",
+      "publisher": "The Hacker News",
+      "excerpt": "Meta is introducing a new optional feature called Interests to its Muse artificial intelligence (AI) agent that lets it share users' interests and shopping…",
+      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjwoo4Wap-jwbcwy1IStNORHtrjfliSjkLrvdKoOZqfdkJCcMMbxAtjht0QEt5aD-3CUw2cKFgQEBGR6_UJ0ECE_K2mygff9o5wnkkaTnDz9jfM7lhGJ2dwfjHj3xP-L7TEESsFHNb7ighp6pICPDj66UMQeHl5hNmIVOgTJzFyHXQi8HUpidty6rS0w0E/s1600/muse-agen.png"
+    },
+    {
+      "title": "Hackers Exploit Two Acronis Backup Plugin Flaws Threatening Linux Hosting Servers",
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-two-acronis-backup.html",
+      "date": "2026-12-19T06:49:06+00:00",
+      "publisher": "The Hacker News",
+      "excerpt": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA), on Friday, added two high-severity security vulnerabilities impacting impacting Acronis Backup plugin for cPanel and WebHost…",
+      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh6C_sZ2CzzYizrj3pXzfsG56pdn_O9BNXwI8LtgFoCEuSK_lqoWII3akszeDsuZ4xD4L_O_Vr5Btw0xpiSPsEbdUhpPXVdpH640En2yV-0dVMKQpSCxkySJ_9G9WHQPygmhU6Y94oTZgBAqpu2S0NN0Ve1yl2NPD0RI5KMTgfpGTyHwQg8QLFosGDH5uzT/s1600/whm.jpg"
+    },
+    {
+      "title": "Multiple Vulnerabilities in Mitel MiCollab and MiVoice Business Solution Virtual Instance Could Allow for Arbitrary Code Execution",
+      "url": "https://www.cisecurity.org/advisory/multiple-vulnerabilities-in-mitel-micollab-and-mivoice-business-solution-virtual-instance-could-allow-for-arbitrary-code-execution_2026-162",
+      "date": "2026-12-19T01:08:49+00:00",
       "publisher": "Center for Internet Security",
-      "excerpt": "Multiple vulnerabilities have been discovered in NGINX, the most severe of which could allow for remote code execution. NGINX is software used for web…",
+      "excerpt": "Multiple vulnerabilities have been discovered in Mitel MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI), the most severe of which could allow for…",
       "image": ""
     },
     {
-      "title": "Multiple Vulnerabilities in Oracle Products Could Allow for Remote Code Execution",
-      "url": "https://www.cisecurity.org/advisory/multiple-vulnerabilities-in-oracle-products-could-allow-for-remote-code-execution_2026-135",
-      "date": "2026-11-18T02:37:59+00:00",
+      "title": "New Rust-Based SUOMIRAT Backdoor With Worming Capabilities Deployed via ClickFix Attacks",
+      "url": "https://thehackernews.com/2026/12/new-rust-based-suomirat-backdoor-with.html",
+      "date": "2026-12-18T17:45:31+00:00",
+      "publisher": "The Hacker News",
+      "excerpt": "ClickFix social engineering lures served on compromised WordPress sites and delivered via the KongTuke traffic distribution system (TDS) are being used to deploy a…",
+      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgP4onPvPKbVn75Lyv9xAyoRqoyUyKE6xdLH4Lx0iK6JUzKbQPzZ78oueCtxMJ2yvlyy842D908kIuE0rPmD2SLaE4DLKkDtTWvNLGVSG9Z_zhkX5teQq100RGlgnRjejw8CHCTu77ja7PLtURU3ITWdV8_GxLNxsngiyY4NwxPOkm8F5IaO4c0Ijms2-9e/s1600/click.jpg"
+    },
+    {
+      "title": "In Other News: Deloitte Breach Affects 390k, Google’s Gemini Titanium, Record Crypto Theft",
+      "url": "https://www.securityweek.com/in-other-news-deloitte-breach-affects-390k-googles-gemini-titanium-record-crypto-theft/",
+      "date": "2026-12-18T14:36:17+00:00",
+      "publisher": "SecurityWeek",
+      "excerpt": "Noteworthy stories that might have slipped under the radar: NemesIIS worm, Barnes & Noble cybersecurity incident, critical VMware Kubernetes flaw. The post In Other…",
+      "image": "https://www.securityweek.com/wp-content/uploads/2023/10/cybersecurity-news.jpg"
+    },
+    {
+      "title": "Multiple Vulnerabilities in PHP Could Allow for Remote Code Execution",
+      "url": "https://www.cisecurity.org/advisory/multiple-vulnerabilities-in-php-could-allow-for-remote-code-execution_2026-161",
+      "date": "2026-12-17T21:43:52+00:00",
       "publisher": "Center for Internet Security",
-      "excerpt": "Multiple vulnerabilities have been discovered in Oracle products, the most severe of which could allow for remote code execution. Depending on the privileges associated…",
+      "excerpt": "Multiple vulnerabilities have been discovered in PHP, the most severe of which could allow for remote code execution. PHP is a widely used, open-source…",
       "image": ""
     },
     {
-      "title": "Multiple Vulnerabilities in Microsoft Products Could Allow for Remote Code Execution",
-      "url": "https://www.cisecurity.org/advisory/multiple-vulnerabilities-in-microsoft-products-could-allow-for-remote-code-execution_2026-134",
-      "date": "2026-11-17T01:07:49+00:00",
+      "title": "Multiple Vulnerabilities in Cisco Products Could Allow for Arbitrary Code Execution",
+      "url": "https://www.cisecurity.org/advisory/multiple-vulnerabilities-in-cisco-products-could-allow-for-arbitrary-code-execution_2026-160",
+      "date": "2026-12-16T20:44:09+00:00",
       "publisher": "Center for Internet Security",
-      "excerpt": "Multiple vulnerabilities have been discovered in Microsoft products, the most severe of which could allow for remote code execution. Microsoft SharePoint Server is a…",
+      "excerpt": "Multiple vulnerabilities have been discovered in Cisco products, the most severe of which could allow for arbitrary code execution. Cisco ASA Software is the…",
       "image": ""
+    },
+    {
+      "title": "Multiple Vulnerabilities in Google Chrome Could Allow for Arbitrary Code Execution",
+      "url": "https://www.cisecurity.org/advisory/multiple-vulnerabilities-in-google-chrome-could-allow-for-arbitrary-code-execution_2026-159",
+      "date": "2026-12-16T10:17:33+00:00",
+      "publisher": "Center for Internet Security",
+      "excerpt": "Multiple vulnerabilities have been discovered in Google Chrome, the most severe of which could allow for arbitrary code execution. Google Chrome is a web…",
+      "image": ""
+    },
+    {
+      "title": "Active exploitation of vulnerability affecting Microsoft .NET Framework ASP.NET",
+      "url": "https://www.ncsc.gov.uk/news/active-exploitation-of-vulnerability-affecting-microsoft-net-framework-aspnet",
+      "date": "2026-12-09T12:00:00+00:00",
+      "publisher": "UK National Cyber Security Centre",
+      "excerpt": "The NCSC is urging UK organisations to take immediate action to mitigate CVE-2026-142748, a critical vulnerability affecting Microsoft .NET Framework ASP.NET.",
+      "image": "https://www.ncsc.gov.uk/sites/default/files/styles/uncropped_lg/public/images/alert-no-logo-red%402x.png?itok=CV-7SlZL"
+    },
+    {
+      "title": "NCSC advises urgent action on migration to post-quantum cryptography",
+      "url": "https://www.ncsc.gov.uk/news/ncsc-advises-urgent-action-on-migration-to-post-quantum-cryptography",
+      "date": "2026-12-02T12:00:00+00:00",
+      "publisher": "UK National Cyber Security Centre",
+      "excerpt": "US advisory on migration to post-quantum cryptography highlights the importance of the NCSC's timelines for organisations to prepare their transition.",
+      "image": "https://www.ncsc.gov.uk/sites/default/files/styles/uncropped_lg/public/images/alert-no-logo-night-purple%402x.png?itok=qfYztNKo"
+    },
+    {
+      "title": "NCSC statement on recent post-quantum cryptography research",
+      "url": "https://www.ncsc.gov.uk/news/ncsc-statement-on-recent-post-quantum-cryptography-research",
+      "date": "2026-12-01T12:00:00+00:00",
+      "publisher": "UK National Cyber Security Centre",
+      "excerpt": "A statement from Ollie Whitehouse, Chief Technology Officer at the NCSC, on recent research into cryptography and explains why its advice to organisations preparing…",
+      "image": "https://www.ncsc.gov.uk/sites/default/files/styles/uncropped_lg/public/images/alert-no-logo-red%402x.png?itok=CV-7SlZL"
     },
     {
       "title": "NCSC scheme will help critical organisations test their cyber defences",
@@ -30,171 +158,139 @@
       "date": "2026-11-11T12:00:00+00:00",
       "publisher": "UK National Cyber Security Centre",
       "excerpt": "New NCSC Cyber Adversary Simulation scheme will help critical organisations strengthen their resilience through rigorous, real-world testing by trusted providers.",
-      "image": ""
-    },
-    {
-      "title": "Multiple Vulnerabilities in Fortinet Products Could Allow for Arbitrary Code Execution",
-      "url": "https://www.cisecurity.org/advisory/multiple-vulnerabilities-in-fortinet-products-could-allow-for-arbitrary-code-execution_2026-133",
-      "date": "2026-11-11T05:39:09+00:00",
-      "publisher": "Center for Internet Security",
-      "excerpt": "Multiple vulnerabilities have been discovered in Fortinet FortiOS, FortiManager, FortiAnalyzer, and other Fortinet products, the most severe of which could allow for arbitrary code…",
-      "image": ""
-    },
-    {
-      "title": "Cyber chief: UK facing AI-powered attacks on critical infrastructure within two years",
-      "url": "https://www.ncsc.gov.uk/news/cyber-chief-uk-facing-ai-powered-attacks-on-critical-infrastructure-in-two-years",
-      "date": "2026-11-03T12:00:00+00:00",
-      "publisher": "UK National Cyber Security Centre",
-      "excerpt": "The NCSC warns that ‘tech on the cheap’ has left UK organisations exposed to AI uncovering and exploiting longstanding cyber security weaknesses and calls…",
-      "image": ""
-    },
-    {
-      "title": "Critical security issue affecting PHP",
-      "url": "https://www.ncsc.gov.uk/news/critical-security-issue-affecting-php",
-      "date": "2026-10-21T12:00:00+00:00",
-      "publisher": "UK National Cyber Security Centre",
-      "excerpt": "Updated: The NCSC is encouraging UK organisations to take immediate action to mitigate a security issue affecting PHP (CVE-2026-109618 and CVE-2026-109619).",
-      "image": ""
-    },
-    {
-      "title": "China-linked malicious actors called out by UK and international partners for targeting sensitive data globally",
-      "url": "https://www.ncsc.gov.uk/news/china-linked-actors-called-out-by-uk-and-international-partners-for-targeting-sensitive-data",
-      "date": "2026-10-08T12:00:00+00:00",
-      "publisher": "UK National Cyber Security Centre",
-      "excerpt": "Joint advisory with international partners highlights malicious targeting of organisations from a range of sectors across the globe.",
-      "image": ""
+      "image": "https://www.ncsc.gov.uk/sites/default/files/styles/uncropped_lg/public/2026-11/cyas-scheme-launch-news.jpg?itok=tlatzvlT"
     }
   ],
   "supply": [
     {
-      "title": "Meta strikes deals to boost low-carbon materials production",
-      "url": "https://www.supplychaindive.com/news/meta-strikes-deals-to-boost-low-carbon-materials-production/875095/",
-      "date": "2026-11-19T17:30:00+00:00",
+      "title": "Mary Kay taps R&D vet to serve as chief supply chain officer",
+      "url": "https://www.supplychaindive.com/news/mary-kay-taps-rd-vet-to-serve-as-chief-supply-chain-officer/886192/",
+      "date": "2026-12-18T16:35:25+00:00",
       "publisher": "Supply Chain Dive",
-      "excerpt": "The multiyear agreements would cover concrete, plastics and steel and help offset emissions in Meta’s data center supply chain, the Facebook parent company said.",
-      "image": "https://imgproxy.divecdn.com/6gTMD9MlsGwSHHCF9s46CtCj2TNjw3fcdxEvQerJkjI/g:ce/rs:fill:1600:900:1/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9NZXRhXzd2bHNPcGcuanBn.webp"
+      "excerpt": "Deanna Fell will now lead manufacturing, procurement, engineering, planning, transportation, distribution and logistics for the beauty company.",
+      "image": "https://imgproxy.divecdn.com/5qqbHIrFzG_hW62NEjckgDdvFZlWZtjjBx-C6b-wIzQ/g:ce/rs:fill:1600:900:1/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9Bc3NldC0xLUoyMDE1NDQ4LUdCLTA0OS1Hcm91cC5qcGc=.webp"
     },
     {
-      "title": "Honda invests $462M in Alabama plant to boost production",
-      "url": "https://www.supplychaindive.com/news/honda-invests-462m-in-alabama-plant-to-boost-production/875189/",
-      "date": "2026-11-19T16:33:34+00:00",
+      "title": "Core producer prices rise 4.9%, spurred by tariffs, AI supply shocks",
+      "url": "https://www.supplychaindive.com/news/core-producer-prices-rise-49-spurred-by-tariffs-ai-supply-shocks/886023/",
+      "date": "2026-12-18T15:41:33+00:00",
       "publisher": "Supply Chain Dive",
-      "excerpt": "The automaker will use the funds to increase production capacity of high-demand models.",
-      "image": "https://imgproxy.divecdn.com/Z0WSqmKYkwBgjEzF8LZ4_pj9rHj1rThcb7_ED41JBJc/g:ce/rs:fill:1600:900:1/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9wcmV2aWV3LTkyOHg1MjJfMV9GRzFGalFkLmpwZw==.webp"
+      "excerpt": "“Inflation is persistently too high, and its risks are tilted to the upside,” John Williams, president of the Federal Reserve Bank of New York,…",
+      "image": "https://imgproxy.divecdn.com/ZnYE3pV3MniPJG0YBpEVEJ_PsDrCHsAD_oEdCri0k1Q/g:ce/rs:fill:1600:900:1/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9HZXR0eUltYWdlcy0xNTIxODMxNjkuanBn.webp"
     },
     {
-      "title": "How Home Depot built the missing logistics piece for its Pro business",
-      "url": "https://www.supplychaindive.com/news/how-home-depot-built-the-missing-logistics-piece-for-its-pro-business/874331/",
-      "date": "2026-11-19T15:58:00+00:00",
+      "title": "Campbell’s freight costs pushed higher by truck driver shortage",
+      "url": "https://www.supplychaindive.com/news/campbells-freight-costs-pushed-higher-by-truck-driver-shortage/886112/",
+      "date": "2026-12-18T12:35:00+00:00",
       "publisher": "Supply Chain Dive",
-      "excerpt": "Through new flatbed distribution centers, acquisitions and technology, the home improvement retailer has enhanced its last-mile delivery capabilities to better serve contractor customers.",
-      "image": ""
+      "excerpt": "The food maker’s transportation costs exceeded the double-digit increase expected in the first quarter, EVP and CFO Todd Cunfer said.",
+      "image": "https://imgproxy.divecdn.com/wQanLxJf45rwePLDQm_K6me04LViH39jg7NzYAbaknQ/g:nowe:0:251/c:2500:1412/rs:fill:1600:900:1/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9HZXR0eUltYWdlcy0yMjE4MzA5NTIzX1VDRVJmZjMuanBn.webp"
     },
     {
-      "title": "How Brooks Running is using supplier data to address human rights risks",
-      "url": "https://www.supplychaindive.com/news/how-brooks-running-is-using-supplier-data-to-address-human-rights-risks/875090/",
-      "date": "2026-11-19T15:07:46+00:00",
+      "title": "Aramex to enter eight African markets, expand Nigeria network to 31 states",
+      "url": "https://www.foodbusinessmea.com/aramex-to-enter-eight-african-markets-expand-nigeria-network-to-31-states/",
+      "date": "2026-12-18T10:49:48+00:00",
+      "publisher": "Food Business Africa",
+      "excerpt": "In Lagos, Aramex has opened a bonded warehouse at the airport and expects to work with local authorities on the airport's cargo village.",
+      "image": "https://www.foodbusinessmea.com/wp-content/uploads/2026/12/aramex-truck-web-e1797590783825.jpg"
+    },
+    {
+      "title": "Velder to close cheese site in Bruges",
+      "url": "https://www.foodbusinessmea.com/velder-to-close-cheese-site-in-bruges/",
+      "date": "2026-12-18T10:32:16+00:00",
+      "publisher": "Food Business Africa",
+      "excerpt": "The proposed closure could affect 160 jobs.",
+      "image": "https://www.foodbusinessmea.com/wp-content/uploads/2026/12/Untitled-Design-2026-12-18T104924.087.jpg"
+    },
+    {
+      "title": "Emirates SkyCargo expands freighter network to 68 destinations with 10 new aircraft",
+      "url": "https://www.foodbusinessmea.com/emirates-skycargo-expands-freighter-network-to-68-destinations-with-10-new-aircraft/",
+      "date": "2026-12-18T10:31:10+00:00",
+      "publisher": "Food Business Africa",
+      "excerpt": "Emirates SkyCargo will launch a new freighter service connecting Addis Ababa in Ethiopia and Entebbe in Uganda with Dubai from 21 December.",
+      "image": "https://www.foodbusinessmea.com/wp-content/uploads/2026/12/Untitled-Design-43-e1797589734496.jpg"
+    },
+    {
+      "title": "JESA Farm Dairy introduces lime yoghurt",
+      "url": "https://www.foodbusinessmea.com/jesa-farm-dairy-introduces-lime-yoghurt/",
+      "date": "2026-12-18T10:29:15+00:00",
+      "publisher": "Food Business Africa",
+      "excerpt": "The lime-flavoured product adds to the company's broader innovation.",
+      "image": "https://www.foodbusinessmea.com/wp-content/uploads/2026/12/Untitled-Design-2026-12-18T105437.457.jpg"
+    },
+    {
+      "title": "New York City passes bill tightening oversight on Amazon delivery model",
+      "url": "https://www.supplychaindive.com/news/new-york-city-passes-bill-tightening-oversight-on-amazon-delivery-model/886050/",
+      "date": "2026-12-17T21:29:00+00:00",
       "publisher": "Supply Chain Dive",
-      "excerpt": "The brand conducts an annual mock detention exercise with suppliers to improve visibility over a broader range of materials and downstream compliance.",
-      "image": "https://imgproxy.divecdn.com/hgSDgbfCfVPRovwWu1c2n5ip-mBINSqs9oPoPQBkLDQ/g:ce/rs:fill:1600:900:1/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9TMjNfQVBSX1RyYWlsTG9va2Jvb2tfSG9vZFJpdmVyX0ltYWdlXzEuanBn.webp"
-    },
-    {
-      "title": "Morocco warns it could become tomato importer within three years",
-      "url": "https://www.foodbusinessmea.com/morocco-warns-it-could-become-tomato-importer-within-three-years/",
-      "date": "2026-11-19T12:41:13+00:00",
-      "publisher": "Food Business Africa",
-      "excerpt": "Yields have fallen from 250 to 150 tons per hectare, while greenhouse cultivation in Chtouka Ait Baha has declined from 8,000 to 4,000 hectares.",
-      "image": ""
-    },
-    {
-      "title": "Kraft Heinz, Egypt launch three-year programme to train 3,900 tomato farmers",
-      "url": "https://www.foodbusinessmea.com/kraft-heinz-egypt-launch-three-year-programme-to-train-3900-tomato-farmers/",
-      "date": "2026-11-19T12:21:43+00:00",
-      "publisher": "Food Business Africa",
-      "excerpt": "The programme will establish field schools, each comprising about 20 farmers, and training-of-trainers initiatives to extend technical knowledge and improve pest management practices.",
-      "image": ""
-    },
-    {
-      "title": "Nigeria breaks ground on US$3.5B Bakassi deep-water port",
-      "url": "https://www.foodbusinessmea.com/nigeria-breaks-ground-on-us3-5b-bakassi-deep-water-port/",
-      "date": "2026-11-19T11:51:33+00:00",
-      "publisher": "Food Business Africa",
-      "excerpt": "The development includes a 260-kilometre highway connecting the port with inland markets.",
-      "image": ""
-    },
-    {
-      "title": "ICAR opens genome editing centre, farmer training hub in Bengaluru",
-      "url": "https://www.foodbusinessmea.com/icar-opens-genome-editing-centre-farmer-training-hub-in-bengaluru/",
-      "date": "2026-11-19T10:00:26+00:00",
-      "publisher": "Food Business Africa",
-      "excerpt": "The Centre of Excellence for Genome Editing, equipped with a Biosafety Level-II Laboratory, marks an important step towards strengthening advanced biotechnology research and genome-editing…",
-      "image": ""
+      "excerpt": "Amazon has threatened to move last-mile operations out of the city if the Delivery Protection Act passed. Now, the bill is a step away…",
+      "image": "https://imgproxy.divecdn.com/WkGKuP7VUNtMez9o3JgTLiyuk50RpMs7F2S4OG0758w/g:ce/rs:fill:1600:900:1/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9HZXR0eUltYWdlcy0yMjI3MTQyOTEyLmpwZw==.webp"
     }
   ],
   "studio": [
     {
-      "title": "YouTube Creators Win Big at the Inaugural Clio Creator Awards",
-      "url": "https://blog.youtube/news-and-events/youtube-creators-clio-creator-awards-2026/",
-      "date": "2026-11-19T18:00:00+00:00",
-      "publisher": "YouTube Blog",
-      "excerpt": "Transformative YouTube creators like iShowSpeed and Michelle Khare took home Grand awards at the inaugural Clio Creator Awards.",
-      "image": ""
-    },
-    {
-      "title": "Twitter (X) Analytics: How to Find Them + Free Options",
-      "url": "https://buffer.com/resources/twitter-analytics/",
-      "date": "2026-11-19T06:00:00+00:00",
-      "publisher": "Buffer",
-      "excerpt": "Everything you need to know about Twitter analytics, including how to find key metrics and how to use them to make smarter decisions.",
-      "image": "https://storage.ghost.io/c/6d/21/6d217297-aa70-41fe-b68d-e29e411dd3ed/content/images/2026/11/X-Twitter-Analytics--1-.png"
-    },
-    {
-      "title": "11 Trending Songs on TikTok in November 2026 (+ How to Use Them)",
+      "title": "13 Trending Songs on TikTok in December 2026 (+ How to Use Them)",
       "url": "https://buffer.com/resources/trending-songs-tiktok/",
-      "date": "2026-11-18T09:00:00+00:00",
+      "date": "2026-12-18T09:00:00+00:00",
       "publisher": "Buffer",
-      "excerpt": "An up-to-date list of the most viral songs and sounds on TikTok in November 2026 — and how to use them to boost your…",
+      "excerpt": "An up-to-date list of the most viral songs and sounds on TikTok in December 2026 — and how to use them to boost your…",
       "image": "https://storage.ghost.io/c/6d/21/6d217297-aa70-41fe-b68d-e29e411dd3ed/content/images/2025/11/TrendingSounds-Tiktok-1.png"
     },
     {
-      "title": "Coming soon to YouTube: A first look at the next wave of must-see creator-led entertainment",
-      "url": "https://blog.youtube/news-and-events/youtube-creator-premieres-slate-2026/",
-      "date": "2026-11-18T04:00:00+00:00",
+      "title": "The 10 Best AI Writing Tools in 2027 (Tested by a Professional Writer)",
+      "url": "https://buffer.com/resources/ai-writing-tools/",
+      "date": "2026-12-18T06:00:00+00:00",
+      "publisher": "Buffer",
+      "excerpt": "I write for a living and tested the best AI writing tools of 2027. Here are 10 I'd recommend, matched to the job they…",
+      "image": "https://storage.ghost.io/c/6d/21/6d217297-aa70-41fe-b68d-e29e411dd3ed/content/images/2026/05/ai-writing-tools.png"
+    },
+    {
+      "title": "Inside The Human Element, Johnny Harris’s new documentary series",
+      "url": "https://blog.youtube/creator-and-artist-stories/johnny-harris-human-element-interview/",
+      "date": "2026-12-17T19:00:00+00:00",
+      "publisher": "YouTube Blog",
+      "excerpt": "Johnny Harris discusses stepping out from behind the desk for his new series, The Human Element, and building Newpress to support independent, creator-led journalism…",
+      "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/135053_YouTube_The_Human_Elemen.max-600x600.format-webp.webp"
+    },
+    {
+      "title": "The 8 Best Social Media Monitoring Tools for 2027 (Free and Paid)",
+      "url": "https://buffer.com/resources/social-media-monitoring-tools/",
+      "date": "2026-12-17T11:00:00+00:00",
+      "publisher": "Buffer",
+      "excerpt": "The 8 best social media monitoring tools for replying to comments, handling customer service, and catching mentions you're not tagged in.",
+      "image": "https://storage.ghost.io/c/6d/21/6d217297-aa70-41fe-b68d-e29e411dd3ed/content/images/2026/01/social-media-monitoring-tools.png"
+    },
+    {
+      "title": "13 Trending Sounds on Instagram in December 2026 (+ How to Use Them)",
+      "url": "https://buffer.com/resources/trending-audio-instagram/",
+      "date": "2026-12-17T07:00:00+00:00",
+      "publisher": "Buffer",
+      "excerpt": "Stop chasing the tail-end of Instagram audio trends — here are the latest trending songs on Instagram in December 2026.",
+      "image": "https://storage.ghost.io/c/6d/21/6d217297-aa70-41fe-b68d-e29e411dd3ed/content/images/2025/11/TrendingSounds-Instagram.png"
+    },
+    {
+      "title": "Celebrating a breakout year for YouTube Music Foundry",
+      "url": "https://blog.youtube/creator-and-artist-stories/youtube-music-foundry-class-2026-recap/",
+      "date": "2026-12-16T17:00:00+00:00",
       "publisher": "YouTube Blog",
       "excerpt": "",
-      "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/2305641442.max-600x600.format-webp.webp"
+      "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/YTM_Foundry_NeonLockup.max-600x600.format-webp.webp"
     },
     {
-      "title": "How to Schedule TikTok Posts on Desktop and Mobile (Free Guide)",
-      "url": "https://buffer.com/resources/how-to-schedule-tiktok-posts/",
-      "date": "2026-11-17T08:00:00+00:00",
-      "publisher": "Buffer",
-      "excerpt": "Yes, you can schedule TikTok posts. Here's how on desktop and mobile, TikTok's 10-day limit and account rules, and how to schedule further ahead…",
-      "image": "https://storage.ghost.io/c/6d/21/6d217297-aa70-41fe-b68d-e29e411dd3ed/content/images/2026/04/schedule-on-tiktok-with-buffer.png"
-    },
-    {
-      "title": "There from the start: YouTube Music celebrates Latin artists at Latin GRAMMY® 2026",
-      "url": "https://blog.youtube/news-and-events/youtube-latin-music-las-vegas-2026/",
-      "date": "2026-11-16T18:00:00+00:00",
+      "title": "YouTube AAPI Gala honors Lilly Singh and Watcher creators Ryan Bergara and Steven Lim",
+      "url": "https://blog.youtube/news-and-events/youtube-aapi-gala-lilly-singh-watcher/",
+      "date": "2026-12-16T13:35:00+00:00",
       "publisher": "YouTube Blog",
-      "excerpt": "Discover how YouTube celebrated Latin music week in Las Vegas, honoring Sandra Jimenez, hosting Daddy Yankee, and championing breakthrough artists worldwide.",
-      "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/MG_Youtube_LG_DY.max-600x600.format-webp.webp"
+      "excerpt": "YouTube honored Lilly Singh, Ryan Bergara and Steven Lim at the fourth annual AAPI Gala, highlighting personal storytelling and cultural specificity across creators.",
+      "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/LFL_2887_1.max-600x600.format-webp.webp"
     },
     {
-      "title": "Paddy Galloway dives deep with us on Video A/B, Ask Studio, and evolving over time",
-      "url": "https://blog.youtube/creator-and-artist-stories/creator-insider-paddy-galloway-youtube-ab-testing-ask-studio/",
-      "date": "2026-11-16T17:30:00+00:00",
+      "title": "The best of YouTube on TVs in 2026",
+      "url": "https://blog.youtube/news-and-events/best-youtube-on-tv-2026/",
+      "date": "2026-12-15T16:00:00+00:00",
       "publisher": "YouTube Blog",
-      "excerpt": "Paddy Galloway and YouTube's Amjad Hanif and Rene Ritchie explore how Dynamic Thumbnails and Video A/B testing help creators optimize retention.",
-      "image": ""
-    },
-    {
-      "title": "How Long Should Instagram Reels Be? We Analyzed 2.7 Million Reels",
-      "url": "https://buffer.com/resources/instagram-reels-length/",
-      "date": "2026-11-12T07:00:00+00:00",
-      "publisher": "Buffer",
-      "excerpt": "We analyzed 2.7 million Instagram Reels sent through Buffer. Reels between 90 seconds and three minutes reached 4–7% more people than each account's own…",
-      "image": "https://storage.ghost.io/c/6d/21/6d217297-aa70-41fe-b68d-e29e411dd3ed/content/images/2026/11/Instagram-Reels-Length-Study.png"
+      "excerpt": "See how people watched YouTube on TV in 2026 — from 900 million hours of podcasts and 2 billion hours of Shorts to new…",
+      "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/tv-outline-header.max-600x600.format-webp.webp"
     }
   ]
 }

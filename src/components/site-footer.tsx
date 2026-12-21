@@ -75,7 +75,7 @@ export function SiteFooter() {
             <BrandLockup />
 
             <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
-              {cyber ? 'A Nigerian cybersecurity community for people learning to defend digital systems. Read threat research, explore vulnerability data, and find practical guides to staying secure.' : <>Dispatch, tracking and verified handover for agricultural marketplaces. Built in Nigeria, with Web3 at the core. Home to the <CyberLogo variant="inline" /> cybersecurity community.</>}
+              {cyber ? 'Cybersecurity services for Nigerian organisations: penetration testing, compliance readiness, detection and response, and security engineering. ZeenTheCyber is part of SuleZeen.' : <>A technology company in Lagos, Nigeria: supply chain technology, cybersecurity through <CyberLogo variant="inline" />, and technology training through SuleZeen Studio.</>}
             </p>
 
             <div className="mt-6 space-y-2.5 text-sm text-muted-foreground">

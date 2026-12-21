@@ -1,34 +1,20 @@
-import type { LucideIcon } from 'lucide-react';
-import {
-  Activity, BellRing, Bug, Building2, ClipboardCheck, Cloud, CodeXml, CreditCard, FileSearch, FileText,
-  Fingerprint, Handshake, KeyRound, Landmark, Layers, Radar, Rocket, ScanSearch, ShieldCheck, Siren,
-  Target, TrendingUp, Users, Wrench,
-} from 'lucide-react';
-
 /**
- * ZeenTheCyber security services. Every service page, the services showcase
+ * ZeenTheCyber security services. Every service page, the services directory
  * and the sitemap are generated from this list, so edit the copy here.
  */
-
-type Item = { icon: LucideIcon; title: string; text?: string };
 
 export type SecurityService = {
   slug: string;
   name: string;
   /** Short label for cards and navigation. */
   label: string;
-  /** Big, bold hero line. Rendered with `accent` highlighted on its own line. */
-  headline: string;
-  accent: string;
-  /** One punchy line for cards. */
+  /** One line for the services directory. */
   hook: string;
   summary: string;
-  icon: LucideIcon;
-  outcomes: Item[];
   /** What the engagement entails, phase by phase. */
   phases: { title: string; text: string }[];
   coverage: { title: string; items: string[] };
-  deliverables: Item[];
+  deliverables: string[];
   audience: string[];
   timeline: string;
   pricing:
@@ -44,23 +30,14 @@ export const securityServices: SecurityService[] = [
     slug: 'pci-dss-readiness',
     name: 'PCI DSS Compliance Readiness',
     label: 'PCI DSS readiness',
-    headline: 'PCI DSS Compliance',
-    accent: 'Readiness.',
-    hook: 'Get card-payment ready for PCI DSS v4.0.1 in 4–6 weeks, at one fixed price.',
-    summary: 'Get your payment environment ready for PCI DSS v4.0.1, protect cardholder data, and build trust with your customers, partners and regulators.',
-    icon: CreditCard,
-    outcomes: [
-      { icon: ShieldCheck, title: 'Reduce payment risk' },
-      { icon: Handshake, title: 'Meet acquirer and partner requirements' },
-      { icon: CreditCard, title: 'Protect cardholder data' },
-      { icon: TrendingUp, title: 'Strengthen customer trust' },
-    ],
+    hook: 'Prepare your card-payment environment for PCI DSS v4.0.1 validation.',
+    summary: 'We prepare your payment environment for PCI DSS v4.0.1 validation: scope, gap assessment, remediation, documentation and an organised evidence pack.',
     phases: [
-      { title: 'Map your payment world', text: 'We learn how your business takes card payments and trace exactly where cardholder data is captured, sent, processed and stored. That map sets your PCI DSS scope.' },
+      { title: 'Map the payment environment', text: 'We learn how your business takes card payments and trace exactly where cardholder data is captured, sent, processed and stored. That map sets your PCI DSS scope.' },
       { title: 'Assess against v4.0.1', text: 'Every applicable PCI DSS v4.0.1 requirement is checked against your systems, people and processes, including the requirements that became mandatory in March 2025.' },
-      { title: 'Find the gaps and the risks', text: 'Each gap is recorded with its risk, the requirement it breaks and what it will take to close, so you can fix the most important things first.' },
+      { title: 'Record gaps and risks', text: 'Each gap is recorded with its risk, the requirement it breaks and what it will take to close, so you can fix the most important things first.' },
       { title: 'Fix and validate', text: 'We guide your team through remediation, then check every fix so it holds up when your assessor looks at it.' },
-      { title: 'Write what PCI DSS expects', text: 'We develop or update the security policies, procedures and documentation the standard requires, tailored to how you actually operate.' },
+      { title: 'Prepare the documentation', text: 'We develop or update the security policies, procedures and documentation the standard requires, tailored to how you actually operate.' },
       { title: 'Hand over the evidence', text: 'You receive a readiness report and an organised evidence pack, ready for your SAQ or a QSA assessment.' },
     ],
     coverage: {
@@ -68,10 +45,10 @@ export const securityServices: SecurityService[] = [
       items: ['Cardholder data flows and storage', 'Network segmentation and firewalls', 'Access control and MFA', 'Logging and monitoring', 'Vulnerability management and scanning', 'Secure software and payment pages', 'Third-party and service provider risk', 'Security policies and awareness'],
     },
     deliverables: [
-      { icon: FileSearch, title: 'PCI DSS gap assessment report' },
-      { icon: Wrench, title: 'Remediation plan and validation' },
-      { icon: Layers, title: 'Security policies and compliance documentation' },
-      { icon: ClipboardCheck, title: 'PCI DSS readiness report with evidence pack' },
+      'PCI DSS gap assessment report',
+      'Remediation plan and validation',
+      'Security policies and compliance documentation',
+      'PCI DSS readiness report with evidence pack',
     ],
     audience: ['Fintechs, payment service providers and switches', 'Merchants and e-commerce businesses that accept cards', 'Organisations asked by an acquirer or partner to prove PCI DSS compliance'],
     timeline: '4–6 weeks',
@@ -100,23 +77,14 @@ export const securityServices: SecurityService[] = [
     slug: 'penetration-testing',
     name: 'Penetration Testing & Red Teaming',
     label: 'Penetration testing',
-    headline: 'Find the way in',
-    accent: 'before attackers do.',
-    hook: 'Ethical hackers test your web apps, APIs, cloud and identity the way a real attacker would.',
-    summary: 'Our offensive security team attacks your systems with your permission, proves what an attacker could reach, and shows you exactly how to close each door.',
-    icon: Target,
-    outcomes: [
-      { icon: Bug, title: 'Find exploitable weaknesses' },
-      { icon: FileSearch, title: 'Proof, not guesswork' },
-      { icon: Wrench, title: 'Fixes ranked by risk' },
-      { icon: Handshake, title: 'Pass buyer security reviews' },
-    ],
+    hook: 'Authorised testing of your web applications, APIs, cloud and identity systems.',
+    summary: 'We test your systems with your written authorisation, demonstrate what an attacker could reach, and give your team a prioritised plan to fix it.',
     phases: [
       { title: 'Scope and rules of engagement', text: 'Together we agree the targets, the techniques we may use, test accounts, testing windows and emergency contacts. Nothing is touched outside the signed scope.' },
       { title: 'Reconnaissance and threat modelling', text: 'We map your attack surface the way an attacker would: exposed services, subdomains, APIs, leaked credentials and how your business logic can be abused.' },
       { title: 'Testing and exploitation', text: 'Manual testing, backed by tools, against the OWASP Top 10, API and cloud misconfigurations, broken access control and identity weaknesses. Findings are exploited safely to prove their real impact.' },
       { title: 'Evidence and reporting', text: 'Every finding comes with reproduction steps, screenshots, a severity rating and a business-impact explanation that your leadership can read.' },
-      { title: 'Remediation support', text: 'We walk your engineers through the fixes and answer questions while they work, so issues are closed properly rather than patched over.' },
+      { title: 'Remediation support', text: 'We walk your engineers through the fixes and answer questions while they work, so issues are fully closed.' },
       { title: 'Retest', text: 'Once fixes are in place we retest each finding and confirm in writing which ones are closed.' },
     ],
     coverage: {
@@ -124,10 +92,10 @@ export const securityServices: SecurityService[] = [
       items: ['Web applications', 'REST and GraphQL APIs', 'Mobile app back ends', 'Cloud environments (AWS, Azure, GCP)', 'Identity, SSO and MFA', 'External network perimeter', 'Internal network and Active Directory', 'Red team and social engineering, on request'],
     },
     deliverables: [
-      { icon: FileText, title: 'Executive summary for leadership' },
-      { icon: FileSearch, title: 'Technical report with reproducible findings' },
-      { icon: Wrench, title: 'Prioritised remediation plan' },
-      { icon: ClipboardCheck, title: 'Retest results and closure letter' },
+      'Executive summary for leadership',
+      'Technical report with reproducible findings',
+      'Prioritised remediation plan',
+      'Retest results and closure letter',
     ],
     audience: ['Startups facing a customer or investor security review', 'Banks, fintechs and regulated businesses with annual testing duties', 'Teams launching a new product, API or cloud migration'],
     timeline: 'Agreed at scoping',
@@ -147,17 +115,8 @@ export const securityServices: SecurityService[] = [
     slug: 'detection-and-response',
     name: 'Detection & Response',
     label: 'Detection & response',
-    headline: 'See the attack.',
-    accent: 'Stop the attack.',
-    hook: 'Detection rules, alert tuning and incident playbooks, so real threats get caught and handled fast.',
-    summary: 'We turn your security tools into a working early-warning system: the right logs, detections that fire on real attacks, less alert noise, and a clear plan for what happens next.',
-    icon: Radar,
-    outcomes: [
-      { icon: Radar, title: 'Catch real attacks earlier' },
-      { icon: BellRing, title: 'Less noise, more signal' },
-      { icon: Siren, title: 'A plan when it happens' },
-      { icon: Activity, title: 'Coverage you can measure' },
-    ],
+    hook: 'Detection rules, alert tuning and incident response playbooks for your monitoring tools.',
+    summary: 'We improve how your security tools detect attacks and how your team responds: log coverage, tested detection rules, fewer false positives and documented incident procedures.',
     phases: [
       { title: 'Visibility review', text: 'We check which logs you collect from endpoints, servers, cloud, identity and network, and map that coverage against MITRE ATT&CK to show your blind spots.' },
       { title: 'Detection engineering', text: 'We write and test detection rules for the attacks that matter to your business, in your SIEM or as portable Sigma rules.' },
@@ -171,12 +130,12 @@ export const securityServices: SecurityService[] = [
       items: ['Microsoft Sentinel and Defender', 'Splunk and Elastic', 'Wazuh', 'Suricata network detection', 'Sigma detection rules', 'CrowdStrike and other EDR', 'Cloud-native logging (AWS, Azure, GCP)', 'Microsoft Entra ID and Okta logs'],
     },
     deliverables: [
-      { icon: Radar, title: 'Detection coverage map against MITRE ATT&CK' },
-      { icon: CodeXml, title: 'Tested detection rule set' },
-      { icon: FileText, title: 'Triage runbooks and incident playbooks' },
-      { icon: Users, title: 'Escalation matrix and tabletop report' },
+      'Detection coverage map against MITRE ATT&CK',
+      'Tested detection rule set',
+      'Triage runbooks and incident playbooks',
+      'Escalation matrix and tabletop report',
     ],
-    audience: ['Organisations with a SIEM or EDR that is not catching much', 'Security teams drowning in alerts', 'Businesses that need an incident response plan for regulators or insurers'],
+    audience: ['Organisations that need better results from an existing SIEM or EDR', 'Security teams with a high volume of false alerts', 'Businesses that need an incident response plan for regulators or insurers'],
     timeline: 'Agreed at scoping',
     pricing: { kind: 'scoped', note: 'Project or retainer. You get a fixed quote after a free 15-minute scoping call.' },
     boundary: 'Monitoring hours, response commitments and any 24/7 coverage are defined in the service agreement before work begins.',
@@ -193,34 +152,25 @@ export const securityServices: SecurityService[] = [
     slug: 'compliance-engineering',
     name: 'Compliance Engineering',
     label: 'Compliance engineering',
-    headline: 'Audit-ready,',
-    accent: 'without the scramble.',
-    hook: 'ISO 27001, SOC 2, PCI DSS, NDPA, CBN and SEC readiness, with controls that actually work.',
-    summary: 'We turn frameworks into working controls, named owners and organised evidence, so your audit is a checkpoint, not a fire drill.',
-    icon: Landmark,
-    outcomes: [
-      { icon: ClipboardCheck, title: 'Walk into audits prepared' },
-      { icon: Landmark, title: 'Meet regulator expectations' },
-      { icon: Handshake, title: 'Win enterprise deals' },
-      { icon: Users, title: 'Clear owners for every control' },
-    ],
+    hook: 'Audit readiness for ISO/IEC 27001, SOC 2, PCI DSS, NDPA, CBN and SEC requirements.',
+    summary: 'We translate frameworks and regulations into working controls, named owners and organised evidence, and support your team through the audit.',
     phases: [
       { title: 'Scope and applicability', text: 'We work out which frameworks and regulations apply to you, and which systems, teams and suppliers fall inside them.' },
       { title: 'Gap assessment', text: 'Your current controls are measured against each requirement. Every gap is recorded with its risk and the effort to close it.' },
       { title: 'Control design and ownership', text: 'We design practical controls that fit how you work, and assign a named owner to each one.' },
-      { title: 'Policies and evidence register', text: 'We write or update the policies and procedures, and set up an evidence register so proof is collected as you go, not the week before the audit.' },
+      { title: 'Policies and evidence register', text: 'We write or update the policies and procedures, and set up an evidence register so evidence is collected throughout the year.' },
       { title: 'Internal readiness review', text: 'A mock audit tests your controls and evidence the way an assessor would, then we close what it finds.' },
-      { title: 'Audit support', text: 'We stand beside your team during the external audit, answer assessor questions and help with any findings.' },
+      { title: 'Audit support', text: 'We support your team during the external audit, answer assessor questions and help with any findings.' },
     ],
     coverage: {
       title: 'Frameworks and regulations',
       items: ['ISO/IEC 27001', 'SOC 2', 'PCI DSS v4.0.1', 'Nigeria Data Protection Act (NDPA)', 'CBN cybersecurity frameworks', 'SEC Nigeria requirements', 'NIST CSF 2.0', 'CIS Controls'],
     },
     deliverables: [
-      { icon: FileSearch, title: 'Gap assessment and risk register' },
-      { icon: Layers, title: 'Control mappings across frameworks' },
-      { icon: FileText, title: 'Policies, procedures and evidence register' },
-      { icon: Wrench, title: 'Remediation plan with named owners' },
+      'Gap assessment and risk register',
+      'Control mappings across frameworks',
+      'Policies, procedures and evidence register',
+      'Remediation plan with named owners',
     ],
     audience: ['Startups selling to banks and large enterprises', 'Fintechs and regulated institutions facing CBN or SEC reviews', 'Organisations processing personal data under the NDPA'],
     timeline: 'Agreed at scoping',
@@ -239,23 +189,14 @@ export const securityServices: SecurityService[] = [
     slug: 'security-engineering',
     name: 'Security Engineering',
     label: 'Security engineering',
-    headline: 'Security built in,',
-    accent: 'not bolted on.',
-    hook: 'Hardened apps, locked-down cloud and identity, and a development pipeline that catches flaws early.',
-    summary: 'We work alongside your engineers to design and build security into your applications, cloud and identity systems, then verify that it holds.',
-    icon: CodeXml,
-    outcomes: [
-      { icon: Cloud, title: 'Locked-down cloud' },
-      { icon: KeyRound, title: 'Strong identity and access' },
-      { icon: CodeXml, title: 'Safer code, shipped faster' },
-      { icon: Rocket, title: 'Security that scales with you' },
-    ],
+    hook: 'Hardening for applications, cloud and identity, with security checks in your development pipeline.',
+    summary: 'We work with your engineers to secure applications, cloud and identity systems, then verify every change against agreed criteria.',
     phases: [
       { title: 'Architecture review and threat modelling', text: 'We walk through how your system is built, identify what an attacker would target, and agree the security changes worth making.' },
       { title: 'Cloud configuration review', text: 'Your AWS, Azure or GCP setup is checked against CIS Benchmarks for exposed storage, weak network rules, over-privileged roles and missing logging.' },
-      { title: 'Identity and access hardening', text: 'We tighten MFA, single sign-on, privileged access and least-privilege roles, where most real-world breaches start.' },
+      { title: 'Identity and access hardening', text: 'We strengthen MFA, single sign-on, privileged access and least-privilege roles.' },
       { title: 'Application hardening', text: 'Your applications are reviewed against OWASP ASVS. Together we fix authentication, authorisation, input handling and secrets management.' },
-      { title: 'Secure development pipeline', text: 'We add code scanning, dependency checks, secret detection and security gates to your CI/CD pipeline, tuned so they help developers rather than block them.' },
+      { title: 'Secure development pipeline', text: 'We add code scanning, dependency checks, secret detection and security gates to your CI/CD pipeline, tuned to limit false positives for developers.' },
       { title: 'Verify and hand over', text: 'Every change is tested against the criteria agreed at the start, documented, and handed to your team to own.' },
     ],
     coverage: {
@@ -263,10 +204,10 @@ export const securityServices: SecurityService[] = [
       items: ['AWS, Azure and Google Cloud', 'Kubernetes and containers', 'Microsoft Entra ID, Okta and Google Workspace', 'Web and mobile applications', 'APIs and microservices', 'GitHub, GitLab and Azure DevOps pipelines', 'Secrets and key management', 'Infrastructure as code'],
     },
     deliverables: [
-      { icon: Building2, title: 'Architecture and threat model review' },
-      { icon: ScanSearch, title: 'Cloud and identity hardening report' },
-      { icon: Wrench, title: 'Implemented configuration changes' },
-      { icon: Fingerprint, title: 'Secure development pipeline and guidance' },
+      'Architecture and threat model review',
+      'Cloud and identity hardening report',
+      'Implemented configuration changes',
+      'Secure development pipeline and guidance',
     ],
     audience: ['Engineering teams building or scaling a product', 'Companies moving to the cloud or re-architecting', 'Organisations that want security inside the development process'],
     timeline: 'Agreed at scoping',

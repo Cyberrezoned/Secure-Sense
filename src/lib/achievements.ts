@@ -23,7 +23,7 @@ export const achievements = [
     value: 'ISMS',
     label: 'ISO/IEC 27001 implementation',
     description: 'In 2026 so far, our engineers have completed information security management system setups to support ISO/IEC 27001 readiness.',
-    href: '/cybersecurity#security-scope',
+    href: '/cybersecurity/compliance-engineering',
     link: 'Explore compliance engineering',
   },
 ] as const;

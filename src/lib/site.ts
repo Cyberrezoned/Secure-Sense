@@ -19,10 +19,10 @@ export const SITE_URL = (
 
 export const SITE_NAME = 'SuleZeen';
 export const SOCIAL_IMAGE = {
-  url: '/images/brand/sulezeen-social.png',
+  url: '/images/brand/sulezeen-group-social.png',
   width: 1200,
   height: 630,
-  alt: 'SuleZeen — See where it is. Know it arrived.',
+  alt: 'SuleZeen: supply chain, cybersecurity and tech training',
 };
 
 /** Public social profiles, set per environment as comma-separated https URLs. */

@@ -3,13 +3,19 @@ import html
 import json
 from http.server import BaseHTTPRequestHandler
 import xml.etree.ElementTree as ET
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 from html.parser import HTMLParser
 from urllib.parse import parse_qs, urlsplit
 from urllib.request import Request, urlopen
 
+MEDIA = '{http://search.yahoo.com/mrss/}'
+
 SOURCES = [
+    ('cyber', 'BleepingComputer', 'https://www.bleepingcomputer.com/feed/'),
+    ('cyber', 'The Hacker News', 'https://feeds.feedburner.com/TheHackersNews'),
+    ('cyber', 'SecurityWeek', 'https://www.securityweek.com/feed/'),
     ('cyber', 'UK National Cyber Security Centre', 'https://www.ncsc.gov.uk/api/1/services/v1/news-rss-feed.xml'),
     ('cyber', 'Center for Internet Security', 'https://www.cisecurity.org/feed/advisories'),
     ('supply', 'Food Business Africa', 'https://www.foodbusinessafrica.com/feed/'),
@@ -39,10 +45,46 @@ class FeedDescription(HTMLParser):
             self.image = https_url(dict(attrs).get('src'))
 
 
+class ShareImage(HTMLParser):
+    """Finds the image a publisher chose for sharing its own article."""
+
+    def __init__(self):
+        super().__init__()
+        self.image = ''
+
+    def handle_starttag(self, tag, attrs):
+        values = dict(attrs)
+        if tag == 'meta' and not self.image and values.get('property') == 'og:image':
+            self.image = https_url(values.get('content'))
+
+
+def feed_image(entry, description_image):
+    for tag in (f'{MEDIA}content', f'{MEDIA}thumbnail', 'enclosure'):
+        for media in entry.findall(tag):
+            kind = media.get('type') or media.get('medium') or 'image'
+            image = https_url(media.get('url'))
+            if image and kind.startswith('image'):
+                return image
+    return description_image
+
+
+def article_image(url):
+    """Most feeds omit images, so fall back to the article's share image."""
+    try:
+        request = Request(url, headers={'User-Agent': 'Secure-Sense-News/1.0', 'Accept': 'text/html'})
+        with urlopen(request, timeout=2.5) as response:
+            page = ShareImage()
+            page.feed(response.read(400_000).decode('utf-8', 'replace'))
+            return page.image
+    except Exception as error:
+        print(f'{url}: {error}', flush=True)
+        return ''
+
+
 def read_feed(source):
     _, name, url = source
     request = Request(url, headers={'User-Agent': 'Secure-Sense-News/1.0', 'Accept': 'application/rss+xml, application/xml, text/xml'})
-    with urlopen(request, timeout=7) as response:
+    with urlopen(request, timeout=5) as response:
         raw = response.read(4_000_001)
     if len(raw) > 4_000_000 or b'<!DOCTYPE' in raw.upper():
         raise ValueError('Unsupported feed document')
@@ -63,14 +105,20 @@ def read_feed(source):
         description.feed(entry.findtext('description') or '')
         words = ' '.join(description.parts).split()
         excerpt = ' '.join(words[:24]) + ('\u2026' if len(words) > 24 else '')
-        media = entry.find('{http://search.yahoo.com/mrss/}content')
-        image = https_url(media.get('url')) if media is not None else description.image
+        image = feed_image(entry, description.image)
         items.append({'title': title, 'url': link, 'date': date.isoformat(), 'publisher': name,
                       'excerpt': excerpt, 'image': image})
     if not items:
         raise ValueError('No dated stories in feed')
     unique = {item['url']: item for item in items}
-    return sorted(unique.values(), key=lambda item: item['date'], reverse=True)[:4]
+    latest = sorted(unique.values(), key=lambda item: item['date'], reverse=True)[:4]
+    missing = [item for item in latest if not item['image']]
+    if missing:
+        with ThreadPoolExecutor(len(missing)) as pool:
+            for item, image in zip(missing, pool.map(article_image, [item['url'] for item in missing])):
+                item['image'] = image
+    return latest
+
 
 class handler(BaseHTTPRequestHandler):
     def do_GET(self):

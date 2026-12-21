@@ -6,12 +6,14 @@ import { ArrowDown, ArrowRight, ArrowUpRight, Clapperboard, Layers3, ShieldCheck
 import { WorkflowExplorer } from '@/components/company/workflow-explorer';
 import { CtaBanner } from '@/components/company/cta-banner';
 import { ProductReel } from '@/components/company/product-reel';
-import { ServicesShowcase } from '@/components/cybersecurity/services-showcase';
+import { ServicesDirectory } from '@/components/cybersecurity/services-directory';
+import { JsonLd } from '@/components/json-ld';
 import { COMPANY_DESCRIPTION, practices, SULEZEEN_MVP_URL } from '@/lib/company';
+import { companyFaqs } from '@/lib/company-faqs';
 import { CALL_HREF } from '@/lib/contact';
 import { pageMetadata } from '@/lib/page-metadata';
 
-export const metadata = pageMetadata('Dispatch, Tracking and Verified Handover', 'Dispatch vehicles, track produce in transit and confirm handover with the buyer. Built in Nigeria for agricultural marketplaces.', '/');
+export const metadata = pageMetadata('Supply Chain, Cybersecurity and Tech Training in Nigeria', COMPANY_DESCRIPTION, '/');
 
 const destinations = [
   { ...practices[0], icon: Layers3 },
@@ -22,19 +24,22 @@ const destinations = [
 export default function HomePage() {
   return (
     <div data-motion-area="home">
+      <JsonLd data={{
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: companyFaqs.map(faq => ({ '@type': 'Question' as const, name: faq.q, acceptedAnswer: { '@type': 'Answer' as const, text: faq.a } })),
+      }} />
       <section className="shell pb-14 pt-12 sm:pt-16 lg:pb-20 lg:pt-20">
         <div className="flex flex-wrap items-center justify-between gap-4 border-t border-foreground/20 pt-4">
-          <p className="section-index">SuleZeen / Agricultural marketplaces</p>
-          <p className="font-code text-[0.625rem] uppercase tracking-widest text-muted-foreground">Web3 at the core.</p>
+          <p className="section-index">SuleZeen / Lagos, Nigeria</p>
         </div>
         <div className="mt-10 grid gap-10 lg:mt-14 lg:grid-cols-[1.6fr_1fr] lg:items-end lg:gap-16">
-          <h1 className="home-title"><span className="headline-line"><span>See where it is.</span></span><span className="headline-line text-primary"><span>Know it arrived.</span></span></h1>
+          <h1 className="home-title"><span className="headline-line"><span>Supply chain.</span></span>{' '}<span className="headline-line"><span>Cybersecurity.</span></span>{' '}<span className="headline-line"><span>Tech training.</span></span></h1>
           <div className="hero-follow max-w-md lg:pb-1">
-            <p className="text-xl leading-relaxed tracking-tight sm:text-2xl">SuleZeen helps Nigerian agricultural marketplaces dispatch vehicles, track produce in transit and confirm handover with the buyer.</p>
-            <p className="mt-5 text-sm leading-7 text-muted-foreground">We tested our Web3 approach to agricultural logistics with a truckload of dried maize from Nasarawa to Lagos. Our food technologist graded the maize as part of the pilot.</p>
+            <p className="text-xl leading-relaxed tracking-tight sm:text-2xl">SuleZeen is a technology company in Lagos, Nigeria. We help agricultural marketplaces move and track produce, help organisations defend their systems, and train people in technology and content creation.</p>
             <div className="mt-8 flex flex-wrap gap-x-6 gap-y-4">
               <a href={SULEZEEN_MVP_URL} className="text-link">Explore the SuleZeen MVP<ArrowUpRight className="h-4 w-4" aria-hidden="true" /></a>
-              <Link href="/supply-chain#maize-pilot" className="text-link">Read about the pilot<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+              <Link href="/company" className="text-link">About the company<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
             </div>
           </div>
         </div>
@@ -46,8 +51,6 @@ export default function HomePage() {
       </section>
 
       <ProductReel />
-
-      <ServicesShowcase id="security-services" eyebrow="Security services from ZeenTheCyber" />
 
       <nav id="explore" aria-label="Explore SuleZeen" className="shell scroll-mt-24 pb-12">
         <div className="practice-directory" data-stagger>
@@ -64,6 +67,8 @@ export default function HomePage() {
         </div>
       </nav>
 
+      <ServicesDirectory id="security-services" title="Cybersecurity services" />
+
       <section id="practices" className="scroll-mt-24 border-y border-hairline bg-surface">
         <div className="shell editorial-section">
           <div data-reveal className="grid gap-6 lg:grid-cols-[1fr_2fr]">
@@ -79,10 +84,10 @@ export default function HomePage() {
               <Link href="/supply-chain" className="text-link mt-7">The commodity platform<ArrowUpRight className="h-4 w-4" aria-hidden="true" /></Link>
             </article>
             <article data-reveal>
-              <p className="section-index">Cybersecurity community</p>
+              <p className="section-index">Practice 02</p>
               <h3 className="mt-4 text-3xl font-medium sm:text-4xl"><CyberLogo variant="hero" /></h3>
-              <p className="mt-5 max-w-xl text-base leading-8 text-muted-foreground">SuleZeen&apos;s cybersecurity community for people learning, building and working in security. Explore research, practical tools and awareness resources, alongside security expertise from SuleZeen.</p>
-              <ul className="mt-6 divide-y divide-hairline border-y border-hairline text-sm"><li className="py-3">Research and practical security explainers</li><li className="py-3">Live vulnerability intelligence and article analysis</li><li className="py-3">Learning and cybersecurity awareness</li></ul>
+              <p className="mt-5 max-w-xl text-base leading-8 text-muted-foreground">Our cybersecurity business. ZeenTheCyber tests, secures and prepares Nigerian organisations for audits, and publishes free security research and tools.</p>
+              <ul className="mt-6 divide-y divide-hairline border-y border-hairline text-sm"><li className="py-3">Penetration testing and security engineering</li><li className="py-3">PCI DSS and ISO/IEC 27001 readiness</li><li className="py-3">Research, vulnerability intelligence and tools</li></ul>
               <Link href="/cybersecurity" className="text-link mt-7">Explore <CyberLogo variant="inline" /><ArrowUpRight className="h-4 w-4" aria-hidden="true" /></Link>
               <div className="mt-5 flex flex-wrap gap-x-7 gap-y-3 text-sm text-muted-foreground"><Link href="/platform" className="hover:text-foreground">Platform capabilities</Link><Link href="/integrations" className="hover:text-foreground">Integrations</Link><Link href="/community" className="hover:text-foreground">Research</Link></div>
             </article>
@@ -102,6 +107,18 @@ export default function HomePage() {
             <h3 className="mt-4 max-w-sm text-4xl font-medium leading-tight sm:text-5xl">One idea.<br />More ways to tell it.</h3>
             <p className="mt-6 max-w-sm text-sm leading-7 text-muted-foreground">See how a cybersecurity awareness topic becomes a YouTube video, a short clip, a carousel, and a website article.</p>
             <div className="mt-10 border-t border-primary/30 pt-5"><p className="font-code text-[0.625rem] uppercase tracking-wider text-muted-foreground">Create / Manage / Monetize / Stay aware</p><Link href="/studio#learn" className="text-link mt-4">Find your starting point<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" aria-labelledby="about-title" className="scroll-mt-24 border-t border-hairline">
+        <div className="shell editorial-section grid gap-8 lg:grid-cols-[1fr_2fr] lg:gap-20">
+          <h2 id="about-title" className="display-2">About SuleZeen</h2>
+          <div>
+            {companyFaqs.map(faq => <div key={faq.q} className="border-t border-hairline py-6 last:border-b">
+              <h3 className="text-lg font-semibold">{faq.q}</h3>
+              <p className="mt-2 max-w-2xl leading-7 text-muted-foreground">{faq.a}</p>
+            </div>)}
           </div>
         </div>
       </section>

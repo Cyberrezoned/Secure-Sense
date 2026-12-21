@@ -1,19 +1,42 @@
 export const SULEZEEN_MVP_URL = 'https://sulezeen.zeenthecyber.online/';
 
+/** One plain description of the whole company. Page metadata, structured data, llms.txt and the About page all use it. */
 export const COMPANY_DESCRIPTION =
-  'SuleZeen helps Nigerian agricultural marketplaces dispatch vehicles, track produce in transit and confirm handover with the buyer. Web3 and planned on-chain milestones on Base support its vision for verifiable trust.';
+  'SuleZeen is a technology company in Lagos, Nigeria, with three businesses: supply chain technology for agricultural marketplaces, cybersecurity services through ZeenTheCyber, and technology training and content production through SuleZeen Studio.';
+
+/** The three businesses, in the words search engines and AI assistants should repeat. */
+export const businesses = [
+  {
+    name: 'SuleZeen Supply Chain',
+    href: '/supply-chain',
+    category: 'Agricultural supply chain technology',
+    description: 'SuleZeen Supply Chain provides technology for Nigerian agricultural marketplaces: vehicle dispatch, produce tracking in transit and verified handover to the buyer. SuleZeen tested it with a truckload of dried maize from Nasarawa to Lagos.',
+  },
+  {
+    name: 'ZeenTheCyber',
+    href: '/cybersecurity',
+    category: 'Cybersecurity services',
+    description: 'ZeenTheCyber is the cybersecurity business of SuleZeen. It provides penetration testing, PCI DSS readiness, detection and response, compliance engineering and security engineering to Nigerian organisations. It also publishes free security research and tools.',
+  },
+  {
+    name: 'SuleZeen Studio',
+    href: '/studio',
+    category: 'Technology training and content production',
+    description: 'SuleZeen Studio is the training and content business of SuleZeen. It teaches cybersecurity, cloud engineering, software development and AI development, and works on content creation and social media management. It also offers free self-paced online courses.',
+  },
+] as const;
 
 export const cybersecurityCommunity = {
   name: 'ZeenTheCyber',
   href: '/cybersecurity',
-  description: 'ZeenTheCyber is a Nigerian cybersecurity community. Explore threat research, learn how to defend digital systems, and use practical security tools.',
+  description: 'ZeenTheCyber is the cybersecurity business of SuleZeen. It provides security services to Nigerian organisations and publishes threat research and practical security tools.',
 } as const;
 
 export const COMPANY_NEXT_CHAPTER =
   'SuleZeen Studio brings together tech training, content creation, social media management, AI-assisted production, and digital awareness for people building online.';
 
 export const COMPANY_TAGLINE = 'See where it is. Know it arrived.';
-export const COMPANY_TITLE = 'SuleZeen | Dispatch, Tracking and Verified Handover';
+export const COMPANY_TITLE = 'SuleZeen | Supply Chain, Cybersecurity and Tech Training';
 
 export const COMPANY_PURPOSE =
   'SuleZeen secures the infrastructure that trade runs on — and builds the digital rails that Nigerian commerce moves across.';
@@ -38,13 +61,13 @@ export const practices = [
   {
     name: 'Supply Chain',
     href: '/supply-chain',
-    summary: 'Commodity receipts, trade coordination, and financing workflows.',
+    summary: 'Dispatch, produce tracking and verified handover for agricultural marketplaces.',
     description: 'SuleZeen puts Web3 at the core of its agricultural trade vision: dispatch, produce tracking, and verified handover for Nigerian marketplaces, with Base as the intended network for on-chain milestones. Commodity workflows connect smallholder farmers, warehouses, merchants, and financiers through signed delivery records, electronic warehouse receipts, offtake orders, and financing coordination. The current workflow illustration uses hash-chained records; it does not demonstrate a live Base transaction. Mobile PWA and web-console access are designed for low-connectivity Nigerian environments without an app-store installation.',
   },
   {
     name: cybersecurityCommunity.name,
     href: cybersecurityCommunity.href,
-    summary: 'Cybersecurity research, learning, practical tools and expertise.',
-    description: 'ZeenTheCyber is SuleZeen\'s cybersecurity community, bringing together research, practical tools, learning and awareness for people building their security knowledge. Alongside these resources, SuleZeen offers penetration testing, detection and response, security engineering, and audit-readiness support across commercial, open-source, and mixed environments. Open-source options include Wazuh, Suricata and Sigma. Service hours and response commitments are agreed for each engagement.',
+    summary: 'Penetration testing, compliance readiness, detection and security engineering.',
+    description: 'ZeenTheCyber is the cybersecurity business of SuleZeen. It offers penetration testing, detection and response, security engineering, and audit-readiness support across commercial, open-source, and mixed environments. Open-source options include Wazuh, Suricata and Sigma. Service hours and response commitments are agreed for each engagement.',
   },
 ] as const;

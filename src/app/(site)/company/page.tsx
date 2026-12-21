@@ -4,12 +4,12 @@ import { StandardsSlider } from '@/components/company/standards-slider';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 
-import { COMPANY_DESCRIPTION } from '@/lib/company';
+import { COMPANY_DESCRIPTION, businesses } from '@/lib/company';
 import { CALL_HREF } from '@/lib/contact';
 import { pageMetadata } from '@/lib/page-metadata';
 import { JsonLd, breadcrumbs } from '@/components/json-ld';
 
-export const metadata = pageMetadata('About the Company', 'SuleZeen is a Lagos technology company working on agricultural trade records, security services, tech education and the ZeenTheCyber community.', '/company');
+export const metadata = pageMetadata('About the Company', COMPANY_DESCRIPTION, '/company');
 
 const practices = [
   {
@@ -22,9 +22,16 @@ const practices = [
   {
     number: '02',
     name: 'Cybersecurity',
-    description: 'SuleZeen provides offensive security, detection and response, and compliance engineering. ZeenTheCyber is its cybersecurity community for research, learning, awareness and tools.',
-    detail: 'Security services / community research / learning and awareness / tools',
+    description: 'ZeenTheCyber provides penetration testing, detection and response, compliance readiness and security engineering. It also publishes security research and tools.',
+    detail: 'Penetration testing / PCI DSS readiness / detection and response / security engineering',
     href: '/cybersecurity',
+  },
+  {
+    number: '03',
+    name: 'Training and content',
+    description: businesses[2].description,
+    detail: 'Technology training / free online courses / content production / social media management',
+    href: '/studio',
   },
 ];
 
@@ -32,12 +39,12 @@ const brands = [
   {
     name: 'SuleZeen',
     role: 'Company',
-    description: 'The Nigerian Web3 technology company bringing verifiable trust to agricultural trade, supported by supply-chain infrastructure, cybersecurity, and the ZeenTheCyber community.',
+    description: COMPANY_DESCRIPTION,
   },
   {
     name: 'ZeenTheCyber',
-    role: 'Cybersecurity community',
-    description: 'A SuleZeen cybersecurity community for research, learning, awareness and tools, with access to SuleZeen security services.',
+    role: 'Cybersecurity business',
+    description: businesses[1].description,
     href: '/cybersecurity',
   },
   {
@@ -58,7 +65,7 @@ export default function CompanyPage() {
           <h1 className="editorial-title">SuleZeen.</h1>
           <p className="max-w-xl text-xl leading-relaxed text-muted-foreground md:text-2xl">{COMPANY_DESCRIPTION}</p>
         </div>
-        <p className="mt-12 flex flex-wrap items-baseline justify-between gap-4 border-t border-hairline pt-6 text-sm text-muted-foreground">See where it is. Know it arrived.<Link href="/investors" className="text-link">Company bio for investors<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link></p>
+        <p className="mt-12 flex flex-wrap items-baseline justify-between gap-4 border-t border-hairline pt-6 text-sm text-muted-foreground">Lagos, Nigeria<Link href="/investors" className="text-link">Company bio for investors<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link></p>
       </section>
 
       <DeliveryAchievements />
@@ -71,14 +78,14 @@ export default function CompanyPage() {
           </div>
           <div className="max-w-2xl space-y-6 text-lg leading-relaxed text-muted-foreground">
             <p>A warehouse receipt records a delivery. An access log records an action. Both become useful when the people relying on them can establish who created the record, what changed and who had permission to act.</p>
-            <p>That is the engineering concern linking our two practices: identity, authenticity, access controls and accountable records. In commodity trade, these questions sit behind custody and financing decisions. In cybersecurity, they shape prevention, investigation and evidence.</p>
+            <p>That is the engineering concern linking our supply-chain and cybersecurity work: identity, authenticity, access controls and accountable records. In commodity trade, these questions sit behind custody and financing decisions. In cybersecurity, they shape prevention, investigation and evidence.</p>
             <p>Web3 is central to that vision. Our agricultural marketplace direction brings dispatch, produce tracking and verified handover together, with Base as the intended network for on-chain milestones. Supply-chain engineering and cybersecurity support the integrity of the records and the systems around them.</p>
           </div>
         </div>
       </section>
 
       <section className="shell editorial-section">
-        <p className="section-index">02 / Our two practices</p>
+        <p className="section-index">02 / Our three businesses</p>
         <div data-stagger="fade" className="mt-10 border-t border-hairline">
           {practices.map((practice) => (
             <article key={practice.name} className="grid gap-6 border-b border-hairline py-10 md:grid-cols-[3rem_1fr_1.2fr] md:gap-8 lg:py-12">
