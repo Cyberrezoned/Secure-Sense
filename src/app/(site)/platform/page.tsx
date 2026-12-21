@@ -36,7 +36,7 @@ const platformHighlights = [
   },
   {
     title: 'Integration planning',
-    description: 'Discuss your systems, permissions, owners and reporting needs with SuleZeen to define an implementation scope.',
+    description: 'Discuss your systems, permissions, owners and reporting needs with ZeenTheCyber to define an implementation scope.',
     icon: Workflow,
   },
 ];
@@ -47,7 +47,7 @@ export default async function PlatformPage() {
   return (
     <>
       <PageHero
-        eyebrow="ZeenTheCyber / Community tools"
+        eyebrow="ZeenTheCyber / Security tools"
         title="Explore exploitation data. Review security content."
         description="Check which vulnerabilities CISA lists as exploited, analyse a security article, or explore how findings reach the teams responsible for fixing them."
         actions={
@@ -108,7 +108,7 @@ export default async function PlatformPage() {
       <div className="shell py-20 lg:py-24">
         <CtaBanner
           title="Plan the next step for your security team"
-          description="Bring your findings, evidence requirements and existing tools. SuleZeen can help define the scope, owners and integration work."
+          description="Bring your findings, evidence requirements and existing tools. ZeenTheCyber can help define the scope, owners and integration work."
           primaryHref={emailHref('Security workflow enquiry')}
           primaryLabel="Discuss your workflow"
           secondaryHref="/cybersecurity"

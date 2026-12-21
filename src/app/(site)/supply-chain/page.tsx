@@ -11,7 +11,7 @@ import { JsonLd, breadcrumbs } from '@/components/json-ld';
 
 export const metadata = pageMetadata(
   'Agricultural Supply Chain Tracking',
-  'Web3-led agricultural trade infrastructure for Nigeria: dispatch, produce tracking, verified handover, and planned on-chain milestones on Base.',
+  'Vehicle dispatch, produce tracking and verified handover for Nigerian agricultural marketplaces, tested with a truckload of maize from Nasarawa to Lagos.',
   '/supply-chain',
 );
 
@@ -44,7 +44,7 @@ export default function SupplyChainPage() {
       <JsonLd data={{ '@context': 'https://schema.org', '@graph': [breadcrumbs({ name: 'Supply Chain', path: '/supply-chain' })] }} />
       <section className="border-b border-hairline">
         <div className="shell editorial-section">
-          <p className="section-index">Practice 01 / Web3 and Supply Chain</p>
+          <p className="section-index">SuleZeen Supply Chain</p>
           <div className="mt-8 grid gap-10 lg:grid-cols-[1.5fr_0.7fr] lg:items-end lg:gap-16">
             <h1 className="editorial-title max-w-4xl">
               See where it is.<br />Know it arrived.

@@ -32,12 +32,12 @@ const sectors = [
   },
   {
     title: 'SaaS and digital products',
-    description: 'Security architecture, secure SDLC, assurance responses, and scalable controls for product-led organizations.',
+    description: 'Security architecture, secure SDLC, assurance responses, and scalable controls for product-led organisations.',
     icon: Rocket,
   },
   {
     title: 'Public sector and institutions',
-    description: 'Programs that balance governance, risk, and implementation while handling large stakeholder environments.',
+    description: 'Programmes that balance governance, risk, and implementation while handling large stakeholder environments.',
     icon: Building2,
   },
   {
@@ -50,7 +50,7 @@ const sectors = [
 const scenarioCards = [
   {
     title: 'Launch a stronger security baseline',
-    description: 'Stand up core controls, identify high-risk exposures, and build a prioritized roadmap instead of reacting ad hoc.',
+    description: 'Stand up core controls, identify high-risk exposures, and build a prioritised roadmap instead of reacting ad hoc.',
   },
   {
     title: 'Pass customer and regulatory scrutiny',
@@ -58,10 +58,10 @@ const scenarioCards = [
   },
   {
     title: 'Reduce operational risk during growth',
-    description: 'Add secure architecture, cloud guardrails, and remediation programs before complexity outruns the team.',
+    description: 'Add secure architecture, cloud guardrails, and remediation programmes before complexity outruns the team.',
   },
   {
-    title: 'Modernize detection and response',
+    title: 'Modernise detection and response',
     description: 'Tighten visibility, incident readiness, and remediation loops across people, tooling, and leadership reporting.',
   },
 ];
@@ -70,9 +70,9 @@ export default function SolutionsPage() {
   return (
     <>
       <PageHero
-        eyebrow="Industry Solutions"
+        eyebrow="ZeenTheCyber / Industry solutions"
         title="Security work shaped by your sector."
-        description="SuleZeen tailors cybersecurity services to regulated sectors, growing product teams, and complex operational environments."
+        description="ZeenTheCyber tailors cybersecurity services to regulated sectors, growing product teams, and complex operational environments."
         actions={
           <>
             <Button asChild size="lg">

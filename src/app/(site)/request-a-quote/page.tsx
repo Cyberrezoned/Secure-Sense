@@ -11,7 +11,7 @@ import { pageMetadata } from '@/lib/page-metadata';
 
 export const metadata = pageMetadata(
   'Request a Quote',
-  'Scope SuleZeen security or supply-chain work, or inquire about ZeenTheCyber community research, learning and awareness.',
+  'Request a quote from SuleZeen for cybersecurity services, supply chain technology, tech training or content production.',
   '/request-a-quote'
 );
 
@@ -20,8 +20,8 @@ export default function RequestQuotePage() {
     <>
       <PageHero
         eyebrow="Request a Quote"
-        title="Scope the right engagement with SuleZeen."
-        description="Discuss a Studio content or learning partnership, commodity supply-chain infrastructure, or SuleZeen security services. You can also ask about ZeenTheCyber community research, learning, awareness and tools."
+        title="Tell us what you need. Get a written quote."
+        description="Ask for ZeenTheCyber security services, SuleZeen Supply Chain, or SuleZeen Studio training and content. Published security prices are on each service page."
         actions={
           <>
             <Button asChild size="lg">
@@ -67,7 +67,7 @@ export default function RequestQuotePage() {
       <section className="shell py-20 md:py-24">
         <SectionHeading
           eyebrow="Enquiry form"
-          title="Tell us what you need."
+          title="Your requirements."
           description="Describe your organisation, the work you have in mind and your timing. We will reply by email."
         />
         <div className="mt-10 surface p-6 md:p-8">
@@ -78,11 +78,11 @@ export default function RequestQuotePage() {
       <div className="shell pb-20 md:pb-24">
         <CtaBanner
           title="Need a broader conversation before you request a quote?"
-          description="Email us to discuss strategy, partnerships, or multi-phase programs before you define the scope."
+          description="Email us to discuss strategy, partnerships, or multi-phase programmes before you define the scope."
           primaryHref={emailHref('Strategy or partnership enquiry')}
           primaryLabel="Email the team"
           secondaryHref="/cybersecurity"
-          secondaryLabel="Explore the community"
+          secondaryLabel="See security services"
         />
       </div>
     </>

@@ -3,7 +3,7 @@ import { z } from 'zod';
 export const documentBrands = {
   sulezeen: { name: 'SuleZeen', accent: '#0C5040', highlight: '#C5EB62', tagline: 'See where it is. Know it arrived.' },
   cyber: { name: 'ZeenTheCyber', accent: '#08233f', highlight: '#008cff', tagline: 'Secure today. Stronger tomorrow.' },
-  studio: { name: 'Creative Studio', accent: '#192820', highlight: '#bdf35c', tagline: 'Create. Build a channel. Learn to earn.' },
+  studio: { name: 'SuleZeen Studio', accent: '#192820', highlight: '#bdf35c', tagline: 'Create. Build a channel. Learn to earn.' },
 } as const;
 
 const short = z.string().max(300);

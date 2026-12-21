@@ -41,14 +41,14 @@ export default function IntegrationsPage() {
       <PageHero
         eyebrow="ZeenTheCyber / Integration planning"
         title="Plan how your security workflows connect."
-        description="Work with SuleZeen to define the handoffs between security findings, collaboration channels, engineering tasks and evidence. Integration work starts with your systems and an agreed scope."
+        description="Work with ZeenTheCyber to define the handoffs between security findings, collaboration channels, engineering tasks and evidence. Integration work starts with your systems and an agreed scope."
         actions={
           <>
             <Button asChild size="lg">
               <Link href={emailHref('Integration enquiry')}>Scope an integration<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
             </Button>
             <Button asChild variant="outline" size="lg">
-              <Link href="/platform">Explore community tools</Link>
+              <Link href="/platform">See the security tools</Link>
             </Button>
           </>
         }
@@ -111,11 +111,11 @@ export default function IntegrationsPage() {
       <div className="shell pb-20 md:pb-24">
         <CtaBanner
           title="Scope the integration your team needs."
-          description="Share your systems, workflow requirements and delivery constraints with SuleZeen to discuss a suitable approach."
+          description="Share your systems, workflow requirements and delivery constraints with ZeenTheCyber to discuss a suitable approach."
           primaryHref={emailHref('Integration enquiry')}
           primaryLabel="Discuss an integration"
           secondaryHref="/platform"
-          secondaryLabel="Explore community tools"
+          secondaryLabel="See the security tools"
         />
       </div>
     </>

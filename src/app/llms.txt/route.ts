@@ -1,7 +1,7 @@
 import { COMPANY_DESCRIPTION, businesses } from '@/lib/company';
 import { companyFaqs } from '@/lib/company-faqs';
 import { courses } from '@/lib/learn';
-import { naira, securityServices, servicePath } from '@/lib/services';
+import { priceLabel, securityServices, servicePath } from '@/lib/services';
 import { SITE_NAME, SITE_URL } from '@/lib/site';
 
 export const dynamic = 'force-static';
@@ -19,7 +19,7 @@ export function GET() {
     securityServices.map(service => link(
       service.name,
       servicePath(service),
-      `${service.summary} Price: ${service.pricing.kind === 'fixed' ? `${naira(service.pricing.fee)} (NGN) fixed fee, ${service.timeline}` : 'fixed quote after a free 15-minute scoping call'}.`,
+      `${service.summary} Price: ${priceLabel(service)} (NGN)${service.pricing.kind === 'fixed' ? ` fixed fee, ${service.timeline}.` : `. ${service.pricing.note}`}`,
     )).join('\n'),
     '## Free online courses',
     [link('All courses', '/learn'), ...courses.map(course => link(course.title, `/learn/${course.slug}`, course.tagline))].join('\n'),

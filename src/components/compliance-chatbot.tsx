@@ -49,17 +49,17 @@ const replyTemplates: { keyword: RegExp; response: string }[] = [
   {
     keyword: /ndpr/i,
     response:
-      'NDPR programs should address lawful processing, consent and privacy notices, breach handling, retention, and controller-processor obligations. I can translate that into a remediation plan.',
+      'NDPR programmes should address lawful processing, consent and privacy notices, breach handling, retention, and controller-processor obligations. I can translate that into a remediation plan.',
   },
   {
     keyword: /audit|evidence|artifact/i,
     response:
-      'Audit evidence should be organized by control owner, review cadence, source system, and proof type. Good workflows reduce last-minute scrambling by keeping evidence collection continuous.',
+      'Audit evidence should be organised by control owner, review cadence, source system, and proof type. Good workflows reduce last-minute scrambling by keeping evidence collection continuous.',
   },
   {
     keyword: /risk|assessment/i,
     response:
-      'A usable risk assessment should tie business assets to realistic threats, current controls, and remediation ownership. We can prioritize by likelihood, impact, and dependency risk.',
+      'A usable risk assessment should tie business assets to realistic threats, current controls, and remediation ownership. We can prioritise by likelihood, impact, and dependency risk.',
   },
   {
     keyword: /control|mapping/i,

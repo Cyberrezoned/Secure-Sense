@@ -14,43 +14,23 @@ export const metadata = pageMetadata('About the Company', COMPANY_DESCRIPTION, '
 const practices = [
   {
     number: '01',
-    name: 'Supply-chain infrastructure',
-    description: 'Commodity records connect farmers, warehouse operators, merchants and financiers. Our work covers the path from a graded delivery to a verified warehouse receipt, an offtake order and a financing decision.',
-    detail: 'Electronic warehouse receipts / signed records / escrow workflows',
+    name: businesses[0].name,
+    description: businesses[0].description,
+    detail: 'Vehicle dispatch / produce tracking / verified handover / warehouse receipts',
     href: '/supply-chain',
   },
   {
     number: '02',
-    name: 'Cybersecurity',
-    description: 'ZeenTheCyber provides penetration testing, detection and response, compliance readiness and security engineering. It also publishes security research and tools.',
+    name: businesses[1].name,
+    description: businesses[1].description,
     detail: 'Penetration testing / PCI DSS readiness / detection and response / security engineering',
     href: '/cybersecurity',
   },
   {
     number: '03',
-    name: 'Training and content',
+    name: businesses[2].name,
     description: businesses[2].description,
     detail: 'Technology training / free online courses / content production / social media management',
-    href: '/studio',
-  },
-];
-
-const brands = [
-  {
-    name: 'SuleZeen',
-    role: 'Company',
-    description: COMPANY_DESCRIPTION,
-  },
-  {
-    name: 'ZeenTheCyber',
-    role: 'Cybersecurity business',
-    description: businesses[1].description,
-    href: '/cybersecurity',
-  },
-  {
-    name: 'SuleZeen Studio',
-    role: 'Creative and learning studio',
-    description: 'Training in cybersecurity, cloud engineering, software development and AI development, plus content creation, social media management and monetization education.',
     href: '/studio',
   },
 ];
@@ -73,7 +53,7 @@ export default function CompanyPage() {
       <section className="border-y border-hairline">
         <div className="shell editorial-section grid gap-10 lg:grid-cols-[0.65fr_1.35fr] lg:gap-20">
           <div>
-            <p className="section-index">01 / Why these practices</p>
+            <p className="section-index">01 / What connects our work</p>
             <h2 className="mt-6 max-w-sm font-headline text-3xl font-semibold leading-tight md:text-4xl">Who did what, under whose authority?</h2>
           </div>
           <div className="max-w-2xl space-y-6 text-lg leading-relaxed text-muted-foreground">
@@ -90,42 +70,21 @@ export default function CompanyPage() {
           {practices.map((practice) => (
             <article key={practice.name} className="grid gap-6 border-b border-hairline py-10 md:grid-cols-[3rem_1fr_1.2fr] md:gap-8 lg:py-12">
               <span className="font-mono text-sm text-primary" aria-hidden="true">{practice.number}</span>
-              <h2 className="max-w-sm font-headline text-2xl font-semibold leading-tight md:text-3xl">{practice.name}</h2>
+              <h2 className="max-w-sm font-headline text-2xl font-semibold leading-tight md:text-3xl"><CyberText>{practice.name}</CyberText></h2>
               <div>
                 <p className="text-base leading-7 text-muted-foreground"><CyberText>{practice.description}</CyberText></p>
                 <p className="mt-5 text-xs leading-6 text-muted-foreground">{practice.detail}</p>
-                <Link href={practice.href} className="text-link mt-6">Explore {practice.name}<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+                <Link href={practice.href} className="text-link mt-6">Explore <CyberText>{practice.name}</CyberText><ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
               </div>
             </article>
           ))}
         </div>
       </section>
 
-      <section className="border-y border-hairline bg-surface">
-        <div className="shell editorial-section">
-          <div className="grid gap-6 lg:grid-cols-[0.65fr_1.35fr] lg:gap-20">
-            <p className="section-index">03 / Company and brands</p>
-            <h2 className="max-w-xl font-headline text-3xl font-semibold leading-tight md:text-4xl">A clear role for each name.</h2>
-          </div>
-          <dl data-stagger="fade" className="mt-12 border-t border-hairline">
-            {brands.map((brand) => (
-              <div key={brand.name} className="grid gap-4 border-b border-hairline py-7 md:grid-cols-[1fr_1fr_2fr] md:gap-8">
-                <dt className="text-lg font-semibold"><CyberText>{brand.name}</CyberText></dt>
-                <dd className="text-sm text-muted-foreground">{brand.role}</dd>
-                <dd>
-                  <p className="text-sm leading-7 text-muted-foreground"><CyberText>{brand.description}</CyberText></p>
-                  {brand.href ? <Link href={brand.href} className="text-link mt-4">Explore <CyberText>{brand.name}</CyberText><ArrowRight className="h-4 w-4" aria-hidden="true" /></Link> : null}
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
-
       <section data-reveal="fade" className="shell editorial-section grid gap-8 md:grid-cols-[1.4fr_1fr] md:items-end">
         <div>
           <p className="section-index">Work with SuleZeen</p>
-          <h2 className="mt-5 max-w-xl font-headline text-3xl font-semibold leading-tight md:text-4xl">Start with the system you need to build or secure.</h2>
+          <h2 className="mt-5 max-w-xl font-headline text-3xl font-semibold leading-tight md:text-4xl">Tell us what you need to move, secure or learn.</h2>
         </div>
         <div className="md:justify-self-end">
           <Link href={CALL_HREF} className="text-link">Book a consultation<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>

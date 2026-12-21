@@ -17,12 +17,12 @@ function SubmitButton() {
       {pending ? (
         <>
           <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-          Analyzing...
+          Analysing…
         </>
       ) : (
          <>
           <Sparkles className="mr-2 h-4 w-4" />
-          Analyze Content
+          Analyse content
         </>
       )}
     </Button>

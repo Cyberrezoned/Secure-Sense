@@ -3,13 +3,13 @@ export const CONTACT_EMAIL = 'admin@zeenthecyber.online';
 export const WHATSAPP_NUMBER = '2348144036429';
 export const WHATSAPP_DISPLAY = '+234 814 403 6429';
 
-export function emailHref(subject = 'Sule Zeen enquiry', body?: string): string {
+export function emailHref(subject = 'SuleZeen enquiry', body?: string): string {
   const fields = [`subject=${encodeURIComponent(subject)}`];
   if (body) fields.push(`body=${encodeURIComponent(body)}`);
   return `mailto:${CONTACT_EMAIL}?${fields.join('&')}`;
 }
 
-export function whatsappHref(message = 'Hello Sule Zeen, I would like to enquire about: '): string {
+export function whatsappHref(message = 'Hello SuleZeen, I would like to enquire about: '): string {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 }
 
@@ -29,6 +29,6 @@ export function googleMeetHref(value: string | undefined): string | null {
 export const GOOGLE_MEET_HREF = googleMeetHref(process.env.NEXT_PUBLIC_GOOGLE_MEET_URL || 'https://meet.google.com/ngn-etew-btb');
 export const CONTACT_EMAIL_HREF = emailHref();
 export const WHATSAPP_HREF = whatsappHref();
-export const CALL_HREF = GOOGLE_MEET_HREF ?? whatsappHref('Hello Sule Zeen, I would like to arrange a call. My enquiry is about: ');
-export const SECURITY_REVIEW_WHATSAPP_HREF = whatsappHref('Hello Sule Zeen, I would like a free 15-minute introductory call about a buyer security review. What the buyer needs: ');
-export const SECURITY_REVIEW_EMAIL_HREF = emailHref('Security review enquiry', 'Hello Sule Zeen,\n\nI would like to discuss a buyer security review.\nWhat the buyer is asking for:\nDecision deadline:\nKnown gaps:\n\nPlease let me know a suitable time for a 15-minute introductory call.');
+export const CALL_HREF = GOOGLE_MEET_HREF ?? whatsappHref('Hello SuleZeen, I would like to arrange a call. My enquiry is about: ');
+export const SECURITY_REVIEW_WHATSAPP_HREF = whatsappHref('Hello SuleZeen, I would like a free 15-minute introductory call about a buyer security review. What the buyer needs: ');
+export const SECURITY_REVIEW_EMAIL_HREF = emailHref('Security review enquiry', 'Hello SuleZeen,\n\nI would like to discuss a buyer security review.\nWhat the buyer is asking for:\nDecision deadline:\nKnown gaps:\n\nPlease let me know a suitable time for a 15-minute introductory call.');

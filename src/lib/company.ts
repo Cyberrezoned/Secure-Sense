@@ -47,12 +47,12 @@ export const studio = {
   description: 'SuleZeen Studio teaches cybersecurity, cloud engineering, software development and AI development, alongside content creation, social media and ways to earn online.',
   metaDescription: 'Learn cybersecurity, cloud, software and AI development, content creation and ways to earn online with SuleZeen Studio in Nigeria.',
   audience: 'For young people, emerging creators, freelancers, and small businesses building skills they can earn from.',
-  formats: ['Practical tutorials', 'Content production', 'Workshops and training', 'Awareness programs'],
+  formats: ['Practical tutorials', 'Content production', 'Workshops and training', 'Awareness programmes'],
   series: [
     { title: 'Create with AI', description: 'Turn a brief into ideas, scripts, visuals, and edits. Learn to give useful instructions, check outputs, and keep your own voice.', example: 'From a rough idea to a publishable story.', output: 'A creative brief, script, and reviewed draft' },
     { title: 'Build for each platform', description: 'Develop YouTube videos, short-form clips, carousels, and website articles. Adapt the story, pacing, framing, and next step to the audience.', example: 'One idea. Different ways to tell it.', output: 'A video outline and a cross-platform content plan' },
     { title: 'Manage social media', description: 'Work with social media management tools to plan calendars, organise assets, schedule approved posts, respond to a community, and review performance.', example: 'Give your content a working rhythm.', output: 'A content calendar and approval workflow' },
-    { title: 'Understand monetization', description: 'Explore sponsorships, services, digital products, and platform revenue. Learn to shape an offer, prepare a media kit, and assess which model fits your work.', example: 'Connect what you create to what you offer.', output: 'An offer outline and a media-kit structure' },
+    { title: 'Understand monetisation', description: 'Explore sponsorships, services, digital products, and platform revenue. Learn to shape an offer, prepare a media kit, and assess which model fits your work.', example: 'Connect what you create to what you offer.', output: 'An offer outline and a media-kit structure' },
     { title: 'Stay informed and secure', description: 'Create and learn through cybersecurity education, information cues, scam awareness, account safety, and AI awareness, including how to question synthetic content.', example: 'Know what to trust. Know what to protect.', output: 'An awareness brief and an account-safety checklist' },
   ],
 } as const;

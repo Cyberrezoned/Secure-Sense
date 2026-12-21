@@ -16,7 +16,7 @@ const sections: LegalSection[] = [
     heading: 'Who we are',
     paragraphs: [
       `SuleZeen is a technology company based in Lagos, Nigeria. For information collected through this website we are the data controller. Write to us about privacy at ${CONTACT_EMAIL}.`,
-      'This policy covers this website. Other services, including the SuleZeen MVP on its own subdomain and any work under a signed agreement, may have their own terms.',
+      'This policy covers this website. Other services, including the SuleZeen Supply Chain MVP on its own subdomain and any work under a signed agreement, may have their own terms.',
     ],
   },
   {
@@ -27,7 +27,7 @@ const sections: LegalSection[] = [
       ['Messages you send us', 'Whatever you include when you email or message us on WhatsApp, together with your contact details.'],
       ['Article analysis', 'The text you paste into the analysis tool. It is sent to Google’s Gemini API to produce a summary, tags and a content review. Do not paste confidential or personal information.'],
       ['Course accounts', 'If you sign in to our courses: your email address, the lessons and quizzes you complete, your quiz scores, the name you put on your record of completion, and the project links and notes you send us. Our reviewers can see your submissions.'],
-      ['Course emails', 'If you have a course account we email you sign-in links when you ask for them. We also send a welcome email, your results when you finish a course, the outcome of a project review, and a reminder if you have not studied for a week. Every one of these has a link to stop them; sign-in links still arrive when you request one.'],
+      ['Course emails', 'If you have a course account we email you sign-in, verification and password-reset codes when you ask for them. We also send a welcome email, your results when you finish a course, the outcome of a project review, and a reminder if you have not studied for a week. Every one of these has a link to stop them; sign-in codes still arrive when you request one.'],
       ['Technical logs', 'Our hosting provider records standard request information such as IP address, browser, pages requested and time. We also use your IP address briefly to limit repeated form submissions and abuse.'],
       ['Usage measurement', 'On our hosted site we use Vercel Web Analytics and Speed Insights to see which pages are visited and how quickly they load, and Cloudflare Web Analytics for aggregate traffic and performance. They are designed to work without advertising cookies and report in aggregate.'],
     ],
@@ -35,7 +35,7 @@ const sections: LegalSection[] = [
   {
     id: 'device',
     heading: 'What stays in your browser',
-    paragraphs: ['The site does not set advertising or cross-site tracking cookies. It uses your browser’s local storage for two things:'],
+    paragraphs: ['The site does not set advertising or cross-site tracking cookies. It uses your browser’s local storage for three things:'],
     items: [
       'Your light, dark or system theme choice.',
       'A content planner draft, only when you choose to save one. It stays on your device and is not sent to us.',
@@ -58,10 +58,9 @@ const sections: LegalSection[] = [
     paragraphs: ['We do not sell personal information. These providers process it so the site can work, and some may do so outside Nigeria:'],
     items: [
       ['Vercel', 'Hosting, request logs and usage measurement.'],
-      ['Resend', 'Delivery of enquiry emails to our inbox.'],
-      ['Our own server', 'Course sign-in, progress and project submissions are stored in a Supabase database that we run on our own server.'],
-      ['Zoho', 'Sending course sign-in links and course emails from our mailbox.'],
-      ['Cloudflare', 'Delivering the site, protecting it from attacks, and aggregate traffic analytics.'],
+      ['Resend', 'Delivery of enquiry emails to our inbox and of course sign-in codes to you.'],
+      ['Zoho', 'Sending course emails from our mailbox.'],
+      ['Cloudflare', 'Delivering the site, protecting it from attacks, aggregate traffic analytics, and storing course accounts, progress and project submissions.'],
       ['Google', 'Processing of text submitted to the article analysis tool.'],
       ['Upstash', 'Counting recent submissions to limit abuse, where enabled.'],
       ['News publishers', 'The news sections load images directly from publishers’ servers, which receive your IP address and browser details as with any web request.'],
@@ -102,7 +101,7 @@ export default function PrivacyPage() {
     <LegalPage
       title="Privacy policy"
       summary="What this website collects, why, who processes it and what you can ask us to do."
-      effective="28 November 2026"
+      effective="21 December 2026"
       sections={sections}
       other={{ href: '/terms', label: 'terms of use' }}
     />

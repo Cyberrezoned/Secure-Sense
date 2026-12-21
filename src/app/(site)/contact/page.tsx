@@ -12,7 +12,7 @@ import { CALL_HREF, CONTACT_EMAIL, CONTACT_EMAIL_HREF, GOOGLE_MEET_HREF, WHATSAP
 
 export const metadata = pageMetadata(
   'Contact',
-  'Contact SuleZeen in Lagos about supply-chain work, security services, Studio training or the ZeenTheCyber community.',
+  'Contact SuleZeen in Lagos about supply chain technology, ZeenTheCyber security services, or SuleZeen Studio training and content.',
   '/contact'
 );
 
@@ -49,7 +49,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
       <PageHero
         eyebrow="Contact"
         title="Speak directly with SuleZeen."
-        description={`A community question, a security review, a commodity workflow or a Studio idea. Email ${CONTACT_EMAIL} or message us on WhatsApp and tell us what you need.`}
+        description={`Ask about supply chain work, security services, or training and content. Email ${CONTACT_EMAIL} or message us on WhatsApp and tell us what you need.`}
         actions={
           <>
             <Button asChild size="lg">
@@ -97,7 +97,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
         <SectionHeading
           eyebrow={securityReview ? 'Security review introduction' : 'Enquiry form'}
           title={interest?.startsWith(TECH_INTEREST_PREFIX) ? 'Tell us what you want to learn.' : interest ? 'Let’s plan your next step as a creator.' : securityReview ? 'Email us about your security review.' : 'Put your enquiry in our inbox.'}
-          description={interest ? `Your interest: ${interest}. Tell us where you are starting and what you want help with. Your enquiry goes to ${CONTACT_EMAIL}.` : securityReview ? `Tell us what your buyer is asking for, your deadline and any known gaps. Your request goes to ${CONTACT_EMAIL} so we can arrange a free 15-minute introductory conversation.` : `Tell us about your organisation, the community resource, service or partnership you are interested in. This form sends your details to ${CONTACT_EMAIL}.`}
+          description={interest ? `Your interest: ${interest}. Tell us where you are starting and what you want help with. Your enquiry goes to ${CONTACT_EMAIL}.` : securityReview ? `Tell us what your buyer is asking for, your deadline and any known gaps. Your request goes to ${CONTACT_EMAIL} so we can arrange a free 15-minute introductory conversation.` : `Tell us about your organisation and the service, training or partnership you are interested in. This form sends your details to ${CONTACT_EMAIL}.`}
         />
         <div className="mt-10 surface p-6 md:p-8">
           <RequestQuoteForm key={interest || (securityReview ? 'security-review' : 'general')} studioInterest={interest} securityReview={securityReview} />

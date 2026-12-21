@@ -8,7 +8,7 @@ import { achievements } from '@/lib/achievements';
 import { cybersecurityCommunity } from '@/lib/company';
 import { SECURITY_REVIEW_EMAIL_HREF, SECURITY_REVIEW_WHATSAPP_HREF } from '@/lib/contact';
 import { pageMetadata } from '@/lib/page-metadata';
-import { findSecurityService, naira, securityServices, servicePath } from '@/lib/services';
+import { findSecurityService, naira, priceOffer, securityServices, servicePath } from '@/lib/services';
 import { SITE_URL } from '@/lib/site';
 
 export const metadata = pageMetadata(
@@ -72,6 +72,7 @@ export default function CybersecurityPage() {
             name: service.name,
             description: service.summary,
             url: `${SITE_URL}${servicePath(service)}`,
+            offers: priceOffer(service),
             areaServed: 'NG',
             provider: { '@id': `${SITE_URL}/#organization` },
           })),

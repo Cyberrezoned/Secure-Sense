@@ -6,7 +6,7 @@ import styles from '@/components/cybersecurity/corporate.module.css';
 import { JsonLd, breadcrumbs } from '@/components/json-ld';
 import { emailHref, whatsappHref } from '@/lib/contact';
 import { pageMetadata } from '@/lib/page-metadata';
-import { findSecurityService, naira, securityServices, servicePath } from '@/lib/services';
+import { findSecurityService, naira, priceLabel, priceOffer, securityServices, servicePath } from '@/lib/services';
 import { SITE_URL } from '@/lib/site';
 
 type ServicePageProps = { params: Promise<{ service: string }> };
@@ -42,7 +42,7 @@ export default async function SecurityServicePage({ params }: ServicePageProps) 
             description: service.summary,
             areaServed: 'NG',
             provider: { '@id': `${SITE_URL}/#organization` },
-            ...(pricing.kind === 'fixed' ? { offers: { '@type': 'Offer', price: pricing.fee, priceCurrency: 'NGN' } } : {}),
+            offers: priceOffer(service),
           },
           {
             '@type': 'FAQPage',
@@ -68,7 +68,7 @@ export default async function SecurityServicePage({ params }: ServicePageProps) 
               </div>
             </div>
             <dl className={styles.summary}>
-              <div><dt>Price</dt><dd>{pricing.kind === 'fixed' ? `${naira(pricing.fee)} fixed fee` : 'Fixed quote after scoping'}</dd></div>
+              <div><dt>Price</dt><dd>{priceLabel(service)}{pricing.kind === 'fixed' && ' fixed fee'}</dd></div>
               <div><dt>Timeline</dt><dd>{service.timeline}</dd></div>
               <div><dt>First step</dt><dd>Free 15-minute call</dd></div>
             </dl>
@@ -115,7 +115,7 @@ export default async function SecurityServicePage({ params }: ServicePageProps) 
                 <tfoot><tr><th scope="row">Total fixed fee</th><td>100%</td><td>{naira(pricing.fee)}</td></tr></tfoot>
               </table> : <>
                 <h3 className={styles.subhead}>Pricing</h3>
-                <p className={styles.note}>{pricing.note}</p>
+                <p className={styles.note}><strong>{priceLabel(service)}.</strong> {pricing.note}</p>
               </>}
             </div>
           </div>

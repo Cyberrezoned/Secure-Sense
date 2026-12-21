@@ -19,7 +19,8 @@ export type SecurityService = {
   timeline: string;
   pricing:
     | { kind: 'fixed'; fee: number; note: string; milestones: { percent: number; stage: string }[] }
-    | { kind: 'scoped'; note: string };
+    /** A published starting price. `covers` says what it buys, so nobody mistakes it for a full quote. */
+    | { kind: 'from'; fee: number; covers: string; note: string };
   boundary: string;
   faqs: { q: string; a: string }[];
   enquiry: { subject: string; body: string };
@@ -99,7 +100,12 @@ export const securityServices: SecurityService[] = [
     ],
     audience: ['Startups facing a customer or investor security review', 'Banks, fintechs and regulated businesses with annual testing duties', 'Teams launching a new product, API or cloud migration'],
     timeline: 'Agreed at scoping',
-    pricing: { kind: 'scoped', note: 'Priced on the systems in scope. You get a fixed quote after a free 15-minute scoping call.' },
+    pricing: {
+      kind: 'from',
+      fee: 2_500_000,
+      covers: 'One web application or API',
+      note: 'The starting price covers a manual test of one web application or one API, the reports and one retest. Cloud, network, mobile and red team work is quoted separately. You get a fixed quote after a free 15-minute scoping call.',
+    },
     boundary: 'Testing only happens against systems you own or are authorised to test, within the targets, techniques and windows agreed in writing beforehand.',
     faqs: [
       { q: 'Will testing take our systems down?', a: 'We test carefully and agree testing windows in advance. Higher-risk techniques are only used with explicit approval, and we stop immediately if something looks unstable.' },
@@ -137,7 +143,12 @@ export const securityServices: SecurityService[] = [
     ],
     audience: ['Organisations that need better results from an existing SIEM or EDR', 'Security teams with a high volume of false alerts', 'Businesses that need an incident response plan for regulators or insurers'],
     timeline: 'Agreed at scoping',
-    pricing: { kind: 'scoped', note: 'Project or retainer. You get a fixed quote after a free 15-minute scoping call.' },
+    pricing: {
+      kind: 'from',
+      fee: 2_800_000,
+      covers: 'One monitoring platform',
+      note: 'The starting price covers a one-off project on one monitoring platform: the visibility review, detection rules and tuning, playbooks and one tabletop exercise. Ongoing monitoring and software licences are quoted separately. You get a fixed quote after a free 15-minute scoping call.',
+    },
     boundary: 'Monitoring hours, response commitments and any 24/7 coverage are defined in the service agreement before work begins.',
     faqs: [
       { q: 'Do we need to buy a SIEM first?', a: 'No. We can work with what you already have, or build on open-source tools such as Wazuh and Suricata if you are starting from scratch.' },
@@ -174,7 +185,12 @@ export const securityServices: SecurityService[] = [
     ],
     audience: ['Startups selling to banks and large enterprises', 'Fintechs and regulated institutions facing CBN or SEC reviews', 'Organisations processing personal data under the NDPA'],
     timeline: 'Agreed at scoping',
-    pricing: { kind: 'scoped', note: 'Priced on frameworks and scope. You get a fixed quote after a free 15-minute scoping call.' },
+    pricing: {
+      kind: 'from',
+      fee: 3_500_000,
+      covers: 'One framework',
+      note: 'The starting price covers readiness for one framework, such as ISO/IEC 27001, in one organisation. Fees charged by the certification body, assessor or regulator are separate. You get a fixed quote after a free 15-minute scoping call.',
+    },
     boundary: 'The engagement supports audit readiness. Formal certification or assurance is determined by the relevant independent assessor or regulator.',
     faqs: [
       { q: 'Can you certify us?', a: 'No. Certification comes from an accredited, independent certification body or assessor. We make sure you are ready for them.' },
@@ -211,7 +227,12 @@ export const securityServices: SecurityService[] = [
     ],
     audience: ['Engineering teams building or scaling a product', 'Companies moving to the cloud or re-architecting', 'Organisations that want security inside the development process'],
     timeline: 'Agreed at scoping',
-    pricing: { kind: 'scoped', note: 'Project or embedded engineering. You get a fixed quote after a free 15-minute scoping call.' },
+    pricing: {
+      kind: 'from',
+      fee: 3_000_000,
+      covers: 'One application or cloud account',
+      note: 'The starting price covers a review and hardening project for one application or one cloud account. Larger environments and embedded engineering are quoted separately. You get a fixed quote after a free 15-minute scoping call.',
+    },
     boundary: 'System ownership, change approvals and verification criteria are agreed with your engineering team before any change is made.',
     faqs: [
       { q: 'Do you just advise, or do you make the changes?', a: 'Both. We can recommend changes for your team to make, or implement them directly with your approval.' },
@@ -229,3 +250,14 @@ export const findSecurityService = (slug: string) => securityServices.find(servi
 export const servicePath = (service: Pick<SecurityService, 'slug'>) => `/cybersecurity/${service.slug}`;
 
 export const naira = (amount: number) => `₦${amount.toLocaleString('en-NG')}`;
+
+export const priceLabel = ({ pricing }: Pick<SecurityService, 'pricing'>) => `${pricing.kind === 'from' ? 'From ' : ''}${naira(pricing.fee)}`;
+
+/** Structured data for a price: exact for fixed fees, a minimum for starting prices. */
+export const priceOffer = ({ pricing }: Pick<SecurityService, 'pricing'>) => ({
+  '@type': 'Offer' as const,
+  priceCurrency: 'NGN',
+  ...(pricing.kind === 'fixed'
+    ? { price: pricing.fee }
+    : { priceSpecification: { '@type': 'PriceSpecification' as const, minPrice: pricing.fee, priceCurrency: 'NGN' } }),
+});

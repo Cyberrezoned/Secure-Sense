@@ -10,7 +10,7 @@ import { investorBio } from '@/lib/investor-bio';
 import { pageMetadata } from '@/lib/page-metadata';
 import { SITE_URL } from '@/lib/site';
 
-export const metadata = pageMetadata('For Investors', 'Company bio, current stage and 2026 delivery record of SuleZeen, a Lagos technology company working on agricultural trade.', '/investors');
+export const metadata = pageMetadata('For Investors', 'Company bio, current stage and 2026 delivery record of SuleZeen, a Lagos technology company in supply chain, cybersecurity and tech training.', '/investors');
 
 export default function InvestorsPage() {
   return (
@@ -25,13 +25,13 @@ export default function InvestorsPage() {
 
       <section className="shell editorial-section">
         <p className="section-index">For investors</p>
-        <h1 className="editorial-title mt-8 max-w-4xl">Verifiable trust for agricultural trade.</h1>
+        <h1 className="editorial-title mt-8 max-w-4xl">One Nigerian company. Three technology businesses.</h1>
         <div className="mt-10 max-w-3xl space-y-6 text-lg leading-relaxed text-muted-foreground">
           {investorBio.long.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
         </div>
         <div className="mt-10 flex flex-wrap gap-x-8 gap-y-4">
           <a href={emailHref('Investor enquiry')} className="text-link">Email us about investing<ArrowRight className="h-4 w-4" aria-hidden="true" /></a>
-          <a href={SULEZEEN_MVP_URL} className="text-link">See the MVP<ArrowUpRight className="h-4 w-4" aria-hidden="true" /></a>
+          <a href={SULEZEEN_MVP_URL} className="text-link">See the supply chain MVP<ArrowUpRight className="h-4 w-4" aria-hidden="true" /></a>
         </div>
       </section>
 
@@ -62,7 +62,7 @@ export default function InvestorsPage() {
           <Link href={CALL_HREF} className="text-link">Book a conversation<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
         </div>
         <div className="mt-10 max-w-3xl">
-          <ShareLinks path="/investors" title="SuleZeen: verifiable trust for agricultural trade" />
+          <ShareLinks path="/investors" title="SuleZeen: supply chain, cybersecurity and tech training" />
         </div>
       </section>
     </>

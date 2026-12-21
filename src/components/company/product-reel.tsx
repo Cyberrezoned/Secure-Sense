@@ -38,7 +38,7 @@ const scenes = [
   {
     id: 'cyber',
     name: 'ZeenTheCyber',
-    line: 'Our cybersecurity community: research, practical tools, awareness and security services.',
+    line: 'Penetration testing, compliance readiness, detection and response, and security engineering, with free research and tools.',
     href: '/cybersecurity',
     cta: 'Explore ZeenTheCyber',
     Scene: CyberScene,
@@ -46,7 +46,7 @@ const scenes = [
   {
     id: 'studio',
     name: 'SuleZeen Studio',
-    line: 'Tech training, free AI and data courses, and content production for creators.',
+    line: 'Tech training, free online courses, and content production.',
     href: '/studio',
     cta: 'Explore the Studio',
     Scene: StudioScene,
@@ -137,7 +137,7 @@ function CyberScene({ t }: SceneProps) {
   return (
     <div className="absolute inset-0 overflow-hidden bg-[#071426] text-[#edf5ff]" style={{ backgroundImage: 'linear-gradient(#26415f55 1px, transparent 1px), linear-gradient(90deg, #26415f55 1px, transparent 1px)', backgroundSize: '36px 36px' }}>
       <motion.div aria-hidden="true" className="absolute inset-x-0 h-16 -translate-y-1/2 bg-gradient-to-b from-transparent via-[#008cff33] to-transparent" style={{ top: scan }} />
-      <Appear t={t} at={0} className="absolute left-[5%] top-[6%] font-code text-[0.625rem] uppercase tracking-widest text-[#7fc0ff] sm:text-xs">ZeenTheCyber / Cybersecurity community</Appear>
+      <Appear t={t} at={0} className="absolute left-[5%] top-[6%] font-code text-[0.625rem] uppercase tracking-widest text-[#7fc0ff] sm:text-xs">ZeenTheCyber / Cybersecurity services</Appear>
       <div className="absolute inset-x-[5%] bottom-[6%] top-[16%] flex flex-col items-center justify-center gap-6 sm:flex-row sm:gap-12">
         <div className="relative grid shrink-0 place-items-center">
           <motion.span aria-hidden="true" className="absolute h-24 w-24 rounded-full border-2 border-[#008cff] sm:h-36 sm:w-36" style={{ scale: ringScale, opacity: ringOpacity }} />

@@ -15,16 +15,17 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 
+// Security options use the names in src/lib/services.ts, so an enquiry matches what the site sells.
 const serviceOptions = [
-  { id: 'studio', label: 'Studio: Tech Training, Content and Social Media' },
-  { id: 'supply-chain', label: 'Commodity Supply-Chain Infrastructure' },
-  { id: 'zeenthecyber', label: 'ZeenTheCyber Community Inquiry' },
-  { id: 'pentesting', label: 'Penetration Testing and Red Teaming' },
-  { id: 'soc', label: 'Managed Detection and Response' },
-  { id: 'vulnerability', label: 'Vulnerability Management' },
-  { id: 'consulting', label: 'Security Consulting and Architecture' },
-  { id: 'training', label: 'Training and Awareness' },
-  { id: 'compliance', label: 'Compliance and Audit Readiness' },
+  { id: 'supply-chain', label: 'SuleZeen Supply Chain' },
+  { id: 'studio', label: 'SuleZeen Studio: training, content and social media' },
+  { id: 'pci-dss-readiness', label: 'PCI DSS Compliance Readiness' },
+  { id: 'penetration-testing', label: 'Penetration Testing & Red Teaming' },
+  { id: 'detection-and-response', label: 'Detection & Response' },
+  { id: 'compliance-engineering', label: 'Compliance Engineering' },
+  { id: 'security-engineering', label: 'Security Engineering' },
+  { id: 'security-review', label: 'Security review for a buyer or partner' },
+  { id: 'other', label: 'Something else' },
 ];
 
 const employeeRanges = ['1-50', '51-200', '201-1000', '1001+'];
@@ -45,7 +46,7 @@ function SubmitButton({ securityReview = false }: { securityReview?: boolean }) 
         className={`col-start-1 row-start-1 flex items-center justify-center gap-2 ${pending ? '' : 'invisible'}`}
       >
         <Loader2 className="h-4 w-4 animate-spin" />
-        Sending Request...
+        Sending…
       </span>
     </Button>
   );
@@ -97,19 +98,19 @@ export function RequestQuoteForm({ studioInterest, securityReview = false }: { s
           <Input id="contactName" name="contactName" placeholder="Your full name" className="h-12 rounded-md border-input bg-surface" />
         </div>
         <div className="space-y-2">
-          <Label htmlFor="companyName">{studioInterest ? 'Your name, channel or business' : 'Company Name'}</Label>
-          <Input id="companyName" name="companyName" placeholder={studioInterest ? 'Your name or creator identity' : 'Company or organization'} required className="h-12 rounded-md border-input bg-surface" />
+          <Label htmlFor="companyName">{studioInterest ? 'Your name, channel or business' : 'Company name'}</Label>
+          <Input id="companyName" name="companyName" placeholder={studioInterest ? 'Your name or creator identity' : 'Company or organisation'} required className="h-12 rounded-md border-input bg-surface" />
         </div>
         <div className="space-y-2">
-          <Label htmlFor="email">{studioInterest ? 'Email address' : 'Work Email'}</Label>
+          <Label htmlFor="email">{studioInterest ? 'Email address' : 'Work email'}</Label>
           <Input id="email" name="email" type="email" placeholder={studioInterest ? 'you@example.com' : 'you@company.com'} required className="h-12 rounded-md border-input bg-surface" />
         </div>
         <div className="space-y-2">
-          <Label htmlFor="phone">Phone Number</Label>
+          <Label htmlFor="phone">Phone number</Label>
           <Input id="phone" name="phone" type="tel" placeholder="+234..." className="h-12 rounded-md border-input bg-surface" />
         </div>
         <div className="space-y-2">
-          <Label htmlFor="employees">{studioInterest ? 'Your team size' : 'Organization Size'}</Label>
+          <Label htmlFor="employees">{studioInterest ? 'Your team size' : 'Organisation size'}</Label>
           <select
             id="employees"
             name="employees"
@@ -187,7 +188,7 @@ export function RequestQuoteForm({ studioInterest, securityReview = false }: { s
               htmlFor={service.id}
               className="group block cursor-pointer rounded-lg border border-input bg-surface p-4 transition-colors has-[:checked]:border-primary/40 has-[:checked]:bg-primary/10 has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ring"
             >
-              <input id={service.id} name="services" type="checkbox" value={service.id} defaultChecked={!!studioInterest ? service.id === 'studio' : isSecurityReview && service.id === 'consulting'} className="sr-only" />
+              <input id={service.id} name="services" type="checkbox" value={service.id} defaultChecked={!!studioInterest ? service.id === 'studio' : isSecurityReview && service.id === 'security-review'} className="sr-only" />
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <p className="font-medium text-foreground"><CyberText>{service.label}</CyberText></p>

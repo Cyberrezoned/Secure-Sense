@@ -15,7 +15,7 @@ const footerGroups = [
   {
     title: 'Explore SuleZeen',
     links: [
-      { href: '/supply-chain', label: 'Supply Chain' },
+      { href: '/supply-chain', label: 'SuleZeen Supply Chain' },
       { href: cybersecurityCommunity.href, label: cybersecurityCommunity.name },
       { href: '/studio', label: 'SuleZeen Studio' },
       { href: '/learn', label: 'Free online courses' },
@@ -28,7 +28,7 @@ const footerGroups = [
     links: [
       { href: '/company', label: 'About' },
       { href: '/community', label: 'Research' },
-      { href: CONTACT_EMAIL_HREF, label: 'Contact' },
+      { href: '/contact', label: 'Contact' },
       { href: '/investors', label: 'For investors' },
       { href: '/request-a-quote', label: 'Request a quote' },
     ],
@@ -45,7 +45,7 @@ const footerGroups = [
 
 const cyberFooterGroups = [
   {
-    title: 'Community resources',
+    title: 'Research and tools',
     links: [
       { href: '/community', label: 'Research and explainers' },
       { href: '/platform', label: 'Security tools' },
@@ -53,9 +53,9 @@ const cyberFooterGroups = [
     ],
   },
   {
-    title: 'Security support',
+    title: 'Security services',
     links: [
-      { href: '/cybersecurity#services', label: 'Security services' },
+      { href: '/cybersecurity#services', label: 'All services and prices' },
       { href: '/cybersecurity/pci-dss-readiness', label: 'PCI DSS readiness' },
       { href: '/cybersecurity/penetration-testing', label: 'Penetration testing' },
       { href: '/solutions', label: 'Industry solutions' },
@@ -150,7 +150,7 @@ export function SiteFooter() {
           </p>
           <a className="footer-top" href="#main">Back to top <ArrowUp size={14} aria-hidden="true" /></a>
           <p>
-            {cyber ? <Link href="/company" className="hover:text-foreground">About the parent company</Link> : 'Trade infrastructure. Cybersecurity. Built in Nigeria.'}
+            {cyber ? <Link href="/company" className="hover:text-foreground">About the parent company</Link> : 'Supply chain. Cybersecurity. Tech training. Built in Nigeria.'}
           </p>
         </div>
       </div>

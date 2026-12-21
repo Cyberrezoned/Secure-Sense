@@ -112,7 +112,7 @@ export const labs: Lab[] = [
       { label: 'Remove the email column and keep the rest', feedback: 'Phone numbers and free-text notes can still identify a customer.' },
       { label: 'Write fictional tickets with only the details needed to classify them', correct: true, feedback: 'A fictional ticket such as “My invoice lists two deliveries” exercises the classification task without sharing a customer record.' },
     ],
-    related: { label: 'Explore the cybersecurity community', href: '/cybersecurity' },
+    related: { label: 'Explore ZeenTheCyber', href: '/cybersecurity' },
   },
 ];
 
@@ -132,7 +132,7 @@ export const tour = [
   ['Open a lesson', 'Start the first lesson here, or open Learn for every module.'],
   ['Try the daily challenge', 'Answer five questions and collect XP when you finish.'],
   ['Practise in Labs', 'Review a dispatch record, check a dataset or work through a creator brief.'],
-  ['See what SuleZeen builds', 'Home also lists our products: supply chain tracking, the ZeenTheCyber community and the Studio.'],
+  ['See what SuleZeen builds', 'Home also lists our products: supply chain tracking, ZeenTheCyber security services and the Studio.'],
   ['Settings', 'Open You to turn on tap sounds or replay this tour.'],
 ] as const;
 
@@ -141,16 +141,16 @@ export const products = [
   {
     id: 'supply-chain', name: 'SuleZeen Supply Chain', href: '/supply-chain',
     description: 'Dispatch vehicles, track produce in transit and confirm handover with the buyer.',
-    extra: { label: 'Open the live MVP', href: SULEZEEN_MVP_URL },
+    extra: { label: 'Open the MVP', href: SULEZEEN_MVP_URL },
   },
   {
     id: 'cyber', name: 'ZeenTheCyber', href: '/cybersecurity',
-    description: 'Our cybersecurity community: research, practical tools, awareness and security services.',
+    description: 'Penetration testing, compliance readiness, detection and response, and security engineering, with free research and tools.',
     extra: { label: 'Read the research', href: '/community' },
   },
   {
     id: 'studio', name: 'SuleZeen Studio', href: '/studio',
-    description: 'Tech training, creator learning paths and content production.',
+    description: 'Tech training, free online courses and content production.',
     extra: { label: 'Browse all courses', href: '/learn' },
   },
 ];

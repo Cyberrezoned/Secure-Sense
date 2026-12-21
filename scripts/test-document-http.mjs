@@ -60,7 +60,7 @@ await withServer(true, async (url, authorization) => {
   assert.equal(response.status, 200);
   assert.match(response.headers.get('cache-control'), /no-store/);
   const html = await response.text();
-  for (const text of ['Make it official', 'SuleZeen', 'ZeenTheCyber', 'Creative Studio', 'Print / Save as PDF']) assert.ok(html.includes(text), text);
+  for (const text of ['Make it official', 'SuleZeen', 'ZeenTheCyber', 'SuleZeen Studio', 'Print / Save as PDF']) assert.ok(html.includes(text), text);
   assert.ok(!html.includes(authorization), 'credentials are never serialized');
   for (const asset of ['/images/brand/sulezeen-logo.png', '/images/zeenthecyber/shield.svg']) {
     assert.equal((await fetch(`${url}${asset}`)).status, 200, asset);

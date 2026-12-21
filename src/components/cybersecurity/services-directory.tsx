@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { naira, securityServices, servicePath } from '@/lib/services';
+import { priceLabel, securityServices, servicePath } from '@/lib/services';
 import styles from './corporate.module.css';
 
 /** Every ZeenTheCyber service with what the client receives and how it is priced. */
@@ -8,7 +8,7 @@ export function ServicesDirectory({ id = 'services', title = 'Services and prici
     <section id={id} className={styles.section} aria-labelledby={`${id}-title`}>
       <div className="shell">
         <h2 id={`${id}-title`}>{title}</h2>
-        <p className={styles.intro}>Every engagement has a written scope, agreed deliverables and a fixed quote before work begins.</p>
+        <p className={styles.intro}>Prices marked “From” cover the starting scope shown. Every engagement has a written scope, agreed deliverables and a fixed quote before work begins.</p>
         <div className={styles.directory}>
           <div className={styles.directoryHead} aria-hidden="true"><span>Service</span><span>What you receive</span><span>Price</span></div>
           {securityServices.map(service => (
@@ -19,9 +19,8 @@ export function ServicesDirectory({ id = 'services', title = 'Services and prici
               </div>
               <ul aria-label="What you receive">{service.deliverables.slice(0, 3).map(item => <li key={item}>{item}</li>)}</ul>
               <div>
-                {service.pricing.kind === 'fixed'
-                  ? <><p className={styles.price}>{naira(service.pricing.fee)}</p><p>Fixed fee, {service.timeline}</p></>
-                  : <><p className={styles.price}>Fixed quote</p><p>After a free scoping call</p></>}
+                <p className={styles.price}>{priceLabel(service)}</p>
+                <p>{service.pricing.kind === 'fixed' ? `Fixed fee, ${service.timeline}` : service.pricing.covers}</p>
               </div>
             </article>
           ))}

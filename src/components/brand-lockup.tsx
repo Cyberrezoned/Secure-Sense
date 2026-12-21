@@ -25,9 +25,9 @@ export function BrandLockup({
     </Link>;
   }
   if (brand !== 'sulezeen') {
-    return <Link href="/studio" onClick={onNavigate} className={cn('inline-flex shrink-0 flex-col text-foreground', className)} aria-label="Creative Studio home">
-      <span className="font-headline text-xl font-semibold tracking-tight">Creative Studio<span className="text-lime-500">.</span></span>
-      <span className="mt-0.5 text-[10px] tracking-wide text-muted-foreground">By SuleZeen</span>
+    return <Link href="/studio" onClick={onNavigate} className={cn('inline-flex shrink-0 flex-col text-foreground', className)} aria-label="SuleZeen Studio home">
+      <span className="font-headline text-xl font-semibold tracking-tight">SuleZeen Studio<span className="text-lime-500">.</span></span>
+      <span className="mt-0.5 text-[10px] tracking-wide text-muted-foreground">Tech training and content</span>
     </Link>;
   }
   return (

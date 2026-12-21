@@ -10,7 +10,7 @@ export function pageMetadata(title: string, description: string, path: string): 
   const cyber = brandForPath(path) === 'cyber';
   const siteName = cyber ? 'ZeenTheCyber' : SITE_NAME;
   const socialTitle = title === siteName ? title : `${title} | ${siteName}`;
-  const image = cyber ? { url: '/images/zeenthecyber/shield.png', width: 1440, height: 1600, alt: 'ZeenTheCyber shield and padlock' } : SOCIAL_IMAGE;
+  const image = cyber ? { url: '/images/zeenthecyber/zeenthecyber-social.png', width: 1200, height: 630, alt: 'ZeenTheCyber: security testing, compliance and engineering for Nigerian organisations' } : SOCIAL_IMAGE;
   const images = OWN_SOCIAL_IMAGE.has(path) ? {} : { images: [image] };
   return {
     title: cyber ? { absolute: socialTitle } : title,
@@ -18,6 +18,6 @@ export function pageMetadata(title: string, description: string, path: string): 
     alternates: { canonical: url },
     ...(cyber ? { icons: { icon: [{ url: '/images/zeenthecyber/shield.svg', type: 'image/svg+xml', sizes: 'any' }] } } : {}),
     openGraph: { type: 'website', siteName, title: socialTitle, description, url, ...images, locale: 'en_NG' },
-    twitter: { card: cyber ? 'summary' : 'summary_large_image', title: socialTitle, description, ...images },
+    twitter: { card: 'summary_large_image', title: socialTitle, description, ...images },
   };
 }

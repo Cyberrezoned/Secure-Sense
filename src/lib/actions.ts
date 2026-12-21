@@ -24,7 +24,7 @@ export async function analyzeContent(
   const content = formData.get('content') as string;
 
   if (!content || content.length < 50) {
-    return { error: 'Please provide at least 50 characters of content to analyze.' };
+    return { error: 'Please provide at least 50 characters of content to analyse.' };
   }
   if (content.length > MAX_ANALYSIS_CHARS) {
     return { error: `Please keep the text under ${MAX_ANALYSIS_CHARS.toLocaleString('en-GB')} characters.` };

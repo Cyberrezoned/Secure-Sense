@@ -35,7 +35,7 @@ export function PlatformConsole({ kev }: { kev: FeedResult<KevSummary> }) {
       <Tabs defaultValue="exposure" className="space-y-6">
         <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
           <div>
-            <p className="eyebrow">Community tools</p>
+            <p className="eyebrow">Security tools</p>
             <h3 className="mt-3 text-xl font-semibold text-foreground">Exploitation intelligence and content review</h3>
           </div>
           <TabsList className="h-auto flex-wrap justify-start gap-1 rounded-full bg-secondary/60 p-1">
