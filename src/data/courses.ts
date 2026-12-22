@@ -76,7 +76,7 @@ export const labs: Lab[] = [
       { label: 'Record 22 counted and request confirmation', correct: true, feedback: 'The count supports 22 bags. Keep the two-bag difference and missing signature open for review.' },
       { label: 'Record two bags as damaged', feedback: 'The receipt records a difference in quantity. You still need evidence of the cause.' },
     ],
-    related: { label: 'Explore the supply chain workflow', href: '/supply-chain' },
+    related: { label: 'See how SuleZeen Logistics tracks a delivery', href: '/logistics' },
   },
   {
     slug: 'dispatch-data', title: 'Clean dispatch data', subject: 'Data analytics',
@@ -100,7 +100,7 @@ export const labs: Lab[] = [
       { label: 'Draft three shots for first-time sellers showing the crate count in 30 seconds', correct: true, feedback: 'This sets an audience, format, length and evidence. A creator can now review the script against the brief.' },
       { label: 'Promise that all deliveries arrive on time', feedback: 'The approved fact covers counting crates. It gives no evidence about delivery times.' },
     ],
-    related: { label: 'Try the content planner', href: '/studio#planner' },
+    related: { label: 'Try the content planner', href: '/academy#planner' },
   },
   {
     slug: 'privacy-review', title: 'Prepare a safe sample', subject: 'AI foundations',
@@ -127,19 +127,19 @@ export const challenge = {
   ],
 };
 export const tour = [
-  ['Welcome to the courses dashboard', 'Study the Studio’s free AI and data courses at your own pace.'],
+  ['Welcome to the courses dashboard', 'Study the Academy’s free AI and data courses at your own pace.'],
   ['Choose your course', 'Switch between AI foundations, data analytics and content creation on Home.'],
   ['Open a lesson', 'Start the first lesson here, or open Learn for every module.'],
   ['Try the daily challenge', 'Answer five questions and collect XP when you finish.'],
   ['Practise in Labs', 'Review a dispatch record, check a dataset or work through a creator brief.'],
-  ['See what SuleZeen builds', 'Home also lists our products: supply chain tracking, ZeenTheCyber security services and the Studio.'],
+  ['See what SuleZeen builds', 'Home also lists our businesses: SuleZeen Logistics, ZeenTheCyber security services and the Academy.'],
   ['Settings', 'Open You to turn on tap sounds or replay this tour.'],
 ] as const;
 
 /** SuleZeen's products, shown on the dashboard Home tab and in search. */
 export const products = [
   {
-    id: 'supply-chain', name: 'SuleZeen Supply Chain', href: '/supply-chain',
+    id: 'supply-chain', name: 'SuleZeen Logistics', href: '/logistics',
     description: 'Dispatch vehicles, track produce in transit and confirm handover with the buyer.',
     extra: { label: 'Open the MVP', href: SULEZEEN_MVP_URL },
   },
@@ -149,8 +149,8 @@ export const products = [
     extra: { label: 'Read the research', href: '/community' },
   },
   {
-    id: 'studio', name: 'SuleZeen Studio', href: '/studio',
-    description: 'Tech training, free online courses and content production.',
+    id: 'studio', name: 'SuleZeen Academy', href: '/academy',
+    description: 'Tech training, creator education and free online courses.',
     extra: { label: 'Browse all courses', href: '/learn' },
   },
 ];

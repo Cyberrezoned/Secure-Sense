@@ -34,6 +34,6 @@ for (const [name, partial] of scenarios) {
   const plan = nextPlan({ user: { id: `sample-${name}`, email: 'learner@example.com' }, progress: emptyProgress, updatedAt: now - DAY, submissions: [], sent: new Map(), now, news, ...partial } as Context);
   if (!plan) { console.log(name, '-> no email'); continue; }
   console.log(name, '->', plan.kinds.join(', '), '|', plan.message.subject);
-  writeFileSync(`${out}/${name}.html`, renderEmailHtml({ ...plan.message, preheader: plan.message.preheader ?? '', heading: plan.message.heading ?? plan.message.subject, footer: 'You get these emails because you have a SuleZeen Studio course account. {link}', footerLink: { label: 'Stop course emails', href: '#' } }));
+  writeFileSync(`${out}/${name}.html`, renderEmailHtml({ ...plan.message, preheader: plan.message.preheader ?? '', heading: plan.message.heading ?? plan.message.subject, footer: 'You get these emails because you have a SuleZeen Academy course account. {link}', footerLink: { label: 'Stop course emails', href: '#' } }));
 }
 console.log('headlines available: cyber', news.cyber.length, '| studio', news.studio.length);

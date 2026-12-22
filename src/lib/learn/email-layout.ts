@@ -1,5 +1,5 @@
 /**
- * The one email design for SuleZeen Studio courses, in the Studio's colours:
+ * The one email design for SuleZeen Academy courses, in the Academy's colours:
  * ink #192820, lime #bdf35c, paper #f4f3eb. Used for follow-up emails sent by
  * the site and, through scripts/build-email-templates.mts, for the sign-in
  * emails Supabase sends. Tables and inline styles keep it working in Gmail,
@@ -62,7 +62,7 @@ export function renderEmailHtml(content: EmailContent) {
 <tr><td align="center" style="padding:28px 12px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;background:#ffffff;border:1px solid ${line}">
 <tr><td style="background:${ink};padding:18px 28px;font-family:${font};font-size:12px;letter-spacing:2px;text-transform:uppercase">
-<span style="color:${lime};font-weight:bold">SuleZeen Studio</span><span style="color:${line}"> / Courses</span>
+<span style="color:${lime};font-weight:bold">SuleZeen Academy</span><span style="color:${line}"> / Courses</span>
 </td></tr>
 <tr><td style="height:4px;background:${lime};font-size:0;line-height:0">&nbsp;</td></tr>
 <tr><td style="padding:32px 28px 12px">
@@ -81,7 +81,7 @@ ${content.links?.items.length ? `<p style="margin:8px 0 10px;font-family:${font}
 ${content.note ? `<p style="margin:0 0 18px;font-family:${font};font-size:13px;line-height:1.6;color:${muted}">${escapeHtml(content.note)}</p>` : ''}
 </td></tr>
 <tr><td style="padding:20px 28px 28px;border-top:1px solid #e3e7df;font-family:${font};font-size:12px;line-height:1.6;color:${muted}">
-${footer}<br>SuleZeen Studio, Lagos, Nigeria &middot; <a href="https://www.zeenthecyber.online/learn" style="color:${muted}">zeenthecyber.online/learn</a>
+${footer}<br>SuleZeen Academy, Lagos, Nigeria &middot; <a href="https://www.zeenthecyber.online/learn" style="color:${muted}">zeenthecyber.online/learn</a>
 </td></tr>
 </table>
 </td></tr>
@@ -100,6 +100,6 @@ export function renderEmailText(content: EmailContent) {
     ...(content.note ? [content.note] : []),
     '--',
     content.footer.replace('{link}', content.footerLink ? `${content.footerLink.label}: ${content.footerLink.href}` : ''),
-    'SuleZeen Studio, Lagos, Nigeria',
+    'SuleZeen Academy, Lagos, Nigeria',
   ].join('\n\n');
 }

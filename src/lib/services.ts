@@ -253,11 +253,10 @@ export const naira = (amount: number) => `₦${amount.toLocaleString('en-NG')}`;
 
 export const priceLabel = ({ pricing }: Pick<SecurityService, 'pricing'>) => `${pricing.kind === 'from' ? 'From ' : ''}${naira(pricing.fee)}`;
 
-/** Structured data for a price: exact for fixed fees, a minimum for starting prices. */
-export const priceOffer = ({ pricing }: Pick<SecurityService, 'pricing'>) => ({
-  '@type': 'Offer' as const,
-  priceCurrency: 'NGN',
-  ...(pricing.kind === 'fixed'
-    ? { price: pricing.fee }
-    : { priceSpecification: { '@type': 'PriceSpecification' as const, minPrice: pricing.fee, priceCurrency: 'NGN' } }),
-});
+export type PriceList = Record<string, { label: string; stages: string[] }>;
+
+/** Every price, for the server to return after a visitor gives an email. Keep it out of pages, structured data and llms.txt. */
+export const priceList = (): PriceList => Object.fromEntries(securityServices.map(service => [service.slug, {
+  label: priceLabel(service),
+  stages: service.pricing.kind === 'fixed' ? service.pricing.milestones.map(item => naira(service.pricing.fee * item.percent / 100)) : [],
+}]));

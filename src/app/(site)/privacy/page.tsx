@@ -16,7 +16,7 @@ const sections: LegalSection[] = [
     heading: 'Who we are',
     paragraphs: [
       `SuleZeen is a technology company based in Lagos, Nigeria. For information collected through this website we are the data controller. Write to us about privacy at ${CONTACT_EMAIL}.`,
-      'This policy covers this website. Other services, including the SuleZeen Supply Chain MVP on its own subdomain and any work under a signed agreement, may have their own terms.',
+      'This policy covers this website. Other services, including the SuleZeen Logistics MVP on its own subdomain and any work under a signed agreement, may have their own terms.',
     ],
   },
   {
@@ -24,6 +24,7 @@ const sections: LegalSection[] = [
     heading: 'What we collect',
     items: [
       ['Enquiry form', 'Your name, company or channel name, email address, phone number if you give it, team size, industry, timeline, the services you select and your message.'],
+      ['Price requests', 'The email address you enter to view our security prices, and which service you were looking at.'],
       ['Messages you send us', 'Whatever you include when you email or message us on WhatsApp, together with your contact details.'],
       ['Article analysis', 'The text you paste into the analysis tool. It is sent to Google’s Gemini API to produce a summary, tags and a content review. Do not paste confidential or personal information.'],
       ['Course accounts', 'If you sign in to our courses: your email address, the lessons and quizzes you complete, your quiz scores, the name you put on your record of completion, and the project links and notes you send us. Our reviewers can see your submissions.'],
@@ -35,10 +36,11 @@ const sections: LegalSection[] = [
   {
     id: 'device',
     heading: 'What stays in your browser',
-    paragraphs: ['The site does not set advertising or cross-site tracking cookies. It uses your browser’s local storage for three things:'],
+    paragraphs: ['The site does not set advertising or cross-site tracking cookies. It uses your browser’s storage for these things:'],
     items: [
       'Your light, dark or system theme choice.',
       'A content planner draft, only when you choose to save one. It stays on your device and is not sent to us.',
+      'Our security prices, after you ask to view them, until you close the tab.',
       'Your course progress and saved project. Without an account it stays on your device. With an account it is also saved to your account, and signing in keeps you signed in on that browser until you sign out.',
     ],
   },
@@ -46,7 +48,7 @@ const sections: LegalSection[] = [
     id: 'why',
     heading: 'Why we use it',
     items: [
-      ['To answer you', 'To reply to enquiries and take steps you ask for before any agreement.'],
+      ['To answer you', 'To reply to enquiries, follow up when you ask to view prices, and take steps you ask for before any agreement.'],
       ['To run the tools you choose', 'To return an analysis when you submit text, and to keep your course progress and send course emails when you sign in. You can decline by not using the tool, and stop course emails at any time.'],
       ['To keep the site safe and working', 'To prevent abuse, fix faults and understand which pages are useful. We rely on our legitimate interest in running a secure service.'],
       ['To meet legal duties', 'Where the law requires us to keep or disclose information.'],
@@ -58,7 +60,7 @@ const sections: LegalSection[] = [
     paragraphs: ['We do not sell personal information. These providers process it so the site can work, and some may do so outside Nigeria:'],
     items: [
       ['Vercel', 'Hosting, request logs and usage measurement.'],
-      ['Resend', 'Delivery of enquiry emails to our inbox and of course sign-in codes to you.'],
+      ['Resend', 'Delivery of enquiry and price-request emails to our inbox and of course sign-in codes to you.'],
       ['Zoho', 'Sending course emails from our mailbox.'],
       ['Cloudflare', 'Delivering the site, protecting it from attacks, aggregate traffic analytics, and storing course accounts, progress and project submissions.'],
       ['Google', 'Processing of text submitted to the article analysis tool.'],
@@ -84,7 +86,7 @@ const sections: LegalSection[] = [
   {
     id: 'children',
     heading: 'Young people',
-    paragraphs: ['The Studio is open to young people. If you are under 18, ask a parent or guardian to contact us for you. If you believe a child has sent us personal information without that consent, tell us and we will delete it.'],
+    paragraphs: ['The Academy is open to young people. If you are under 18, ask a parent or guardian to contact us for you. If you believe a child has sent us personal information without that consent, tell us and we will delete it.'],
   },
   {
     id: 'security',

@@ -9,6 +9,7 @@ import PricingRequestEmail from '@/emails/PricingRequestEmail';
 import sendResendEmail from '@/lib/resend';
 import { CONTACT_EMAIL } from '@/lib/contact';
 import { allowRequest } from '@/lib/rate-limit';
+import { findSecurityService, priceList, type PriceList } from '@/lib/services';
 
 export type AnalysisResult = AnalyzeArticleOutput;
 
@@ -147,4 +148,33 @@ export async function requestPricing(_prevState: unknown, formData: FormData) {
   return {
     error: `We could not submit your request automatically. Please email ${CONTACT_EMAIL} and we will respond directly.`,
   };
+}
+
+const priceEmailSchema = z.string().trim().max(254).email();
+
+/** Send the lead to our inbox, then return the prices. Prices stay locked if the lead cannot be delivered. */
+export async function requestPrices(_prevState: unknown, formData: FormData): Promise<{ prices?: PriceList; error?: string }> {
+  const email = priceEmailSchema.safeParse(formData.get('email'));
+  // The hidden field is only ever completed by automated fillers.
+  if (formData.get('website') || !email.success) return { error: 'Please enter a valid email address.' };
+
+  if (!(await allowRequest('prices', { max: 5, windowSeconds: TEN_MINUTES }))) {
+    return { error: 'Several requests were just sent from your connection. Please wait a few minutes.' };
+  }
+
+  const service = findSecurityService(String(formData.get('service') ?? ''))?.name ?? 'All security services';
+  try {
+    await sendResendEmail({
+      from: process.env.RESEND_FROM || process.env.EMAIL_FROM || `no-reply@${SENDER_DOMAIN}`,
+      to: CONTACT_EMAIL,
+      subject: `New price lead: ${service}`,
+      component: PricingRequestEmail,
+      props: { contactEmail: email.data, services: service, message: 'This visitor entered their email to view prices on the website.' },
+      headers: { 'Reply-To': email.data },
+    });
+  } catch {
+    console.error('Price lead email was not accepted by Resend.');
+    return { error: 'We could not show the prices just now. Please try again.' };
+  }
+  return { prices: priceList() };
 }

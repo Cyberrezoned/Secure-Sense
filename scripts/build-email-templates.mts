@@ -8,18 +8,18 @@
 import { writeFileSync } from 'node:fs';
 import { renderEmailHtml, type EmailContent } from '../src/lib/learn/email-layout.ts';
 
-const signInFooter = 'You received this because someone asked to sign in to SuleZeen Studio courses with this email address. If that was not you, you can ignore this email; nothing will change.';
+const signInFooter = 'You received this because someone asked to sign in to SuleZeen Academy courses with this email address. If that was not you, you can ignore this email; nothing will change.';
 const link = '{{ .ConfirmationURL }}';
 const code = '{{ .Token }}';
 
 const templates: Record<string, { subject: string; content: EmailContent }> = {
   confirmation: {
-    subject: 'Your SuleZeen Studio verification code',
+    subject: 'Your SuleZeen Academy verification code',
     content: {
       preheader: 'Your verification code is inside. It expires in one hour.',
       heading: 'Verify your email to finish creating your account.',
       paragraphs: [
-        'Welcome to SuleZeen Studio courses. Enter this code on the sign-up screen to verify your email. Your account is then active and your progress saves to it on any device.',
+        'Welcome to SuleZeen Academy courses. Enter this code on the sign-up screen to verify your email. Your account is then active and your progress saves to it on any device.',
       ],
       code: { label: 'Your verification code', value: code },
       action: { label: 'Or verify with one tap', href: link },
@@ -28,7 +28,7 @@ const templates: Record<string, { subject: string; content: EmailContent }> = {
     },
   },
   magic_link: {
-    subject: 'Your SuleZeen Studio sign-in code',
+    subject: 'Your SuleZeen Academy sign-in code',
     content: {
       preheader: 'Your sign-in code is inside. It expires in one hour.',
       heading: 'Sign in to your courses.',
@@ -40,11 +40,11 @@ const templates: Record<string, { subject: string; content: EmailContent }> = {
     },
   },
   recovery: {
-    subject: 'Reset your SuleZeen Studio password',
+    subject: 'Reset your SuleZeen Academy password',
     content: {
       preheader: 'Your password reset code is inside. It expires in one hour.',
       heading: 'Reset your password.',
-      paragraphs: ['We received a request to reset the password on your SuleZeen Studio course account. Enter this code on the reset screen, then choose a new password.'],
+      paragraphs: ['We received a request to reset the password on your SuleZeen Academy course account. Enter this code on the reset screen, then choose a new password.'],
       code: { label: 'Your reset code', value: code },
       action: { label: 'Or reset with one tap', href: link },
       note: 'The code and link work once and expire in one hour. Never share this code.',
@@ -56,17 +56,17 @@ const templates: Record<string, { subject: string; content: EmailContent }> = {
     content: {
       preheader: 'Confirm the change to your course account email.',
       heading: 'Confirm your new email address.',
-      paragraphs: ['You asked to change the email address on your SuleZeen Studio course account to {{ .NewEmail }}. Confirm the change below.'],
+      paragraphs: ['You asked to change the email address on your SuleZeen Academy course account to {{ .NewEmail }}. Confirm the change below.'],
       action: { label: 'Confirm the change', href: link },
       footer: 'If you did not ask for this change, ignore this email and contact us at admin@zeenthecyber.online.',
     },
   },
   invite: {
-    subject: 'You are invited to SuleZeen Studio courses',
+    subject: 'You are invited to SuleZeen Academy courses',
     content: {
       preheader: 'Accept your invitation to free courses in AI, data, cybersecurity, cloud and software.',
-      heading: 'You are invited to learn with SuleZeen Studio.',
-      paragraphs: ['You have been invited to SuleZeen Studio courses: free, self-paced lessons with quizzes, projects and records of completion.'],
+      heading: 'You are invited to learn with SuleZeen Academy.',
+      paragraphs: ['You have been invited to SuleZeen Academy courses: free, self-paced lessons with quizzes, projects and records of completion.'],
       action: { label: 'Accept the invitation', href: link },
       footer: 'If you were not expecting this invitation, you can ignore this email.',
     },

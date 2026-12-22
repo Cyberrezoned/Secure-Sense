@@ -9,17 +9,17 @@ import styles from './workflow-explorer.module.css';
 
 const workflows = {
   supply: {
-    label: 'Commodity infrastructure',
-    title: 'From deposited produce to a financed order.',
-    description: 'Select a stage to see who acts, what is recorded, and how the next decision is supported.',
-    footer: 'Illustrated workflow / Hash-chained records / Base milestones planned',
+    label: 'From farm gate to buyer',
+    title: 'One record follows the produce.',
+    description: 'Select a stage to see who acts, what is recorded, and what happens next.',
+    footer: 'Illustrated workflow / Records are linked in order, so a later change is visible',
     // The travelling record is a drawing, so its label says so.
-    record: 'Sample receipt',
+    record: 'Sample record',
     steps: [
-      { label: 'Deposit & grade', title: 'Establish what is in the warehouse.', copy: 'A farmer deposits produce. The warehouse grades the delivery and its operator signs the record before a receipt is issued.', actor: 'Farmer and warehouse operator', record: 'Graded delivery and operator signature', handoff: 'The delivery record becomes the basis for the electronic warehouse receipt.' },
-      { label: 'Issue receipt', title: 'Make the delivery record verifiable.', copy: 'The signed delivery becomes an electronic warehouse receipt (e-WR). Cryptographic verification connects subsequent transactions to that record.', actor: 'Warehouse operator and platform', record: 'Cryptographically verified e-WR', handoff: 'A merchant can place an offtake order against the recorded commodity.' },
-      { label: 'Order & finance', title: 'Connect the order to the financing decision.', copy: 'The merchant places an offtake order against the receipt. A financier assesses and underwrites the corresponding invoice.', actor: 'Merchant and financier', record: 'Offtake order and underwritten invoice', handoff: 'The approved financing decision supports the escrow disbursement workflow.' },
-      { label: 'Disburse & record', title: 'Preserve the sequence of the transaction.', copy: 'Farmer advances are disbursed through escrow. The platform links the transaction records in a tamper-evident, hash-chained ledger.', actor: 'Platform escrow workflow', record: 'Disbursement and linked ledger entries', handoff: 'The record can be checked against the preceding events in the commodity transaction.' },
+      { label: 'Grade', title: 'Establish what is being sold.', copy: 'The farmer brings in the produce. The warehouse or aggregator grades it and signs the record.', actor: 'Farmer and warehouse operator', record: 'Produce, grade, quantity and signature', handoff: 'A buyer can order against graded produce.' },
+      { label: 'Dispatch', title: 'Match the load to a vehicle.', copy: 'The produce is loaded and assigned to a vehicle. The dispatch record states what left, from where, and who it is going to.', actor: 'Dispatcher and driver', record: 'Vehicle, load, origin and destination', handoff: 'Everyone on the order knows the produce has left.' },
+      { label: 'Track', title: 'Follow the produce on the road.', copy: 'The seller, marketplace and buyer look at the same delivery, so questions about a load start from the same information.', actor: 'Marketplace, seller and buyer', record: 'Progress between origin and destination', handoff: 'The buyer can prepare to receive the load.' },
+      { label: 'Hand over', title: 'Confirm what arrived.', copy: 'The buyer checks the produce against the dispatch record and confirms the handover. Any difference is recorded at that point.', actor: 'Driver and buyer', record: 'Quantity received and buyer confirmation', handoff: 'The marketplace can close the order with evidence.' },
     ],
   },
   security: {

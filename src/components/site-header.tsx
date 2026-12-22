@@ -14,36 +14,20 @@ import { Sheet, SheetContent, SheetTitle, SheetTrigger } from '@/components/ui/s
 import { BrandLockup } from '@/components/brand-lockup';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { cn } from '@/lib/utils';
-import { cybersecurityCommunity } from '@/lib/company';
 import { brandForPath } from '@/lib/brand-scope';
+import { brandMenus } from '@/lib/brand-menus';
 import { CALL_HREF } from '@/lib/contact';
 import { usePrefersReducedMotion } from '@/hooks/use-prefers-reduced-motion';
 import { INSTANT, calmMotion } from '@/lib/motion-tokens';
 
-const companyNavItems = [
-  { href: '/supply-chain', label: 'Supply Chain' },
-  { href: cybersecurityCommunity.href, label: cybersecurityCommunity.name },
-  { href: '/studio', label: 'Studio' },
-  { href: '/learn', label: 'Courses' },
-  { href: '/company', label: 'Company' },
-];
-
-const communityNavItems = [
-  { href: '/cybersecurity', label: 'Overview' },
-  { href: '/cybersecurity#services', label: 'Services' },
-  { href: '/cybersecurity#news', label: 'News' },
-  { href: '/community', label: 'Research' },
-  { href: '/platform', label: 'Security tools' },
-  { href: '/integrations', label: 'Integrations' },
-];
-
-function isActive(pathname: string, href: string) {
-  return pathname === href || pathname.startsWith(`${href}/`);
+function isActive(pathname: string, { href, label }: { href: string; label: string }) {
+  // A brand's Overview is one page, not everything beneath it.
+  return pathname === href || label !== 'Overview' && pathname.startsWith(`${href}/`);
 }
 
 export function SiteHeader() {
   const pathname = usePathname();
-  const navItems = brandForPath(pathname) === 'cyber' ? communityNavItems : companyNavItems;
+  const { nav: navItems, contact } = brandMenus[brandForPath(pathname)];
   const [open, setOpen] = useState(false);
   const reduced = usePrefersReducedMotion();
 
@@ -55,7 +39,7 @@ export function SiteHeader() {
 
           <nav aria-label="Main" className="hidden items-center gap-5 lg:flex xl:gap-7">
             {navItems.map((item) => {
-              const active = isActive(pathname, item.href);
+              const active = isActive(pathname, item);
 
               return (
                 <Link
@@ -83,6 +67,7 @@ export function SiteHeader() {
 
         <div className="hidden items-center gap-3 lg:flex">
           <ThemeToggle />
+          <Link href={contact.href} className="nav-link hidden xl:inline-flex">Contact</Link>
           <Button asChild size="sm">
             <a href={CALL_HREF}>Book a call</a>
           </Button>
@@ -109,7 +94,7 @@ export function SiteHeader() {
                       onClick={() => setOpen(false)}
                       className={cn(
                         'border-b border-hairline py-3 text-[0.9375rem] font-medium transition-colors',
-                        isActive(pathname, item.href)
+                        isActive(pathname, item)
                           ? 'text-foreground'
                           : 'text-muted-foreground hover:text-foreground'
                       )}
@@ -126,8 +111,8 @@ export function SiteHeader() {
                     </a>
                   </Button>
                   <Button asChild variant="outline">
-                    <Link href="/request-a-quote" onClick={() => setOpen(false)}>
-                      Request a quote
+                    <Link href={contact.href} onClick={() => setOpen(false)}>
+                      {contact.label}
                     </Link>
                   </Button>
                 </div>

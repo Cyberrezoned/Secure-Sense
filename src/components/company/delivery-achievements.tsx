@@ -26,7 +26,7 @@ export function DeliveryAchievements({ securityOnly = false }: { securityOnly?: 
             <dt className="text-sm font-semibold">{item.label}</dt>
             <dd className="mt-4 font-headline text-6xl font-semibold tracking-tight text-primary sm:text-7xl">{item.value}</dd>
             <dd className="mt-6 max-w-md text-sm leading-7 text-muted-foreground">{item.description}</dd>
-            <dd><Link href={securityOnly ? '/contact?securityReview=1' : item.href} className="text-link mt-6">
+            <dd><Link href={securityOnly ? '/cybersecurity/contact' : item.href} className="text-link mt-6">
               {securityOnly ? 'Discuss a similar engagement' : item.link}<ArrowUpRight size={16} aria-hidden="true" />
             </Link></dd>
           </div>

@@ -1,0 +1,40 @@
+/* SuleZeen Logistics: soil brown and maize gold. Applied only to its own routes. */
+.logistics-theme {
+  --logistics-ink: #2b1c0e; --logistics-maize: #f2b84b;
+  --background: 40 60% 98%; --surface: 38 48% 94%; --surface-raised: 0 0% 100%; --foreground: 28 40% 11%;
+  --card: 0 0% 100%; --card-foreground: 28 40% 11%; --popover: 0 0% 100%; --popover-foreground: 28 40% 11%;
+  --primary: 30 85% 27%; --primary-foreground: 0 0% 100%; --ring: 30 85% 27%;
+  --secondary: 40 70% 88%; --secondary-foreground: 28 40% 11%; --muted: 38 40% 92%; --muted-foreground: 30 16% 34%;
+  --accent: 40 87% 62%; --accent-foreground: 28 40% 11%; --hairline: 36 32% 84%; --border: 36 28% 80%; --input: 32 14% 48%;
+}
+.dark .logistics-theme {
+  --background: 28 32% 7%; --surface: 28 28% 11%; --surface-raised: 28 25% 14%; --foreground: 40 45% 94%;
+  --card: 28 28% 11%; --card-foreground: 40 45% 94%; --popover: 28 28% 11%; --popover-foreground: 40 45% 94%;
+  --primary: 40 87% 62%; --primary-foreground: 28 40% 11%; --ring: 40 87% 62%;
+  --secondary: 28 24% 19%; --secondary-foreground: 40 45% 94%; --muted: 28 24% 15%; --muted-foreground: 36 18% 70%;
+  --accent: 40 87% 62%; --accent-foreground: 28 40% 11%; --hairline: 28 20% 21%; --border: 28 20% 27%; --input: 30 12% 46%;
+}
+.logistics-theme .blueprint-panel { background: #2b1c0e; --workflow-ink: #2b1c0e; }
+
+/* SuleZeen Academy: ink, lime and plum. Applied to the Academy and its courses. */
+.academy-theme {
+  --background: 0 0% 100%; --surface: 64 29% 96%; --surface-raised: 0 0% 100%; --foreground: 152 23% 13%;
+  --card: 0 0% 100%; --card-foreground: 152 23% 13%; --popover: 0 0% 100%; --popover-foreground: 152 23% 13%;
+  --primary: 278 36% 34%; --primary-foreground: 0 0% 100%; --ring: 278 36% 34%;
+  --secondary: 64 26% 92%; --secondary-foreground: 152 23% 13%; --muted: 64 24% 93%; --muted-foreground: 140 9% 36%;
+  --accent: 80 94% 67%; --accent-foreground: 152 23% 13%; --hairline: 80 12% 86%; --border: 80 11% 81%; --input: 140 6% 48%;
+}
+.dark .academy-theme {
+  --background: 152 24% 7%; --surface: 152 22% 10%; --surface-raised: 152 20% 13%; --foreground: 64 29% 95%;
+  --card: 152 22% 10%; --card-foreground: 64 29% 95%; --popover: 152 22% 10%; --popover-foreground: 64 29% 95%;
+  --primary: 80 94% 67%; --primary-foreground: 152 23% 13%; --ring: 80 94% 67%;
+  --secondary: 152 18% 18%; --secondary-foreground: 64 29% 95%; --muted: 152 18% 14%; --muted-foreground: 130 10% 70%;
+  --accent: 80 94% 67%; --accent-foreground: 152 23% 13%; --hairline: 152 15% 20%; --border: 152 14% 26%; --input: 140 8% 46%;
+}
+.academy-theme .blueprint-panel { background: #192820; --workflow-ink: #192820; }
+
+/* Wordmarks for the two SuleZeen sub-brands. */
+.sub-brand { display: inline-flex; align-items: center; gap: .65rem; color: hsl(var(--foreground)); }
+.sub-brand img { width: 40px; height: 40px; flex-shrink: 0; }
+.sub-brand-group { display: block; font-size: .6875rem; font-weight: 600; line-height: 1.2; color: hsl(var(--muted-foreground)); }
+.sub-brand-name { display: block; font-size: 1.375rem; font-weight: 700; line-height: 1.1; letter-spacing: -.035em; }

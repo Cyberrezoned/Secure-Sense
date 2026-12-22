@@ -16,7 +16,7 @@ type TextField = Exclude<keyof DocumentDraft, 'version' | 'brand' | 'kind' | 'cu
 function DocumentLogo({ brand }: { brand: DocumentDraft['brand'] }) {
   if (brand === 'sulezeen') return <Image src="/images/brand/sulezeen-logo.png" width={1664} height={388} alt="SuleZeen" className={styles.suleLogo} unoptimized />;
   if (brand === 'cyber') return <div className={styles.cyberLogo}><Image src="/images/zeenthecyber/shield.svg" width={72} height={80} alt="" unoptimized /><span>ZeenThe<b>Cyber</b><small>SECURE TODAY. STRONGER TOMORROW.</small></span></div>;
-  return <div className={styles.studioLogo}>SuleZeen Studio<span>TECH TRAINING AND CONTENT</span></div>;
+  return <div className={styles.studioLogo}>{documentBrands[brand].name}<span>{brand === 'logistics' ? 'AGRICULTURAL LOGISTICS TECHNOLOGY' : 'TECH AND CREATOR TRAINING'}</span></div>;
 }
 
 export function DocumentWorkspace() {

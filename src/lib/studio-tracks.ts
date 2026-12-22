@@ -1,5 +1,5 @@
 /**
- * The Studio's tech education tracks.
+ * The Academy's tech education tracks.
  *
  * Topics describe what a track covers. Dates, fees, duration, certificates and
  * job outcomes are deliberately absent: none has been published, so the pages

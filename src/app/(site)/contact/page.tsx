@@ -1,119 +1,40 @@
-import { ArrowRight, Mail, MessageSquareShare, Video } from 'lucide-react';
+import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
 
-import { CtaBanner } from '@/components/company/cta-banner';
-import { PageHero } from '@/components/company/page-hero';
-import { SectionHeading } from '@/components/company/section-heading';
-import { RequestQuoteForm } from '@/components/request-a-quote/request-quote-form';
-import { Button } from '@/components/ui/button';
+import { EnquiryPage } from '@/components/contact/enquiry-page';
+import { CyberText } from '@/components/cybersecurity/cyber-logo';
+import { businesses } from '@/lib/company';
+import { CONTACT_EMAIL } from '@/lib/contact';
 import { pageMetadata } from '@/lib/page-metadata';
-import { studioInterest } from '@/lib/studio-growth';
-import { TECH_INTEREST_PREFIX } from '@/lib/studio-tracks';
-import { CALL_HREF, CONTACT_EMAIL, CONTACT_EMAIL_HREF, GOOGLE_MEET_HREF, WHATSAPP_DISPLAY, WHATSAPP_HREF } from '@/lib/contact';
 
 export const metadata = pageMetadata(
   'Contact',
-  'Contact SuleZeen in Lagos about supply chain technology, ZeenTheCyber security services, or SuleZeen Studio training and content.',
-  '/contact'
+  'Contact the SuleZeen group in Lagos, or go straight to SuleZeen Logistics, ZeenTheCyber or SuleZeen Academy.',
+  '/contact',
 );
 
-const contactCards = [
-  {
-    title: 'WhatsApp',
-    description: 'Start a conversation about your enquiry or arrange a time to speak.',
-    icon: MessageSquareShare,
-    action: WHATSAPP_HREF,
-    actionLabel: WHATSAPP_DISPLAY,
-  },
-  {
-    title: 'Direct email',
-    description: 'For partnership enquiries or follow-up on current work.',
-    icon: Mail,
-    action: CONTACT_EMAIL_HREF,
-    actionLabel: CONTACT_EMAIL,
-  },
-  {
-    title: GOOGLE_MEET_HREF ? 'Call on Google Meet' : 'Arrange a call',
-    description: GOOGLE_MEET_HREF ? 'Join our Google Meet room on your device at the agreed time.' : 'Message us on WhatsApp to agree a time and request a Google Meet invitation.',
-    icon: Video,
-    action: CALL_HREF,
-    actionLabel: GOOGLE_MEET_HREF ? 'Open Google Meet' : 'Discuss a time on WhatsApp',
-  },
-];
-
-export default async function ContactPage({ searchParams }: { searchParams: Promise<{ studioPath?: string | string[]; securityReview?: string | string[] }> }) {
-  const params = await searchParams;
-  const interest = studioInterest(params.studioPath);
-  const securityReview = !interest && params.securityReview === '1';
+export default function ContactPage() {
   return (
-    <>
-      <PageHero
-        eyebrow="Contact"
-        title="Speak directly with SuleZeen."
-        description={`Ask about supply chain work, security services, or training and content. Email ${CONTACT_EMAIL} or message us on WhatsApp and tell us what you need.`}
-        actions={
-          <>
-            <Button asChild size="lg">
-              <a href={CALL_HREF}>
-                {GOOGLE_MEET_HREF ? 'Call on Google Meet' : 'Book a call on WhatsApp'}
-                <ArrowRight className="h-4 w-4" />
-              </a>
-            </Button>
-            <Button asChild variant="outline" size="lg">
-              <a href={CONTACT_EMAIL_HREF}>Email your enquiry</a>
-            </Button>
-          </>
-        }
-      />
-
-      <section className="shell py-20 md:py-24">
-        <SectionHeading
-          eyebrow="Ways to reach us"
-          title="Choose how you want to reach us."
-          description="Use your email app, start a WhatsApp conversation or send the details below."
-        />
-        <div data-stagger className="mt-10 grid gap-5 md:grid-cols-3">
-          {contactCards.map((card) => {
-            const Icon = card.icon;
-
-            return (
-              <div key={card.title} className="surface p-6">
-                <div className="flex h-12 w-12 items-center justify-center rounded-md border border-primary/20 bg-primary/10 text-primary">
-                  <Icon className="h-5 w-5" />
-                </div>
-                <h3 className="mt-6 font-headline text-2xl font-semibold text-foreground">{card.title}</h3>
-                <p className="mt-3 text-sm leading-7 text-muted-foreground">{card.description}</p>
-                {'action' in card && card.action ? (
-                  <a href={card.action} className="mt-6 inline-flex break-all text-sm font-medium text-primary hover:text-primary/80">
-                    {card.actionLabel}
-                  </a>
-                ) : null}
-              </div>
-            );
-          })}
-        </div>
+    <EnquiryPage
+      brand="sulezeen"
+      name="SuleZeen"
+      title="Contact the SuleZeen group."
+      description="For partnerships, investment and general questions. If you know which business you need, go straight to its team below."
+      formTitle="Send the group an enquiry."
+      formDescription={`Tell us about your organisation and what you need. This form sends your details to ${CONTACT_EMAIL}.`}
+    >
+      <section className="shell pb-20 md:pb-24" aria-labelledby="teams-title">
+        <h2 id="teams-title" className="display-2">Contact a business directly</h2>
+        <ul className="mt-8 border-t border-hairline">
+          {businesses.map(item => (
+            <li key={item.href} className="grid gap-3 border-b border-hairline py-6 md:grid-cols-[1fr_1.4fr_auto] md:items-center md:gap-8">
+              <p className="text-xl font-semibold"><CyberText>{item.name}</CyberText></p>
+              <p className="text-sm leading-7 text-muted-foreground">{item.summary}</p>
+              <Link href={`${item.href}/contact`} className="text-link" aria-label={`Contact ${item.name}`}>Contact<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+            </li>
+          ))}
+        </ul>
       </section>
-
-      <section id="engagement-form" className="shell scroll-mt-24 pb-20 md:pb-24">
-        <SectionHeading
-          eyebrow={securityReview ? 'Security review introduction' : 'Enquiry form'}
-          title={interest?.startsWith(TECH_INTEREST_PREFIX) ? 'Tell us what you want to learn.' : interest ? 'Let’s plan your next step as a creator.' : securityReview ? 'Email us about your security review.' : 'Put your enquiry in our inbox.'}
-          description={interest ? `Your interest: ${interest}. Tell us where you are starting and what you want help with. Your enquiry goes to ${CONTACT_EMAIL}.` : securityReview ? `Tell us what your buyer is asking for, your deadline and any known gaps. Your request goes to ${CONTACT_EMAIL} so we can arrange a free 15-minute introductory conversation.` : `Tell us about your organisation and the service, training or partnership you are interested in. This form sends your details to ${CONTACT_EMAIL}.`}
-        />
-        <div className="mt-10 surface p-6 md:p-8">
-          <RequestQuoteForm key={interest || (securityReview ? 'security-review' : 'general')} studioInterest={interest} securityReview={securityReview} />
-        </div>
-      </section>
-
-      <div className="shell pb-20 md:pb-24">
-        <CtaBanner
-          title="Not ready to write yet?"
-          description="Read about the company or try the security tools first."
-          primaryHref="/company"
-          primaryLabel="About SuleZeen"
-          secondaryHref="/platform"
-          secondaryLabel="Security tools"
-        />
-      </div>
-    </>
+    </EnquiryPage>
   );
 }

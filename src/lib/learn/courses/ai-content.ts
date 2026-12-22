@@ -427,7 +427,7 @@ For client or team accounts, agree who approves before anything is posted, who m
 ## Templates
 Save your prompts, script structure, caption style and checklist. Improve them when something goes wrong.
 
-The Studio's content planner can help you draft a brief and a weekly plan.`,
+The Academy's content planner can help you draft a brief and a weekly plan.`,
           activity: 'Fill a four-week calendar with realistic hours for each step.',
           takeaways: ['Consistency beats bursts.', 'Batch similar tasks.', 'Decide who approves before automating anything.'],
         },
@@ -479,7 +479,7 @@ Look at several pieces, not one. Change one thing at a time, such as the opening
 Services, social media management, digital products, sponsorships, affiliate commissions and platform revenue. Each has its own requirements and none is guaranteed.
 
 ## Price with costs in mind
-Count your time, tools, data, revisions, payment fees and tax. A job that costs more than it pays is not income. The Studio's offer worksheet helps with the arithmetic.
+Count your time, tools, data, revisions, payment fees and tax. A job that costs more than it pays is not income. The Academy's offer worksheet helps with the arithmetic.
 
 ## Avoid traps
 Purchased followers, engagement schemes and mass auto-generated posts can get accounts restricted and teach you nothing. Be suspicious of anyone asking you to pay to receive a brand deal.`,

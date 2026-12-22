@@ -346,7 +346,7 @@ Learn networking and operating system basics, practise in legal labs such as Try
 ## Ethics and the law
 Testing a system you do not own without written permission is a crime in most countries, including under Nigeria's Cybercrimes Act. Only practise on systems you own or labs built for practice. Handle any data you see with care, and report weaknesses responsibly.
 
-If you want guided training, the SuleZeen Studio cybersecurity track covers these domains in more depth.`,
+If you want guided training, the SuleZeen Academy cybersecurity track covers these domains in more depth.`,
           activity: 'Choose one role from this lesson. Write down three skills it needs and one free practice resource for each.',
           takeaways: ['Security has technical and non-technical roles.', 'Practise only on systems you own or legal labs.', 'Written permission is required before testing any system.'],
         },

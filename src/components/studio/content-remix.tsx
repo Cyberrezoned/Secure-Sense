@@ -5,7 +5,7 @@ import { ArrowUpRight, Play, ArrowRight, Bookmark } from 'lucide-react';
 import { animate, motion, useMotionValue } from 'motion/react';
 import { usePrefersReducedMotion } from '@/hooks/use-prefers-reduced-motion';
 import { INSTANT, studioMotion } from '@/lib/motion-tokens';
-import styles from '@/app/(site)/studio/studio.module.css';
+import styles from '@/app/(site)/academy/academy.module.css';
 
 const formats = [
   { name: 'YouTube', format: 'A practical video', title: 'Could you spot a fake brand deal?', hook: 'Open with a fictional partnership email. Pause before opening its attachment.', structure: 'Set up the scenario → examine the sender and request → explain the warning signs → recap the checks.', task: 'Write an opening, plan the screen demonstration, and design a thumbnail that asks a clear question.', check: 'Use fictional contact details and a safe mock-up rather than a live suspicious file.' },

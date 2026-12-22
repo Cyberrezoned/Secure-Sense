@@ -1,14 +1,16 @@
 import Link from 'next/link';
 import { NicheNews } from '@/components/news/niche-news';
 import { ContactBand, SECURITY_CONTACT_PATH } from '@/components/cybersecurity/contact-band';
+import { PriceValue } from '@/components/cybersecurity/price-gate';
 import { ServicesDirectory } from '@/components/cybersecurity/services-directory';
+import { Stage } from '@/components/three/stage';
 import styles from '@/components/cybersecurity/corporate.module.css';
 import { JsonLd, breadcrumbs } from '@/components/json-ld';
 import { achievements } from '@/lib/achievements';
 import { cybersecurityCommunity } from '@/lib/company';
 import { SECURITY_REVIEW_EMAIL_HREF, SECURITY_REVIEW_WHATSAPP_HREF } from '@/lib/contact';
 import { pageMetadata } from '@/lib/page-metadata';
-import { findSecurityService, naira, priceOffer, securityServices, servicePath } from '@/lib/services';
+import { findSecurityService, securityServices, servicePath } from '@/lib/services';
 import { SITE_URL } from '@/lib/site';
 
 export const metadata = pageMetadata(
@@ -53,12 +55,6 @@ const resources = [
   { name: 'Integrations', text: 'How a security alert moves from a chat channel to a closed engineering ticket.', href: '/integrations' },
 ];
 
-const groupServices = [
-  { name: 'Supply chain', text: 'Vehicle dispatch, produce tracking and verified handover for agricultural marketplaces.', href: '/supply-chain' },
-  { name: 'SuleZeen Studio', text: 'Technology training, content production and social media management.', href: '/studio' },
-  { name: 'Courses', text: 'Self-paced courses with lessons, quizzes and projects.', href: '/learn' },
-];
-
 export default function CybersecurityPage() {
   const pci = findSecurityService('pci-dss-readiness');
   return (
@@ -72,7 +68,6 @@ export default function CybersecurityPage() {
             name: service.name,
             description: service.summary,
             url: `${SITE_URL}${servicePath(service)}`,
-            offers: priceOffer(service),
             areaServed: 'NG',
             provider: { '@id': `${SITE_URL}/#organization` },
           })),
@@ -89,15 +84,18 @@ export default function CybersecurityPage() {
               <a href="#services" className={styles.buttonQuiet}>View services and pricing</a>
             </div>
           </div>
+          <div>
+            <Stage scene="shield" className={styles.heroScene} />
           {pci?.pricing.kind === 'fixed' && <div className={styles.summary}>
             <h2>{pci.name}</h2>
             <dl>
               <div><dt>Standard</dt><dd>PCI DSS v4.0.1</dd></div>
-              <div><dt>Fixed fee</dt><dd>{naira(pci.pricing.fee)}</dd></div>
+              <div><dt>Fixed fee</dt><dd><PriceValue slug={pci.slug} formId="services-prices" /></dd></div>
               <div><dt>Timeline</dt><dd>{pci.timeline}</dd></div>
             </dl>
             <Link href={servicePath(pci)}>View the engagement</Link>
           </div>}
+          </div>
         </div>
       </section>
 
@@ -151,12 +149,6 @@ export default function CybersecurityPage() {
           <h2 id="resources-title">Research and tools</h2>
           <dl className={styles.rows}>
             {resources.map(item => <div key={item.name}><dt><Link href={item.href}>{item.name}</Link></dt><dd>{item.text}</dd></div>)}
-          </dl>
-        </div>
-        <div className={`shell ${styles.split}`}>
-          <h2>Also from SuleZeen</h2>
-          <dl className={styles.rows}>
-            {groupServices.map(item => <div key={item.name}><dt><Link href={item.href}>{item.name}</Link></dt><dd>{item.text}</dd></div>)}
           </dl>
         </div>
       </section>

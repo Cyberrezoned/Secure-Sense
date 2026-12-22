@@ -7,7 +7,7 @@ import { courseSteps, courses, lessonCount, prerequisiteFor } from '@/lib/learn'
 import { pageMetadata } from '@/lib/page-metadata';
 
 export const metadata = {
-  ...pageMetadata('Your Learning Account', 'Sign in or create a free SuleZeen Studio account to save course progress across devices and see your results.', '/learn/account'),
+  ...pageMetadata('Your Learning Account', 'Sign in or create a free SuleZeen Academy account to save course progress across devices and see your results.', '/learn/account'),
   robots: { index: false, follow: true },
 };
 
@@ -37,7 +37,7 @@ export default function AccountPage() {
       <AuthScene
         intro={
           <div>
-            <p className="pt-12 font-code text-xs uppercase tracking-widest text-[#bdf35c] lg:pt-0">SuleZeen Studio / Learning account</p>
+            <p className="pt-12 font-code text-xs uppercase tracking-widest text-[#bdf35c] lg:pt-0">SuleZeen Academy / Learning account</p>
             <h1 className="mt-5 text-5xl font-black leading-[1.02] tracking-tight text-[#f4f3eb] sm:text-6xl">Level up your <span className="text-[#bdf35c]">tech skills.</span></h1>
             <p className="mt-6 max-w-lg text-lg leading-8 text-[#dfe6d8]">Free courses in AI, data, content creation, cybersecurity, cloud and software. Create an account to keep your progress, results and badges in one place.</p>
             <ul className="mt-8 flex flex-col gap-3">

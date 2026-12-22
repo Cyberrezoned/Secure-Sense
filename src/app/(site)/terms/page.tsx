@@ -13,7 +13,7 @@ const sections: LegalSection[] = [
     id: 'use',
     heading: 'Using this site',
     paragraphs: [
-      'These terms apply to this website. By using it you agree to them. Services we deliver, including security work, supply-chain work and training, are governed by a separate written agreement or the terms confirmed with you before you pay.',
+      'These terms apply to this website. By using it you agree to them. Services we deliver, including security work, logistics work and training, are governed by a separate written agreement or the terms confirmed with you before you pay.',
     ],
   },
   {
@@ -28,7 +28,7 @@ const sections: LegalSection[] = [
     id: 'learning',
     heading: 'Learning and earning',
     paragraphs: [
-      'Studio topics, plans and worksheets help you learn. They do not enrol you in instructor-led training.',
+      'Academy topics, plans and worksheets help you learn. They do not enrol you in instructor-led training.',
       'Our free online courses are self-paced. A record of completion shows that lessons, quizzes and a self-submitted project were marked complete. It does not verify identity and is not a professional certification or accredited qualification.',
       'Nothing here guarantees a job, platform eligibility, customers or income. Submit only your own work and links you are allowed to share. If you are under 18, you need a parent or guardian’s agreement to open an account.',
     ],
@@ -46,7 +46,7 @@ const sections: LegalSection[] = [
     id: 'ownership',
     heading: 'Content and ownership',
     paragraphs: [
-      'The SuleZeen, ZeenTheCyber and SuleZeen Studio names, logos, text and design belong to SuleZeen unless stated otherwise. You may share links and quote short extracts with attribution.',
+      'The SuleZeen, SuleZeen Logistics, ZeenTheCyber and SuleZeen Academy names, logos, text and design belong to SuleZeen unless stated otherwise. You may share links and quote short extracts with attribution.',
       'News headlines, excerpts and images belong to their publishers, and framework names and marks belong to their owners. Showing them does not imply endorsement or certification.',
     ],
   },

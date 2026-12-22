@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { Check, Copy, Download, RotateCcw, Save } from 'lucide-react';
-import styles from '@/app/(site)/studio/studio.module.css';
+import styles from '@/app/(site)/academy/academy.module.css';
 
 const STORAGE_KEY = 'sule-zeen-studio-brief-v1';
 const initialBrief = { topic: 'Spotting a fake brand collaboration', audience: 'New content creators', goal: 'Teach something useful', voice: 'Clear and friendly', platform: 'YouTube', action: 'Save the checklist before your next collaboration.' };
@@ -41,7 +41,7 @@ export function ContentPlanner() {
   function reset() { setBrief(initialBrief); setReviewed([]); setCopied(false); setNotice('Example brief restored. Your saved draft is unchanged.'); }
   async function copyPrompt() { try { await navigator.clipboard.writeText(prompt); setCopied(true); setNotice('AI prompt copied. Add your source material before using it.'); } catch { setNotice('Copy is unavailable. Select the prompt text below to copy it manually.'); } }
   function download() {
-    const text = `# SuleZeen Studio — Weekly content plan\n\nTopic: ${topic}\nAudience: ${audience}\nPlatform: ${brief.platform}\nGoal: ${brief.goal}\nVoice: ${brief.voice}\n\nSuggested sequence; publishing dates and times are not scheduled.\n\n${plan.map(item => `## ${item.day}: ${item.label}\n\nFormat: ${item.format}\n${item.task}\nNext step: ${item.next}`).join('\n\n')}\n\n## AI drafting prompt\n\n${prompt}\n\n## Pre-publication review\n\n${checks.map(item => `- [${reviewed.includes(item) ? 'x' : ' '}] ${item}`).join('\n')}\n\nThis plan is a starting point for human review. It does not publish content or guarantee audience or revenue outcomes.\n`;
+    const text = `# SuleZeen Academy — Weekly content plan\n\nTopic: ${topic}\nAudience: ${audience}\nPlatform: ${brief.platform}\nGoal: ${brief.goal}\nVoice: ${brief.voice}\n\nSuggested sequence; publishing dates and times are not scheduled.\n\n${plan.map(item => `## ${item.day}: ${item.label}\n\nFormat: ${item.format}\n${item.task}\nNext step: ${item.next}`).join('\n\n')}\n\n## AI drafting prompt\n\n${prompt}\n\n## Pre-publication review\n\n${checks.map(item => `- [${reviewed.includes(item) ? 'x' : ' '}] ${item}`).join('\n')}\n\nThis plan is a starting point for human review. It does not publish content or guarantee audience or revenue outcomes.\n`;
     const url = URL.createObjectURL(new Blob([text], { type: 'text/markdown;charset=utf-8' }));
     const link = document.createElement('a'); link.href = url; link.download = 'sule-zeen-studio-content-plan.md'; document.body.appendChild(link); link.click(); link.remove(); window.setTimeout(() => URL.revokeObjectURL(url), 1000); setNotice('Your content plan has been downloaded.');
   }
@@ -56,7 +56,7 @@ export function ContentPlanner() {
         <label className={styles.fieldLabel} htmlFor="studio-action">What should someone do next?</label><textarea id="studio-action" rows={3} value={brief.action} maxLength={300} onChange={event => update('action', event.target.value)} />
         {!complete && <p className={styles.smallNote}>Add a topic, audience, and next step before copying or downloading.</p>}
         <div className={styles.toolActions}><button type="button" onClick={save} disabled={!complete}><Save size={15} aria-hidden="true" />Save draft</button>{hasSaved && <button type="button" onClick={load}>Load saved</button>}<button type="button" onClick={reset}><RotateCcw size={15} aria-hidden="true" />Use example</button></div>
-        <p className={styles.smallNote}>Saving keeps this brief only in this browser. It is not submitted to the Studio.</p>
+        <p className={styles.smallNote}>Saving keeps this brief only in this browser. It is not submitted to the Academy.</p>
       </div>
       <div className={styles.plannerResult}>
         <div className={styles.toolHeading}><span className={styles.kicker}>Your working week</span><span className={styles.toolBadge}>3 publishing moments</span></div>

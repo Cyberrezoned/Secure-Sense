@@ -65,12 +65,12 @@ export async function sendLearnerMail(message: LearnerMessage) {
     action: message.action && { ...message.action, href: message.action.href.startsWith('http') ? message.action.href : `${SITE_URL}${message.action.href}` },
     links: message.links,
     note: message.note,
-    footer: 'You get these emails because you have a SuleZeen Studio course account. {link}',
+    footer: 'You get these emails because you have a SuleZeen Academy course account. {link}',
     footerLink: { label: 'Stop course emails', href: unsubscribeUrl(message.userId) },
   };
 
   await transporter().sendMail({
-    from: process.env.LEARN_MAIL_FROM || `SuleZeen Studio <${process.env.SMTP_USER}>`,
+    from: process.env.LEARN_MAIL_FROM || `SuleZeen Academy <${process.env.SMTP_USER}>`,
     to: message.to,
     subject: message.subject,
     text: renderEmailText(content),

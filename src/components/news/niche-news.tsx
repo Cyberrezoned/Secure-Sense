@@ -4,7 +4,7 @@ import styles from './niche-news.module.css';
 
 const editions = {
   cyber: { title: 'Cybersecurity news', summary: 'The latest threats, breaches and security advisories, updated automatically from trusted publishers.', icon: Radar },
-  supply: { title: 'Supply chain news', summary: 'Food markets in Africa and developments in global logistics.', icon: Layers3 },
+  supply: { title: 'Food and logistics news', summary: 'Food markets in Africa and developments in global logistics.', icon: Layers3 },
   studio: { title: 'Creator news', summary: 'Platform announcements, publishing tools, and ideas for growing a channel.', icon: AudioLines },
 };
 

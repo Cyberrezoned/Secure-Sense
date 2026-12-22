@@ -23,6 +23,10 @@ export default function PricingRequestEmail({
   services = '',
   message = '',
 }: Props) {
+  const rows = [
+    ['Company', companyName], ['Contact name', contactName], ['Contact email', contactEmail], ['Phone', phone], ['Industry', industry],
+    ['Employees', employees], ['Timeline', timeline], ['Services', services], ['Message', message],
+  ];
   return (
     <html>
       <body style={{ fontFamily: 'Arial, sans-serif', color: '#111', lineHeight: 1.4 }}>
@@ -31,42 +35,12 @@ export default function PricingRequestEmail({
 
           <table cellPadding={8} cellSpacing={0} style={{ width: '100%', borderCollapse: 'collapse' }}>
             <tbody>
-              <tr>
-                <td style={{ fontWeight: 700, background: '#f8fafc', width: 180 }}>Company</td>
-                <td>{companyName}</td>
-              </tr>
-              <tr>
-                <td style={{ fontWeight: 700, background: '#f8fafc' }}>Contact Name</td>
-                <td>{contactName}</td>
-              </tr>
-              <tr>
-                <td style={{ fontWeight: 700, background: '#f8fafc' }}>Contact Email</td>
-                <td>{contactEmail}</td>
-              </tr>
-              <tr>
-                <td style={{ fontWeight: 700, background: '#f8fafc' }}>Phone</td>
-                <td>{phone}</td>
-              </tr>
-              <tr>
-                <td style={{ fontWeight: 700, background: '#f8fafc' }}>Industry</td>
-                <td>{industry}</td>
-              </tr>
-              <tr>
-                <td style={{ fontWeight: 700, background: '#f8fafc' }}>Employees</td>
-                <td>{employees}</td>
-              </tr>
-              <tr>
-                <td style={{ fontWeight: 700, background: '#f8fafc' }}>Timeline</td>
-                <td>{timeline}</td>
-              </tr>
-              <tr>
-                <td style={{ fontWeight: 700, background: '#f8fafc' }}>Services</td>
-                <td>{services}</td>
-              </tr>
-              <tr>
-                <td style={{ fontWeight: 700, background: '#f8fafc' }}>Message</td>
-                <td style={{ whiteSpace: 'pre-wrap' }}>{message}</td>
-              </tr>
+              {rows.filter(([, value]) => value).map(([label, value]) => (
+                <tr key={label}>
+                  <td style={{ fontWeight: 700, background: '#f8fafc', width: 180 }}>{label}</td>
+                  <td style={{ whiteSpace: 'pre-wrap' }}>{value}</td>
+                </tr>
+              ))}
             </tbody>
           </table>
 

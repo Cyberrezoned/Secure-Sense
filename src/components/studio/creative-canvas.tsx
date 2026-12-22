@@ -5,7 +5,7 @@ import { ArrowUpRight, AudioLines, Clapperboard, Play, Sparkles } from 'lucide-r
 import { motion } from 'motion/react';
 import { usePrefersReducedMotion } from '@/hooks/use-prefers-reduced-motion';
 import { INSTANT, studioMotion } from '@/lib/motion-tokens';
-import styles from '@/app/(site)/studio/studio.module.css';
+import styles from '@/app/(site)/academy/academy.module.css';
 
 // `stamp` and `sticker` are resting angles in degrees. They differ a little
 // per stage so the two pieces re-seat themselves when the stage changes.

@@ -29,10 +29,10 @@ type SceneProps = { t: MotionValue<number> };
 const scenes = [
   {
     id: 'supply',
-    name: 'SuleZeen Supply Chain',
+    name: 'SuleZeen Logistics',
     line: 'Dispatch vehicles, track produce in transit and confirm handover with the buyer.',
-    href: '/supply-chain',
-    cta: 'See the supply chain',
+    href: '/logistics',
+    cta: 'Explore SuleZeen Logistics',
     Scene: SupplyScene,
   },
   {
@@ -45,10 +45,10 @@ const scenes = [
   },
   {
     id: 'studio',
-    name: 'SuleZeen Studio',
-    line: 'Tech training, free online courses, and content production.',
-    href: '/studio',
-    cta: 'Explore the Studio',
+    name: 'SuleZeen Academy',
+    line: 'Tech training, creator education and free online courses.',
+    href: '/academy',
+    cta: 'Explore SuleZeen Academy',
     Scene: StudioScene,
   },
 ] as const;
@@ -178,7 +178,7 @@ function StudioScene({ t }: SceneProps) {
       <svg className="absolute inset-0 h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
         {formats.map(item => <Connector key={item.label} t={t} x={item.x} y={item.y} at={item.at} />)}
       </svg>
-      <Appear t={t} at={0} className="absolute left-[5%] top-[6%] font-code text-[0.625rem] uppercase tracking-widest text-[#bdf35c] sm:text-xs">SuleZeen Studio / One idea, many formats</Appear>
+      <Appear t={t} at={0} className="absolute left-[5%] top-[6%] font-code text-[0.625rem] uppercase tracking-widest text-[#bdf35c] sm:text-xs">SuleZeen Academy / One idea, many formats</Appear>
       <At x={50} y={47}>
         <Appear t={t} at={0.03} className="w-[min(15rem,46vw)] rounded-lg bg-[#bdf35c] p-3 text-center shadow-2xl sm:p-5">
           <p className="text-[0.625rem] font-bold uppercase tracking-widest sm:text-xs">One idea</p>
@@ -232,8 +232,8 @@ export function ProductReel() {
   return (
     <section className="shell pb-14 lg:pb-20" aria-labelledby="product-reel-heading">
       <div className="flex flex-wrap items-end justify-between gap-4 border-t border-foreground/20 pt-4">
-        <p className="section-index">Our products</p>
-        <p className="font-code text-[0.625rem] uppercase tracking-widest text-muted-foreground">Supply chain / Cybersecurity / Studio</p>
+        <p className="section-index">Our businesses</p>
+        <p className="font-code text-[0.625rem] uppercase tracking-widest text-muted-foreground">Logistics / Cybersecurity / Academy</p>
       </div>
       <h2 id="product-reel-heading" className="mt-6 max-w-3xl text-3xl font-medium leading-tight sm:text-4xl">See what we build.</h2>
 

@@ -1,9 +1,10 @@
 import { z } from 'zod';
 
 export const documentBrands = {
-  sulezeen: { name: 'SuleZeen', accent: '#0C5040', highlight: '#C5EB62', tagline: 'See where it is. Know it arrived.' },
+  sulezeen: { name: 'SuleZeen', accent: '#0C5040', highlight: '#C5EB62', tagline: 'Logistics. Cybersecurity. Training.' },
   cyber: { name: 'ZeenTheCyber', accent: '#08233f', highlight: '#008cff', tagline: 'Secure today. Stronger tomorrow.' },
-  studio: { name: 'SuleZeen Studio', accent: '#192820', highlight: '#bdf35c', tagline: 'Create. Build a channel. Learn to earn.' },
+  studio: { name: 'SuleZeen Academy', accent: '#192820', highlight: '#bdf35c', tagline: 'Learn tech. Create content. Earn from it.' },
+  logistics: { name: 'SuleZeen Logistics', accent: '#2b1c0e', highlight: '#f2b84b', tagline: 'See where it is. Know it arrived.' },
 } as const;
 
 const short = z.string().max(300);
@@ -11,7 +12,7 @@ const money = z.string().regex(/^\d{1,9}(\.\d{1,2})?$/, 'Use an amount below 1,0
 const quantity = z.string().regex(/^\d{1,5}(\.\d{1,3})?$/).refine(v => Number(v) > 0 && Number(v) <= 10000, 'Quantity must be between 0.001 and 10,000.');
 const date = z.string().regex(/^\d{4}-\d{2}-\d{2}$/).refine(v => !Number.isNaN(Date.parse(v)) && new Date(v).toISOString().slice(0, 10) === v, 'Enter a valid date.');
 export const documentSchema = z.object({
-  version: z.literal(1), brand: z.enum(['sulezeen', 'cyber', 'studio']), kind: z.enum(['letter', 'invoice']),
+  version: z.literal(1), brand: z.enum(['sulezeen', 'cyber', 'studio', 'logistics']), kind: z.enum(['letter', 'invoice']),
   issuer: short, address: z.string().max(1000), email: short, phone: short, website: short,
   recipient: z.string().max(1500), reference: short, date,
   subject: short, salutation: short, body: z.string().max(20000), signatory: short, role: short,

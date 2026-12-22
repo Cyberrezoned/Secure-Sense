@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { useFormStatus } from 'react-dom';
 import { CheckCircle2, Loader2, XCircle } from 'lucide-react';
 
+import type { Brand } from '@/lib/brand-scope';
 import { requestPricing } from '@/lib/actions';
 import { CONTACT_EMAIL, emailHref } from '@/lib/contact';
 import { TECH_INTEREST_PREFIX } from '@/lib/studio-tracks';
@@ -16,17 +17,43 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 
 // Security options use the names in src/lib/services.ts, so an enquiry matches what the site sells.
-const serviceOptions = [
-  { id: 'supply-chain', label: 'SuleZeen Supply Chain' },
-  { id: 'studio', label: 'SuleZeen Studio: training, content and social media' },
+const securityOptions = [
   { id: 'pci-dss-readiness', label: 'PCI DSS Compliance Readiness' },
   { id: 'penetration-testing', label: 'Penetration Testing & Red Teaming' },
   { id: 'detection-and-response', label: 'Detection & Response' },
   { id: 'compliance-engineering', label: 'Compliance Engineering' },
   { id: 'security-engineering', label: 'Security Engineering' },
   { id: 'security-review', label: 'Security review for a buyer or partner' },
-  { id: 'other', label: 'Something else' },
 ];
+const other = { id: 'other', label: 'Something else' };
+
+/** What each business can be asked for. Only the group form lists all three. */
+const optionsByBrand: Record<Brand, Array<{ id: string; label: string }>> = {
+  sulezeen: [{ id: 'logistics', label: 'SuleZeen Logistics' }, { id: 'academy', label: 'SuleZeen Academy' }, ...securityOptions, other],
+  logistics: [
+    { id: 'logistics-tracking', label: 'Dispatch, tracking and handover' },
+    { id: 'logistics-warehouse', label: 'Warehouse partnership' },
+    { id: 'logistics-pilot', label: 'A trial or pilot route' },
+    other,
+  ],
+  cyber: [...securityOptions, other],
+  academy: [
+    { id: 'academy-tech', label: 'Tech training' },
+    { id: 'academy-creator', label: 'Creator training' },
+    { id: 'academy-youth', label: 'Youth or community programme' },
+    { id: 'academy-content', label: 'Content and social media services' },
+    other,
+  ],
+};
+
+const brandNames: Record<Brand, string> = { sulezeen: 'SuleZeen', logistics: 'SuleZeen Logistics', cyber: 'ZeenTheCyber', academy: 'SuleZeen Academy' };
+
+const messageHints: Record<Brand, string> = {
+  sulezeen: 'Tell us what you need and which business it is for.',
+  logistics: 'Tell us what you move, where it goes, and how you track it today.',
+  cyber: 'Tell us about your systems, your deadline and any requirement you need to meet.',
+  academy: 'Tell us what you want to learn or create, and where you are starting.',
+};
 
 const employeeRanges = ['1-50', '51-200', '201-1000', '1001+'];
 const timelines = ['Immediate', 'This quarter', 'Next quarter', 'Planning stage'];
@@ -52,10 +79,14 @@ function SubmitButton({ securityReview = false }: { securityReview?: boolean }) 
   );
 }
 
-export function RequestQuoteForm({ studioInterest, securityReview = false }: { studioInterest?: string; securityReview?: boolean } = {}) {
+export function RequestQuoteForm({ brand = 'sulezeen', studioInterest, securityReview = false }: { brand?: Brand; studioInterest?: string; securityReview?: boolean } = {}) {
+  const serviceOptions = optionsByBrand[brand];
+  const industryOptions = brand === 'cyber' ? industries.filter(industry => industry !== 'Media / Creator Economy') : industries;
   const [state, formAction] = useActionState(requestPricing, {} as any);
   const isSecurityReview = securityReview && !studioInterest;
-  const subject = isSecurityReview ? 'Security review call request' : studioInterest ? `Studio enquiry: ${studioInterest}` : 'SuleZeen enquiry';
+  const subject = isSecurityReview ? 'Security review call request' : studioInterest ? `Academy enquiry: ${studioInterest}` : `${brandNames[brand]} enquiry`;
+  // Academy enquiries come from people as often as companies.
+  const learner = brand === 'academy';
   const techEnquiry = !!studioInterest?.startsWith(TECH_INTEREST_PREFIX);
   const defaultMessage = techEnquiry ? `I would like to learn: ${studioInterest!.slice(TECH_INTEREST_PREFIX.length)}.\n\nWhat I already know:\nWhat I want to be able to do:\nHours I can give each week:\n\nPlease share current formats, fees, and availability.` : studioInterest ? `I would like help with: ${studioInterest}.\n\nWhere I am starting:\nWhat I want to create or earn from:\nThe support I need:\nMy time and budget for learning:\n\nPlease share current formats, fees, and availability.` : isSecurityReview ? 'I would like a free 15-minute introductory call about a buyer security review.\n\nWhat the buyer is asking for (questionnaire, penetration test or audit readiness):\nDecision deadline:\nKnown security or evidence gaps:\n\nPlease follow up to arrange a time and discuss the next step.' : '';
   const [emailDraftHref, setEmailDraftHref] = useState(() => emailHref(subject, defaultMessage));
@@ -98,24 +129,24 @@ export function RequestQuoteForm({ studioInterest, securityReview = false }: { s
           <Input id="contactName" name="contactName" placeholder="Your full name" className="h-12 rounded-md border-input bg-surface" />
         </div>
         <div className="space-y-2">
-          <Label htmlFor="companyName">{studioInterest ? 'Your name, channel or business' : 'Company name'}</Label>
-          <Input id="companyName" name="companyName" placeholder={studioInterest ? 'Your name or creator identity' : 'Company or organisation'} required className="h-12 rounded-md border-input bg-surface" />
+          <Label htmlFor="companyName">{learner ? 'Your name, channel or business' : 'Company name'}</Label>
+          <Input id="companyName" name="companyName" placeholder={learner ? 'Your name or creator identity' : 'Company or organisation'} required className="h-12 rounded-md border-input bg-surface" />
         </div>
         <div className="space-y-2">
-          <Label htmlFor="email">{studioInterest ? 'Email address' : 'Work email'}</Label>
-          <Input id="email" name="email" type="email" placeholder={studioInterest ? 'you@example.com' : 'you@company.com'} required className="h-12 rounded-md border-input bg-surface" />
+          <Label htmlFor="email">{learner ? 'Email address' : 'Work email'}</Label>
+          <Input id="email" name="email" type="email" placeholder={learner ? 'you@example.com' : 'you@company.com'} required className="h-12 rounded-md border-input bg-surface" />
         </div>
         <div className="space-y-2">
           <Label htmlFor="phone">Phone number</Label>
           <Input id="phone" name="phone" type="tel" placeholder="+234..." className="h-12 rounded-md border-input bg-surface" />
         </div>
         <div className="space-y-2">
-          <Label htmlFor="employees">{studioInterest ? 'Your team size' : 'Organisation size'}</Label>
+          <Label htmlFor="employees">{learner ? 'Your team size' : 'Organisation size'}</Label>
           <select
             id="employees"
             name="employees"
             required
-            defaultValue={studioInterest ? '1-50' : ''}
+            defaultValue={learner ? '1-50' : ''}
             className="h-12 w-full rounded-md border border-input bg-surface px-4 text-sm text-foreground outline-none ring-offset-background transition focus-visible:ring-2 focus-visible:ring-ring"
           >
             <option value="" disabled>
@@ -123,7 +154,7 @@ export function RequestQuoteForm({ studioInterest, securityReview = false }: { s
             </option>
             {employeeRanges.map((range) => (
               <option key={range} value={range}>
-                {studioInterest && range === '1-50' ? 'Individual creator or small team (1–50)' : range}
+                {learner && range === '1-50' ? 'Just me or a small team (1–50)' : range}
               </option>
             ))}
           </select>
@@ -137,7 +168,7 @@ export function RequestQuoteForm({ studioInterest, securityReview = false }: { s
             className="h-12 w-full rounded-md border border-input bg-surface px-4 text-sm text-foreground outline-none ring-offset-background transition focus-visible:ring-2 focus-visible:ring-ring"
           >
             <option value="">Select industry</option>
-            {industries.map((industry) => (
+            {industryOptions.map((industry) => (
               <option key={industry} value={industry}>
                 {industry}
               </option>
@@ -170,7 +201,7 @@ export function RequestQuoteForm({ studioInterest, securityReview = false }: { s
             name="message"
             rows={4}
             defaultValue={defaultMessage}
-            placeholder={isSecurityReview ? 'Share the buyer request, deadline and known gaps.' : 'Tell us about your content or learning idea, commodity workflow, security priorities, or partnership interests.'}
+            placeholder={isSecurityReview ? 'Share the buyer request, deadline and known gaps.' : messageHints[brand]}
             className="min-h-[130px] rounded-md border-input bg-surface"
           />
         </div>
@@ -188,7 +219,7 @@ export function RequestQuoteForm({ studioInterest, securityReview = false }: { s
               htmlFor={service.id}
               className="group block cursor-pointer rounded-lg border border-input bg-surface p-4 transition-colors has-[:checked]:border-primary/40 has-[:checked]:bg-primary/10 has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ring"
             >
-              <input id={service.id} name="services" type="checkbox" value={service.id} defaultChecked={!!studioInterest ? service.id === 'studio' : isSecurityReview && service.id === 'security-review'} className="sr-only" />
+              <input id={service.id} name="services" type="checkbox" value={service.id} defaultChecked={studioInterest ? service.id === (techEnquiry ? 'academy-tech' : 'academy-creator') : isSecurityReview && service.id === 'security-review'} className="sr-only" />
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <p className="font-medium text-foreground"><CyberText>{service.label}</CyberText></p>

@@ -79,7 +79,7 @@ export const channelSprints = [
 ] as const;
 
 export function studioContactHref(pathId: string) {
-  return `/contact?studioPath=${encodeURIComponent(pathId)}#engagement-form`;
+  return `/academy/contact?studioPath=${encodeURIComponent(pathId)}#engagement-form`;
 }
 
 export function studioInterest(pathId: unknown) {

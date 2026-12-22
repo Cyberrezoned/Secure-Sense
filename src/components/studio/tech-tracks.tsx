@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { studioContactHref } from '@/lib/studio-growth';
 import { techPathId, techTracks } from '@/lib/studio-tracks';
-import styles from '@/app/(site)/studio/studio.module.css';
+import styles from '@/app/(site)/academy/academy.module.css';
 
 const enquiryLabel = {
   cybersecurity: 'cybersecurity',

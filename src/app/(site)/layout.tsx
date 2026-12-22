@@ -28,7 +28,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
               '@type': 'Offer' as const,
               itemOffered: { '@type': 'Service' as const, name: item.name, serviceType: item.category, description: item.description, url: `${SITE_URL}${item.href}`, areaServed: 'NG' },
             })),
-            knowsAbout: ['Agricultural supply chain technology', 'Cybersecurity', ...securityServices.map(service => service.name), 'Technology training', 'Content production'],
+            knowsAbout: ['Agricultural logistics technology', 'Cybersecurity', ...securityServices.map(service => service.name), 'Technology training', 'Creator training'],
             sameAs: ['https://github.com/Cyberrezoned', ...SOCIAL_PROFILES],
           },
           { '@type': 'WebSite', '@id': `${SITE_URL}/#website`, url: SITE_URL, name: SITE_NAME, alternateName: 'Sule Zeen', publisher: { '@id': `${SITE_URL}/#organization` }, inLanguage: 'en-NG' },

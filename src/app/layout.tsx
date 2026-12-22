@@ -9,6 +9,7 @@ import { COMPANY_DESCRIPTION, COMPANY_TITLE } from '@/lib/company';
 import { cn } from '@/lib/utils';
 import './globals.css';
 import './cyber-theme.css';
+import './brand-themes.css';
 
 /**
  * Document shell only.

@@ -11,7 +11,7 @@ import { pageMetadata } from '@/lib/page-metadata';
 
 export const metadata = pageMetadata(
   'Request a Quote',
-  'Request a quote from SuleZeen for cybersecurity services, supply chain technology, tech training or content production.',
+  'Request a quote from SuleZeen for logistics technology, cybersecurity services or training.',
   '/request-a-quote'
 );
 
@@ -21,7 +21,7 @@ export default function RequestQuotePage() {
       <PageHero
         eyebrow="Request a Quote"
         title="Tell us what you need. Get a written quote."
-        description="Ask for ZeenTheCyber security services, SuleZeen Supply Chain, or SuleZeen Studio training and content. Published security prices are on each service page."
+        description="Ask for ZeenTheCyber security services, SuleZeen Logistics, or SuleZeen Academy training and content. You can view security prices on each service page."
         actions={
           <>
             <Button asChild size="lg">

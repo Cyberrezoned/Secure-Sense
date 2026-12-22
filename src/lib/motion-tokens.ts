@@ -13,7 +13,7 @@ type Bezier = [number, number, number, number];
 /** Use in place of any transition when the visitor prefers reduced motion. */
 export const INSTANT = { duration: 0 } as const;
 
-/** Supply Chain: precise and sequential. Symmetric curve, even steps, no overshoot. */
+/** Logistics: precise and sequential. Symmetric curve, even steps, no overshoot. */
 export const supplyMotion = {
   ease: [0.65, 0, 0.35, 1] as Bezier,
   /** One hop of the record between neighbouring stages, in seconds. */
@@ -57,7 +57,7 @@ export const cyberMotion = {
   detailStep: 0.08,
 } as const;
 
-/** Creative Studio: tactile. Springs with a small, quickly damped overshoot. */
+/** Academy: tactile. Springs with a small, quickly damped overshoot. */
 export const studioMotion = {
   /** Cards and frames settling into a new arrangement. */
   arrange: { type: 'spring', stiffness: 260, damping: 26, mass: 0.9 },

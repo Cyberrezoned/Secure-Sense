@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { ArrowDownRight, ArrowRight, Check } from 'lucide-react';
-import styles from '@/app/(site)/studio/studio.module.css';
+import styles from '@/app/(site)/academy/academy.module.css';
 
 const paths = [
   { goal: 'Create better content', title: 'From idea to first publish', focus: 'Build a repeatable process before adding more platforms.', steps: ['Write a one-sentence audience promise.', 'Outline a useful story: question, example, takeaway.', 'Make one video and adapt it into one supporting post.'], project: 'A video outline, a short clip, and a caption.', next: 'Compare the two formats. Which one makes the message easier to understand?' },

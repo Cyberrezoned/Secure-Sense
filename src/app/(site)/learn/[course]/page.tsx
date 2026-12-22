@@ -85,7 +85,7 @@ export default async function CoursePage({ params }: CoursePageProps) {
         <Link href={`${path}/project`} className="text-link">Final project</Link>
         <Link href={`${path}/certificate`} className="text-link">Record of completion</Link>
       </div>
-      <div className="mt-12 max-w-3xl"><ShareLinks path={path} title={`${course.title}: a free course from SuleZeen Studio`} /></div>
+      <div className="mt-12 max-w-3xl"><ShareLinks path={path} title={`${course.title}: a free course from SuleZeen Academy`} /></div>
     </div>
   );
 }

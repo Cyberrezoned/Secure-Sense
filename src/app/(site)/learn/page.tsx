@@ -8,7 +8,7 @@ import { pageMetadata } from '@/lib/page-metadata';
 
 export const metadata = pageMetadata(
   'Free Online Tech Courses',
-  'Free self-paced courses from SuleZeen Studio in AI, data analytics, content creation, cybersecurity, cloud computing and software development, with advanced courses that unlock as you progress.',
+  'Free self-paced courses from SuleZeen Academy in AI, data analytics, content creation, cybersecurity, cloud computing and software development, with advanced courses that unlock as you progress.',
   '/learn',
 );
 
@@ -39,7 +39,7 @@ export default function LearnPage() {
     <>
       <JsonLd data={{ '@context': 'https://schema.org', '@graph': [breadcrumbs({ name: 'Courses', path: '/learn' })] }} />
       <section className="shell editorial-section">
-        <p className="section-index">SuleZeen Studio / Online courses</p>
+        <p className="section-index">SuleZeen Academy / Online courses</p>
         <h1 className="editorial-title mt-8 max-w-4xl">Learn tech skills at your own pace.</h1>
         <p className="lede mt-8 max-w-2xl">Free courses with short lessons, activities, quizzes and a final project. Start without an account, or sign in to save progress across devices and get your results by email.</p>
         <p className="mt-6 flex flex-wrap gap-6"><Link href="/learn/dashboard" className="text-link">Open learning dashboard<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link><Link href="/learn/account" className="text-link">Your account and results<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link></p>

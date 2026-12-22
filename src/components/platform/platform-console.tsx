@@ -175,7 +175,7 @@ export function PlatformConsole({ kev }: { kev: FeedResult<KevSummary> }) {
               </Link>
             </Button>
             <Button asChild variant="outline">
-              <Link href="/contact">
+              <Link href="/cybersecurity/contact">
                 Scope a workflow
                 <FileSearch className="h-4 w-4" />
               </Link>

@@ -37,7 +37,7 @@ export function Certificate({ course, title, steps }: { course: string; title: s
         }} />
       </div>
       <div className="certificate mt-8 border-2 border-primary p-8 text-center sm:p-14">
-        <p className="section-index">SuleZeen Studio</p>
+        <p className="section-index">SuleZeen Academy</p>
         <p className="mt-8 font-headline text-3xl font-semibold sm:text-4xl">Record of completion</p>
         <p className="mt-8 text-muted-foreground">This records that</p>
         <p className="mt-3 break-words font-headline text-2xl font-semibold sm:text-3xl">{progress.name.trim() || 'Your name'}</p>

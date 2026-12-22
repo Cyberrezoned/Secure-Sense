@@ -449,7 +449,7 @@
   --link-ease: var(--ease-editorial);
 }
 
-/* Supply Chain: precise. Short travel, symmetric curve, even steps. */
+/* Logistics: precise. Short travel, symmetric curve, even steps. */
 [data-motion-area="supply"] {
   --reveal-shift: 0.5rem;
   --reveal-duration: 340ms;
@@ -469,7 +469,7 @@
   --link-ease: cubic-bezier(0.2, 0, 0, 1);
 }
 
-/* Creative Studio: tactile. A small overshoot before it settles. */
+/* Academy: tactile. A small overshoot before it settles. */
 [data-motion-area="studio"] {
   --reveal-shift: 1rem;
   --reveal-duration: 520ms;

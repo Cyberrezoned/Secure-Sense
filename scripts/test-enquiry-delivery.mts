@@ -118,6 +118,34 @@ assert.ok(html.includes('&lt;script&gt;'));
 assert.ok(!html.includes('<script>'));
 assert.ok(!html.includes('<img src=x'));
 
+// Prices unlock only after the lead has been delivered.
+const priceForm = (email: string, extra: Record<string, string> = {}) => {
+  const form = new FormData();
+  for (const [key, value] of Object.entries({ email, service: 'penetration-testing', ...extra })) form.set(key, value);
+  return form;
+};
+const lead = fixture(env);
+const unlocked = await lead.actions.requestPrices({}, priceForm(' buyer@example.com '));
+assert.match(unlocked.prices['penetration-testing'].label, /^From ₦/);
+assert.equal(Object.keys(unlocked.prices).length, 5);
+assert.equal(unlocked.prices['pci-dss-readiness'].stages.length, 3);
+assert.equal(lead.payloads[0].to, 'admin@zeenthecyber.online');
+assert.equal(lead.payloads[0].headers['Reply-To'], 'buyer@example.com');
+assert.match(lead.payloads[0].subject, /Penetration Testing/);
+assert.ok(renderToStaticMarkup(lead.payloads[0].react).includes('buyer@example.com'));
+assert.equal(lead.logs.length, 0, 'Successful price requests must not log visitor data');
+for (const blocked of [priceForm('not-an-email'), priceForm('bot@example.com', { website: 'spam' })]) {
+  const result = await lead.actions.requestPrices({}, blocked);
+  assert.ok(result.error);
+  assert.equal(result.prices, undefined);
+}
+assert.equal(lead.payloads.length, 1);
+const lostLead = fixture(env);
+lostLead.setRejection(new Error('Provider down'));
+const locked = await lostLead.actions.requestPrices({}, priceForm('buyer@example.com'));
+assert.ok(locked.error);
+assert.equal(locked.prices, undefined);
+
 const invalidForm = validForm();
 invalidForm.set('email', 'invalid');
 invalidForm.delete('services');

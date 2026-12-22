@@ -20,14 +20,15 @@ export const metadata = {
 };
 
 const destinations = [
-  { href: '/supply-chain', label: 'Supply Chain' },
-  { href: '/cybersecurity', label: 'ZeenTheCyber Community' },
-  { href: '/community', label: 'Research' },
+  { href: '/logistics', label: 'SuleZeen Logistics' },
+  { href: '/cybersecurity', label: 'ZeenTheCyber' },
+  { href: '/academy', label: 'SuleZeen Academy' },
+  { href: '/learn', label: 'Free online courses' },
 ];
 
 export default function NotFound() {
   return (
-    <div className="relative flex min-h-screen flex-col">
+    <div className="sulezeen-theme relative flex min-h-screen flex-col bg-background text-foreground">
       <SiteHeader />
       <main id="main" className="flex-1">
         <section className="shell py-24 lg:py-32">

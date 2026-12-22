@@ -3,6 +3,7 @@ import { Activity, ArrowRight, Building2, Factory, GraduationCap, Hospital, Land
 
 import { CtaBanner } from '@/components/company/cta-banner';
 import { PageHero } from '@/components/company/page-hero';
+import { StandardsSlider } from '@/components/company/standards-slider';
 import { SectionHeading } from '@/components/company/section-heading';
 import { Button } from '@/components/ui/button';
 import { emailHref } from '@/lib/contact';
@@ -144,6 +145,7 @@ export default function SolutionsPage() {
           secondaryLabel="See the security tools"
         />
       </div>
+      <StandardsSlider />
     </>
   );
 }

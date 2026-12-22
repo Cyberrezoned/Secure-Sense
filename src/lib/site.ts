@@ -22,7 +22,7 @@ export const SOCIAL_IMAGE = {
   url: '/images/brand/sulezeen-group-social.png',
   width: 1200,
   height: 630,
-  alt: 'SuleZeen: supply chain, cybersecurity and tech training',
+  alt: 'SuleZeen: one technology group, three specialist businesses',
 };
 
 /** Public social profiles, set per environment as comma-separated https URLs. */

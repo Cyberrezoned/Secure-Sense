@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { CONTACT_EMAIL, WHATSAPP_DISPLAY } from '@/lib/contact';
 import styles from './corporate.module.css';
 
-export const SECURITY_CONTACT_PATH = '/contact?securityReview=1';
+export const SECURITY_CONTACT_PATH = '/cybersecurity/contact';
 
 /** Closing contact section for the ZeenTheCyber pages. */
 export function ContactBand({ title, emailLink, whatsappLink }: { title: string; emailLink: string; whatsappLink: string }) {

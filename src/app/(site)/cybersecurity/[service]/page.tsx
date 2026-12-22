@@ -2,11 +2,12 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ContactBand, SECURITY_CONTACT_PATH } from '@/components/cybersecurity/contact-band';
+import { PriceAmount, PriceForm, PriceValue } from '@/components/cybersecurity/price-gate';
 import styles from '@/components/cybersecurity/corporate.module.css';
 import { JsonLd, breadcrumbs } from '@/components/json-ld';
 import { emailHref, whatsappHref } from '@/lib/contact';
 import { pageMetadata } from '@/lib/page-metadata';
-import { findSecurityService, naira, priceLabel, priceOffer, securityServices, servicePath } from '@/lib/services';
+import { findSecurityService, securityServices, servicePath } from '@/lib/services';
 import { SITE_URL } from '@/lib/site';
 
 type ServicePageProps = { params: Promise<{ service: string }> };
@@ -42,7 +43,6 @@ export default async function SecurityServicePage({ params }: ServicePageProps) 
             description: service.summary,
             areaServed: 'NG',
             provider: { '@id': `${SITE_URL}/#organization` },
-            offers: priceOffer(service),
           },
           {
             '@type': 'FAQPage',
@@ -68,7 +68,7 @@ export default async function SecurityServicePage({ params }: ServicePageProps) 
               </div>
             </div>
             <dl className={styles.summary}>
-              <div><dt>Price</dt><dd>{priceLabel(service)}{pricing.kind === 'fixed' && ' fixed fee'}</dd></div>
+              <div><dt>Price</dt><dd><PriceValue slug={service.slug} formId="prices" /></dd></div>
               <div><dt>Timeline</dt><dd>{service.timeline}</dd></div>
               <div><dt>First step</dt><dd>Free 15-minute call</dd></div>
             </dl>
@@ -106,16 +106,17 @@ export default async function SecurityServicePage({ params }: ServicePageProps) 
             <h3 className={styles.subhead}>What you receive</h3>
             <ul className={styles.list}>{service.deliverables.map(item => <li key={item}>{item}</li>)}</ul>
             <div className={styles.terms}>
+              <PriceForm id="prices" service={service.slug} />
               {pricing.kind === 'fixed' ? <table className={styles.table}>
                 <caption>Payment schedule</caption>
                 <thead><tr><th scope="col">Stage</th><th scope="col">Share</th><th scope="col">Amount</th></tr></thead>
-                <tbody>{pricing.milestones.map(item => <tr key={item.stage}>
-                  <th scope="row">{item.stage}</th><td>{item.percent}%</td><td>{naira(pricing.fee * item.percent / 100)}</td>
+                <tbody>{pricing.milestones.map((item, stage) => <tr key={item.stage}>
+                  <th scope="row">{item.stage}</th><td>{item.percent}%</td><td><PriceAmount slug={service.slug} stage={stage} /></td>
                 </tr>)}</tbody>
-                <tfoot><tr><th scope="row">Total fixed fee</th><td>100%</td><td>{naira(pricing.fee)}</td></tr></tfoot>
+                <tfoot><tr><th scope="row">Total fixed fee</th><td>100%</td><td><PriceAmount slug={service.slug} /></td></tr></tfoot>
               </table> : <>
                 <h3 className={styles.subhead}>Pricing</h3>
-                <p className={styles.note}><strong>{priceLabel(service)}.</strong> {pricing.note}</p>
+                <p className={styles.note}><strong><PriceValue slug={service.slug} formId="prices" /></strong><br />{pricing.note}</p>
               </>}
             </div>
           </div>

@@ -58,6 +58,13 @@ const nextConfig: NextConfig = {
         destination: '/cybersecurity',
         statusCode: 301,
       },
+      // Three focused brands: the training and supply chain businesses were
+      // renamed, and each business now has its own contact page. Query values
+      // and #sections carry over.
+      { source: '/supply-chain/:path*', destination: '/logistics/:path*', statusCode: 301 },
+      { source: '/studio/:path*', destination: '/academy/:path*', statusCode: 301 },
+      { source: '/contact', has: [{ type: 'query', key: 'securityReview' }], destination: '/cybersecurity/contact', statusCode: 301 },
+      { source: '/contact', has: [{ type: 'query', key: 'studioPath' }], destination: '/academy/contact', statusCode: 301 },
     ];
   },
 };

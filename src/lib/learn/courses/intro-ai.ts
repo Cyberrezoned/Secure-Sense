@@ -619,7 +619,7 @@ A short portfolio of honest, finished work says more than a list of tools. For e
 ## Keep learning safely
 Read official documentation. Be wary of promises of guaranteed jobs or quick riches from AI. Protect your accounts and your data while you experiment.
 
-If you want guided training, the SuleZeen Studio tech tracks include AI development and software development.`,
+If you want guided training, the SuleZeen Academy tech tracks include AI development and software development.`,
           activity: 'Write a 90-day plan: one path, three skills, one project and when each week you will study.',
           takeaways: ['Pick one path to start.', 'Finish small projects and document their limits.', 'Evidence of work matters more than tool lists.'],
         },

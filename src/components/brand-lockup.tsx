@@ -8,8 +8,13 @@ import { CyberLogo } from '@/components/cybersecurity/cyber-logo';
 
 import { cn } from '@/lib/utils';
 
+const subBrands = {
+  logistics: { name: 'Logistics', href: '/logistics', mark: '/images/logistics/mark.svg' },
+  academy: { name: 'Academy', href: '/academy', mark: '/images/academy/mark.svg' },
+} as const;
+
 /**
- * The wordmark. Shared by the header and footer so the brand is defined once.
+ * The wordmark. Shared by the header and footer so each brand is defined once.
  */
 export function BrandLockup({
   className,
@@ -25,9 +30,10 @@ export function BrandLockup({
     </Link>;
   }
   if (brand !== 'sulezeen') {
-    return <Link href="/studio" onClick={onNavigate} className={cn('inline-flex shrink-0 flex-col text-foreground', className)} aria-label="SuleZeen Studio home">
-      <span className="font-headline text-xl font-semibold tracking-tight">SuleZeen Studio<span className="text-lime-500">.</span></span>
-      <span className="mt-0.5 text-[10px] tracking-wide text-muted-foreground">Tech training and content</span>
+    const { name, href, mark } = subBrands[brand];
+    return <Link href={href} onClick={onNavigate} className={cn('sub-brand shrink-0', className)} aria-label={`SuleZeen ${name} home`}>
+      <Image src={mark} alt="" width={40} height={40} unoptimized />
+      <span><span className="sub-brand-group">SuleZeen</span><span className="sub-brand-name">{name}</span></span>
     </Link>;
   }
   return (

@@ -117,7 +117,7 @@ export function nextPlan(context: Context): Plan | null {
   if (!sent.has('welcome')) {
     return { kinds: ['welcome'], message: {
       ...base,
-      subject: 'Welcome to SuleZeen Studio courses',
+      subject: 'Welcome to SuleZeen Academy courses',
       heading: 'Welcome. Your course account is ready.',
       preheader: 'Your progress now saves to your account, on any device.',
       paragraphs: [
@@ -298,8 +298,8 @@ export function nextPlan(context: Context): Plan | null {
       && (!course.requires || stats.finished.includes(course.requires)));
     return { kinds: [week], message: {
       ...base,
-      subject: `Your week at SuleZeen Studio: ${active ? `${active.state.percent}% through ${active.course.title}` : 'new reads and your next course'}`,
-      heading: 'Your week at SuleZeen Studio',
+      subject: `Your week at SuleZeen Academy: ${active ? `${active.state.percent}% through ${active.course.title}` : 'new reads and your next course'}`,
+      heading: 'Your week at SuleZeen Academy',
       preheader: active ? `Next up: ${active.state.next?.title ?? active.course.title}. Plus this week in tech.` : 'This week in tech, and a course to start.',
       paragraphs: [
         `Your profile: ${line}. ${toNext}.`,
