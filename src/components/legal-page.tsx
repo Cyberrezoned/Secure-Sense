@@ -1,21 +1,27 @@
 import Link from 'next/link';
+import { Stage, type SceneName } from '@/components/three/stage';
 
 export type LegalSection = { id: string; heading: string; paragraphs?: string[]; items?: Array<[string, string]> | string[] };
 
 /** Shared layout for the privacy policy and terms of use. */
-export function LegalPage({ title, summary, effective, sections, other }: {
+export function LegalPage({ title, summary, effective, sections, other, badge }: {
   title: string;
   summary: string;
   effective: string;
   sections: LegalSection[];
   other: { href: string; label: string };
+  /** A 3D badge beside the title. */
+  badge?: SceneName;
 }) {
   return (
     <div className="shell py-14 md:py-20">
-      <header className="max-w-3xl border-b border-hairline pb-8">
+      <header className="flex max-w-4xl items-center justify-between gap-8 border-b border-hairline pb-8">
+        <div className="max-w-3xl">
         <h1 className="display-1">{title}</h1>
         <p className="lede mt-5">{summary}</p>
         <p className="mt-5 text-sm text-muted-foreground">Effective {effective}. See also our <Link href={other.href} className="underline underline-offset-4">{other.label}</Link>.</p>
+        </div>
+        {badge ? <Stage scene={badge} className="hidden h-[170px] w-[180px] shrink-0 sm:block" /> : null}
       </header>
       <div className="mt-10 grid gap-10 lg:grid-cols-[16rem_1fr] lg:gap-16">
         <nav aria-label="On this page" className="h-fit lg:sticky lg:top-28">

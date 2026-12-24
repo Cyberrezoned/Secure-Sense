@@ -47,6 +47,7 @@ export default async function PlatformPage() {
   return (
     <>
       <PageHero
+        scene="scanner"
         eyebrow="ZeenTheCyber / Security tools"
         title="Explore exploitation data. Review security content."
         description="Check which vulnerabilities CISA lists as exploited, analyse a security article, or explore how findings reach the teams responsible for fixing them."

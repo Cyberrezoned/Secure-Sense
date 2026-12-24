@@ -14,7 +14,7 @@ export function ServicesDirectory({ id = 'services', title = 'Services and prici
         <div className={styles.directory}>
           <div className={styles.directoryHead} aria-hidden="true"><span>Service</span><span>What you receive</span><span>Price</span></div>
           {securityServices.map(service => (
-            <article key={service.slug} className={styles.service}>
+            <article key={service.slug} data-swing className={styles.service}>
               <div>
                 <h3><Link href={servicePath(service)}>{service.name}</Link></h3>
                 <p>{service.hook}</p>

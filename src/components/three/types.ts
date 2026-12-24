@@ -9,7 +9,10 @@ export type SceneWorld = {
   stillAt: number;
   update: (time: number, delta: number, pointer: { x: number; y: number }) => void;
   resize: (width: number, height: number) => void;
-  setTheme: (dark: boolean) => void;
+  /** `accent` is the page's brand colour as a CSS colour, when the page has one. */
+  setTheme: (dark: boolean, accent?: string) => void;
+  /** A tap or click on the scene. `time` is the scene clock. */
+  poke?: (time: number) => void;
 };
 
 export type SceneBuilder = () => SceneWorld;

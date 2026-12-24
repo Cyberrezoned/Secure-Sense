@@ -1,3 +1,4 @@
+import { Stage } from '@/components/three/stage';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -18,6 +19,16 @@ export const generateStaticParams = () => courses.map(course => ({ course: cours
 export async function generateMetadata({ params }: CoursePageProps): Promise<Metadata> {
   const course = findCourse((await params).course);
   return course ? pageMetadata(`${course.title}: Free Course`, course.tagline, `/learn/${course.slug}`) : {};
+}
+
+/** A 3D badge for the course topic. Content courses are checked first, since their slugs also mention AI. */
+function courseBadge(slug: string) {
+  if (slug.includes('content')) return 'icon-camera' as const;
+  if (slug.includes('data')) return 'icon-chart' as const;
+  if (slug.includes('cyber')) return 'icon-shield' as const;
+  if (slug.includes('cloud')) return 'icon-cloud' as const;
+  if (slug.includes('software')) return 'icon-laptop' as const;
+  return 'icon-robot' as const;
 }
 
 export default async function CoursePage({ params }: CoursePageProps) {
@@ -48,12 +59,15 @@ export default async function CoursePage({ params }: CoursePageProps) {
       }} />
 
       <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground"><Link href="/learn" className="underline underline-offset-4">Courses</Link></nav>
-      <header className="mt-6 max-w-3xl">
+      <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,48rem)_1fr] lg:items-center">
+      <header className="max-w-3xl">
         <h1 className="display-1">{course.title}</h1>
         <p className="lede mt-5">{course.summary}</p>
         {requires ? <p className="mt-5 text-sm font-semibold">Advanced course. Opens after you finish <Link href={`/learn/${requires.slug}`} className="underline underline-offset-4">{requires.title}</Link>.</p> : null}
         <p className="mt-5 text-sm">{course.level}. Free. {lessonCount(course)} lessons, about {studyHours(course)} hours with activities. {course.audience}</p>
       </header>
+      <Stage scene={courseBadge(course.slug)} className="h-[200px] w-[220px] lg:h-[260px] lg:w-full" />
+      </div>
 
       <div className="mt-12 grid gap-10 border-y border-hairline py-10 md:grid-cols-2">
         <section>

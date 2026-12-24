@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft } from 'lucide-react';
 
+import { Stage } from '@/components/three/stage';
 import { LessonBody } from '@/components/learn/lesson-body';
 import { LessonComplete } from '@/components/learn/lesson-complete';
 import { QuizForm } from '@/components/learn/quiz-form';
@@ -56,10 +57,14 @@ export default async function StepPage({ params }: StepPageProps) {
       <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground">
         <Link href={base} className="inline-flex items-center gap-2 underline underline-offset-4"><ArrowLeft className="h-4 w-4" aria-hidden="true" />{course.title}</Link>
       </nav>
-      <header className="mt-6 border-b border-hairline pb-6">
+      <header className="mt-6 flex items-end justify-between gap-4 border-b border-hairline pb-6">
+        <div>
         <p className="section-index">{courseModule.title} / Step {index + 1} of {steps.length}</p>
         <h1 className="display-2 mt-4">{step.title}</h1>
         {lesson ? <p className="mt-3 text-sm text-muted-foreground">About {lesson.minutes} minutes</p> : null}
+        </div>
+        {/* A lightbulb for lessons, a clipboard for quizzes. */}
+        <Stage scene={lesson ? 'icon-bulb' : 'icon-clipboard'} className="hidden h-[150px] w-[160px] shrink-0 sm:block" />
       </header>
 
       <UnlockGate requires={prerequisiteFor(course)}>

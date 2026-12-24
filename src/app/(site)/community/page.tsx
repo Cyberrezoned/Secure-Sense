@@ -39,6 +39,7 @@ export default function CommunityPage() {
   return (
     <>
       <PageHero
+        scene="scanner"
         eyebrow="ZeenTheCyber / Research and resources"
         title="Research and tools for practical cybersecurity."
         description="Explore cybersecurity research and practical guidance from ZeenTheCyber. Read about threats, learn how attacks affect everyday systems, and find steps you can take to protect them."
@@ -63,7 +64,7 @@ export default function CommunityPage() {
             const Icon = track.icon;
 
             return (
-              <div key={track.title} className="surface p-6">
+              <div key={track.title} data-tilt className="surface p-6">
                 <div className="flex h-12 w-12 items-center justify-center rounded-md border border-primary/20 bg-primary/10 text-primary">
                   <Icon className="h-5 w-5" />
                 </div>
@@ -82,7 +83,7 @@ export default function CommunityPage() {
           description="Paste the source text for analysis, then check the generated summary and categories against the original before using them."
         />
         <div className="mt-10 grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
-          <div className="surface p-6">
+          <div data-tilt className="surface p-6">
             <div className="flex h-12 w-12 items-center justify-center rounded-md border border-primary/20 bg-primary/10 text-primary">
               <FileSearch className="h-5 w-5" />
             </div>

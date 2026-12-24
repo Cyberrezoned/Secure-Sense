@@ -42,7 +42,7 @@ export async function NicheNews({ topic }: { topic: Topic }) {
       <div className={styles.grid}>
         {leads.map(story => (
           <article key={story.url}>
-            <a className={styles.story} href={story.url}>
+            <a data-tilt className={styles.story} href={story.url}>
               <div className={styles.cover} aria-hidden="true">
                 <Icon size={48} strokeWidth={1.25} />
                 {story.image && <img src={story.image} alt="" loading="lazy" referrerPolicy="no-referrer" />}

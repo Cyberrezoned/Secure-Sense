@@ -1,5 +1,6 @@
 import { CyberText } from '@/components/cybersecurity/cyber-logo';
 import type { ReactNode } from 'react';
+import { Stage, type SceneName } from '@/components/three/stage';
 
 import { cn } from '@/lib/utils';
 
@@ -15,6 +16,8 @@ type PageHeroProps = {
   actions?: ReactNode;
   aside?: ReactNode;
   stats?: PageHeroStat[];
+  /** An optional 3D scene for the right-hand column. */
+  scene?: SceneName;
   className?: string;
 };
 
@@ -25,12 +28,13 @@ export function PageHero({
   actions,
   aside,
   stats = [],
+  scene,
   className,
 }: PageHeroProps) {
   return (
     <section className={cn('relative overflow-hidden border-b border-hairline', className)}>
       <div className="shell relative py-20 lg:py-28">
-        <div className={cn('grid gap-12', aside ? 'lg:grid-cols-[1.15fr_0.85fr] lg:items-start' : 'max-w-3xl')}>
+        <div className={cn('grid gap-12', scene ? 'lg:grid-cols-[1.1fr_0.9fr] lg:items-center' : aside ? 'lg:grid-cols-[1.15fr_0.85fr] lg:items-start' : 'max-w-3xl')}>
           <div>
             <p className="eyebrow" data-reveal>
               <CyberText>{eyebrow}</CyberText>
@@ -48,9 +52,14 @@ export function PageHero({
             ) : null}
           </div>
 
-          {aside ? (
-            <div data-reveal data-reveal-delay="2" className="border-l-2 border-primary pl-6 lg:mt-10">
-              {aside}
+          {scene || aside ? (
+            <div>
+              {scene ? <Stage scene={scene} className="h-[260px] sm:h-[320px] lg:h-[380px]" /> : null}
+              {aside ? (
+                <div data-reveal data-reveal-delay="2" className={cn('border-l-2 border-primary pl-6', scene ? 'mt-8' : 'lg:mt-10')}>
+                  {aside}
+                </div>
+              ) : null}
             </div>
           ) : null}
         </div>

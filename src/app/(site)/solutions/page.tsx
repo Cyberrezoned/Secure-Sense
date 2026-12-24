@@ -71,6 +71,7 @@ export default function SolutionsPage() {
   return (
     <>
       <PageHero
+        scene="scanner"
         eyebrow="ZeenTheCyber / Industry solutions"
         title="Security work shaped by your sector."
         description="ZeenTheCyber tailors cybersecurity services to regulated sectors, growing product teams, and complex operational environments."
@@ -100,7 +101,7 @@ export default function SolutionsPage() {
             const Icon = sector.icon;
 
             return (
-              <div key={sector.title} className="surface p-6">
+              <div key={sector.title} data-tilt className="surface p-6">
                 <div className="flex h-12 w-12 items-center justify-center rounded-md border border-primary/20 bg-primary/10 text-primary">
                   <Icon className="h-5 w-5" />
                 </div>
@@ -120,7 +121,7 @@ export default function SolutionsPage() {
         />
         <div data-stagger="fade" className="mt-10 grid gap-5 md:grid-cols-2">
           {scenarioCards.map((scenario) => (
-            <div key={scenario.title} className="surface p-6">
+            <div key={scenario.title} data-tilt className="surface p-6">
               <div className="flex items-start gap-4">
                 <div className="mt-1 flex h-10 w-10 items-center justify-center rounded-md border border-primary/20 bg-primary/10 text-primary">
                   <Activity className="h-4 w-4" />

@@ -19,6 +19,7 @@ export default function RequestQuotePage() {
   return (
     <>
       <PageHero
+        scene="mail"
         eyebrow="Request a Quote"
         title="Tell us what you need. Get a written quote."
         description="Ask for ZeenTheCyber security services, SuleZeen Logistics, or SuleZeen Academy training and content. You can view security prices on each service page."

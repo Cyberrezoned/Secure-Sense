@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { Stage } from '@/components/three/stage';
 import { notFound } from 'next/navigation';
 import { ContactBand, SECURITY_CONTACT_PATH } from '@/components/cybersecurity/contact-band';
 import { PriceAmount, PriceForm, PriceValue } from '@/components/cybersecurity/price-gate';
@@ -67,18 +68,24 @@ export default async function SecurityServicePage({ params }: ServicePageProps) 
                 <a href={emailLink} className={styles.buttonQuiet}>Email your requirements</a>
               </div>
             </div>
+            <div>
+            <Stage scene="scanner" className={styles.heroScene} />
             <dl className={styles.summary}>
               <div><dt>Price</dt><dd><PriceValue slug={service.slug} formId="prices" /></dd></div>
               <div><dt>Timeline</dt><dd>{service.timeline}</dd></div>
               <div><dt>First step</dt><dd>Free 15-minute call</dd></div>
             </dl>
+            </div>
           </div>
         </div>
       </section>
 
       <section className={styles.section} aria-labelledby="entails-title">
         <div className={`shell ${styles.split}`}>
-          <h2 id="entails-title">What the engagement includes</h2>
+          <div>
+            <h2 id="entails-title">What the engagement includes</h2>
+            <Stage scene="icon-clipboard" className="mt-6 h-[150px] w-[170px] -ml-3" />
+          </div>
           <ol className={`${styles.rows} ${styles.numbered}`}>
             {service.phases.map(phase => <li key={phase.title}><h3>{phase.title}</h3><p>{phase.text}</p></li>)}
           </ol>
@@ -87,7 +94,10 @@ export default async function SecurityServicePage({ params }: ServicePageProps) 
 
       <section className={`${styles.section} ${styles.tint}`} aria-labelledby="coverage-title">
         <div className={`shell ${styles.split}`}>
-          <h2 id="coverage-title">{service.coverage.title}</h2>
+          <div>
+            <h2 id="coverage-title">{service.coverage.title}</h2>
+            <Stage scene="icon-magnifier" className="mt-6 h-[150px] w-[170px] -ml-3" />
+          </div>
           <ul className={`${styles.list} ${styles.columns}`}>{service.coverage.items.map(item => <li key={item}>{item}</li>)}</ul>
         </div>
         <div className={`shell ${styles.split}`}>

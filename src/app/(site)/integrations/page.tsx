@@ -39,6 +39,7 @@ export default function IntegrationsPage() {
   return (
     <>
       <PageHero
+        scene="scanner"
         eyebrow="ZeenTheCyber / Integration planning"
         title="Plan how your security workflows connect."
         description="Work with ZeenTheCyber to define the handoffs between security findings, collaboration channels, engineering tasks and evidence. Integration work starts with your systems and an agreed scope."

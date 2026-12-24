@@ -5,6 +5,7 @@ import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { WorkflowExplorer } from '@/components/company/workflow-explorer';
 import { JsonLd, breadcrumbs } from '@/components/json-ld';
 import { NicheNews } from '@/components/news/niche-news';
+import { Stage } from '@/components/three/stage';
 import { Button } from '@/components/ui/button';
 import { SULEZEEN_MVP_URL, businesses } from '@/lib/company';
 import { pageMetadata } from '@/lib/page-metadata';
@@ -29,6 +30,8 @@ const participants = [
   { name: 'Merchants and buyers', action: 'Order against a real record.', detail: 'Know the grade and origin before the produce arrives, and confirm what you receive.' },
 ];
 
+const CAPABILITY_BADGES = ['icon-truck', 'icon-pin', 'icon-maize'] as const;
+
 export default function LogisticsPage() {
   return (
     <div data-motion-area="supply">
@@ -52,14 +55,16 @@ export default function LogisticsPage() {
             <Button asChild size="lg"><Link href="/logistics/contact">Talk to our team<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link></Button>
             <a href={SULEZEEN_MVP_URL} className="text-link">Try the MVP<ArrowUpRight className="h-4 w-4" aria-hidden="true" /></a>
           </div>
+          <Stage scene="route" className="mt-10 h-[320px] sm:h-[420px] lg:h-[500px]" />
         </div>
       </section>
 
       <section className="shell editorial-section" aria-labelledby="capabilities-title">
         <h2 id="capabilities-title" className="display-2 max-w-2xl">Three questions, answered on every trip.</h2>
         <dl data-stagger className="mt-10 grid gap-10 md:grid-cols-3 md:gap-8">
-          {capabilities.map(item => (
+          {capabilities.map((item, index) => (
             <div key={item.name} className="border-t-2 border-primary pt-6">
+              <Stage scene={CAPABILITY_BADGES[index]} className="mb-2 h-[120px] w-[140px] -ml-3" />
               <dt className="text-sm font-semibold text-primary">{item.name}</dt>
               <dd className="mt-3 text-2xl font-medium leading-snug">{item.question}</dd>
               <dd className="mt-4 text-sm leading-7 text-muted-foreground">{item.detail}</dd>

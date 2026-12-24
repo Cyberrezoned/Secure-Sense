@@ -1,3 +1,4 @@
+import { Stage } from '@/components/three/stage';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -26,8 +27,13 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   return (
     <div className="shell max-w-3xl py-10 md:py-14">
       <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground"><Link href={`/learn/${course.slug}`} className="underline underline-offset-4">{course.title}</Link></nav>
-      <p className="section-index mt-8">Final project</p>
-      <h1 className="display-2 mt-4">{project.title}</h1>
+      <div className="mt-8 flex items-start justify-between gap-6">
+        <div>
+          <p className="section-index">Final project</p>
+          <h1 className="display-2 mt-4">{project.title}</h1>
+        </div>
+        <Stage scene="icon-rocket" className="h-[170px] w-[130px] shrink-0" />
+      </div>
       <p className="mt-5 leading-8">{project.brief}</p>
       <h2 className="mt-10 font-headline text-xl font-semibold">Hand in</h2>
       <ul className="mt-4 list-disc space-y-2 pl-5 leading-7 text-muted-foreground">{project.deliverables.map(item => <li key={item}>{item}</li>)}</ul>

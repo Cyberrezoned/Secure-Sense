@@ -1,3 +1,4 @@
+import { Stage } from '@/components/three/stage';
 import { ArrowRight } from 'lucide-react';
 
 import { PageHero } from '@/components/company/page-hero';
@@ -20,9 +21,10 @@ export function EnquiryPage({ brand, name, title, description, formTitle, formDe
   children?: React.ReactNode;
 }) {
   const ways = [
-    { term: 'WhatsApp', text: 'Ask a question or arrange a time to speak.', href: whatsappHref(`Hello ${name}, I would like to enquire about: `), label: WHATSAPP_DISPLAY },
-    { term: 'Email', text: 'Send details, documents or a follow-up.', href: emailHref(`${name} enquiry`), label: CONTACT_EMAIL },
+    { badge: 'icon-chat' as const, term: 'WhatsApp', text: 'Ask a question or arrange a time to speak.', href: whatsappHref(`Hello ${name}, I would like to enquire about: `), label: WHATSAPP_DISPLAY },
+    { badge: 'icon-envelope' as const, term: 'Email', text: 'Send details, documents or a follow-up.', href: emailHref(`${name} enquiry`), label: CONTACT_EMAIL },
     {
+      badge: GOOGLE_MEET_HREF ? 'icon-video' as const : 'icon-phone' as const,
       term: GOOGLE_MEET_HREF ? 'Google Meet' : 'Call',
       text: GOOGLE_MEET_HREF ? 'Join our room at the time we have agreed.' : 'Message us to agree a time.',
       href: CALL_HREF,
@@ -35,6 +37,7 @@ export function EnquiryPage({ brand, name, title, description, formTitle, formDe
         eyebrow={`${name} / Contact`}
         title={title}
         description={description}
+        scene="mail"
         actions={
           <>
             <Button asChild size="lg"><a href="#engagement-form">Send an enquiry<ArrowRight className="h-4 w-4" aria-hidden="true" /></a></Button>
@@ -47,6 +50,7 @@ export function EnquiryPage({ brand, name, title, description, formTitle, formDe
         <dl data-stagger className="grid gap-8 md:grid-cols-3">
           {ways.map(way => (
             <div key={way.term} className="border-t-2 border-primary pt-5">
+              <Stage scene={way.badge} className="mb-1 h-[110px] w-[130px] -ml-3" />
               <dt className="font-semibold">{way.term}</dt>
               <dd className="mt-2 text-sm leading-7 text-muted-foreground">{way.text}</dd>
               <dd className="mt-3"><a href={way.href} className="break-all text-sm font-medium text-primary underline-offset-4 hover:underline">{way.label}</a></dd>

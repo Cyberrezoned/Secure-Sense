@@ -17,7 +17,7 @@ export function TechTracks() {
     <>
       <div className={styles.trackGrid}>
         {techTracks.map((track, index) => (
-          <article key={track.id} id={techPathId(track.id)} className={styles.track}>
+          <article key={track.id} id={techPathId(track.id)} data-tilt className={styles.track}>
             <header className={styles.trackHead}>
               <span className={styles.kicker}>Track 0{index + 1}</span>
               <h3>{track.name}</h3>

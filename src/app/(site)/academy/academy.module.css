@@ -28,7 +28,10 @@
 .learning { background: hsl(var(--surface)); border-block: 1px solid hsl(var(--hairline)); }
 .sectionHeading { display: grid; grid-template-columns: 1fr 2fr; gap: 30px; }
 .sectionHeading h2 { font-size: clamp(2rem, 3.8vw, 3.5rem); line-height: 1.1; letter-spacing: -.045em; font-weight: 500; }
-.sectionHeading > div > p { max-width: 640px; margin-top: 22px; font-size: 15px; line-height: 1.9; color: hsl(var(--muted-foreground)); }
+.deskScene { height: 300px; margin-top: 12px; }
+.badgeScene { width: 170px; height: 150px; margin: 12px 0 0 -12px; }
+@media (max-width: 640px) { .deskScene { height: 260px; } }
+.sectionHeading > div:last-child > p { max-width: 640px; margin-top: 22px; font-size: 15px; line-height: 1.9; color: hsl(var(--muted-foreground)); }
 .learningList { margin-top: 48px; border-top: 1px solid hsl(var(--foreground) / .3); }
 .learningRow { display: grid; grid-template-columns: 55px 1fr 1.1fr; gap: 30px; padding-block: 32px; border-bottom: 1px solid hsl(var(--foreground) / .2); }
 .number { color: hsl(var(--primary)); }

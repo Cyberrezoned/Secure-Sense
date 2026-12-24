@@ -49,6 +49,7 @@ export const build: SceneBuilder = () => {
 
   let turn = 0;
   let tilt = 0;
+  let poked = -10;
   return {
     scene, camera, anchors: [] as Vector3[], stillAt: 4.7,
     update(time, delta, pointer) {
@@ -63,7 +64,10 @@ export const build: SceneBuilder = () => {
       const ease = 1 - Math.exp(-delta * 4);
       turn += (pointer.x * .3 - turn) * ease;
       tilt += (pointer.y * .16 - tilt) * ease;
-      root.rotation.set(.08 + tilt, -.62 + Math.sin(time * .35) * .16 + turn, 0);
+      // A tap spins the shield once, with a little overshoot.
+      const spin = MathUtils.clamp((time - poked) / 1.1, 0, 1);
+      const whirl = spin <= 0 || spin >= 1 ? 0 : (1 + 2.70158 * (spin - 1) ** 3 + 1.70158 * (spin - 1) ** 2) * Math.PI * 2;
+      root.rotation.set(.08 + tilt, -.62 + Math.sin(time * .35) * .16 + turn + whirl, 0);
       root.position.y = Math.sin(time * .9) * .05;
     },
     resize(width, height) {
@@ -73,5 +77,6 @@ export const build: SceneBuilder = () => {
       camera.updateProjectionMatrix();
     },
     setTheme() { /* The hero is navy in both themes. */ },
+    poke(time) { poked = time; },
   };
 };

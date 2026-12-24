@@ -102,6 +102,7 @@ export default function PrivacyPage() {
   return (
     <LegalPage
       title="Privacy policy"
+      badge="icon-lock"
       summary="What this website collects, why, who processes it and what you can ask us to do."
       effective="21 December 2026"
       sections={sections}

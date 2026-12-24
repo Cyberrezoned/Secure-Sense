@@ -1,3 +1,4 @@
+import { TiltLayer } from '@/components/tilt-layer';
 import { SiteHeader } from '@/components/site-header';
 import { BrandScope } from '@/components/brand-scope';
 import { SiteFooter } from '@/components/site-footer';
@@ -46,6 +47,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
           {children}
         </main>
         <SiteFooter />
+        <TiltLayer />
       </BrandScope>
       {/* Public pages only, so internal workspaces are never measured. */}
       {process.env.VERCEL === '1' ? <><Analytics /><SpeedInsights /></> : null}

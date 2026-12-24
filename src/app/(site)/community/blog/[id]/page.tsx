@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { ArrowLeft } from 'lucide-react';
 
 import { JsonLd, breadcrumbs } from '@/components/json-ld';
+import { Stage } from '@/components/three/stage';
 import { ShareLinks } from '@/components/share-links';
 import { Button } from '@/components/ui/button';
 import { articles, findArticle, formatArticleDate } from '@/lib/articles';
@@ -56,12 +57,15 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
         </Link>
       </Button>
       <article>
-        <header className="mb-8 border-b border-hairline pb-8">
+        <header className="mb-8 grid gap-6 border-b border-hairline pb-8 md:grid-cols-[minmax(0,1fr)_180px] md:items-end">
+          <div>
           <h1 className="display-1">{article.title}</h1>
           <p className="mt-5 text-sm text-muted-foreground">
             By {article.author}. Published <time dateTime={article.published}>{formatArticleDate(article.published)}</time>,
             updated <time dateTime={article.updated}>{formatArticleDate(article.updated)}</time>.
           </p>
+          </div>
+          <Stage scene="icon-megaphone" className="hidden h-[170px] md:block" />
         </header>
         <p className="lede">{article.intro}</p>
         {article.sections.map(section => (

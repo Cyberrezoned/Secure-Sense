@@ -180,6 +180,7 @@ export const build: SceneBuilder = () => {
   let turn = 0;
   let tilt = 0;
   let facing = .5;
+  let poked = -10;
   const aim = () => {
     const azimuth = facing + turn;
     const height = .56 + tilt;
@@ -197,9 +198,12 @@ export const build: SceneBuilder = () => {
       truck.position.copy(route.getPointAt(at));
       const way = route.getTangentAt(at);
       truck.rotation.y = Math.atan2(-way.z, way.x);
+      // A tap makes the truck hop and the shield spin.
+      const hop = MathUtils.clamp((time - poked) / .6, 0, 1);
+      truck.position.y += Math.sin(hop * Math.PI) * .9;
       wheels.forEach(wheel => { wheel.rotation.z = -time * 8; });
       shield.position.y = 3.35 + Math.sin(time * 1.1) * .08;
-      shield.rotation.y = .35 + Math.sin(time * .5) * .4;
+      shield.rotation.y = .35 + Math.sin(time * .5) * .4 + MathUtils.clamp((time - poked) / 1.2, 0, 1) * Math.PI * 2;
       playButton.scale.setScalar(1 + Math.max(0, Math.sin(time * 1.6)) * .06);
       lights.forEach((light, index) => { (light.material as MeshBasicMaterial).color.setStyle(Math.sin(time * 1.3 + index * 1.7) > -.35 ? '#5fd0ff' : '#1d4f86'); });
       const ease = 1 - Math.exp(-delta * 4);
@@ -231,6 +235,7 @@ export const build: SceneBuilder = () => {
       sky.intensity = dark ? 1.25 : 1.7;
       sun.intensity = dark ? 2.1 : 2.2;
     },
+    poke(time: number) { poked = time; },
   };
   return world;
 };

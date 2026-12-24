@@ -1,4 +1,5 @@
 import { Award, Flame, ShieldCheck } from 'lucide-react';
+import { Stage } from '@/components/three/stage';
 
 import { AccountPanel } from '@/components/learn/account-panel';
 import { AuthScene } from '@/components/learn/auth-scene';
@@ -48,6 +49,7 @@ export default function AccountPage() {
                 </li>
               ))}
             </ul>
+            <Stage scene="icon-key" className="mt-6 hidden h-[160px] w-[200px] lg:block" />
           </div>
         }
       >

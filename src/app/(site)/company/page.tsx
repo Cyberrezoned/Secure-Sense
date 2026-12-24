@@ -6,8 +6,11 @@ import { ArrowRight } from 'lucide-react';
 import { COMPANY_DESCRIPTION, businesses } from '@/lib/company';
 import { pageMetadata } from '@/lib/page-metadata';
 import { JsonLd, breadcrumbs } from '@/components/json-ld';
+import { Stage } from '@/components/three/stage';
 
 export const metadata = pageMetadata('About the Group', COMPANY_DESCRIPTION, '/company');
+
+const BADGES = { '/logistics': 'icon-truck', '/cybersecurity': 'icon-shield', '/academy': 'icon-screen' } as const;
 
 export default function CompanyPage() {
   return (
@@ -19,6 +22,7 @@ export default function CompanyPage() {
           <h1 className="editorial-title">SuleZeen.</h1>
           <p className="max-w-xl text-xl leading-relaxed text-muted-foreground md:text-2xl">{COMPANY_DESCRIPTION}</p>
         </div>
+        <Stage scene="group" className="mt-10 h-[360px] sm:h-[420px] lg:h-[520px]" labels={businesses.map(({ name, href }) => ({ text: name, href }))} />
         <p className="mt-12 flex flex-wrap items-baseline justify-between gap-4 border-t border-hairline pt-6 text-sm text-muted-foreground">Lagos, Nigeria<Link href="/investors" className="text-link">Group bio for investors<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link></p>
       </section>
 
@@ -29,6 +33,7 @@ export default function CompanyPage() {
             {businesses.map(item => (
               <article key={item.name} className="grid gap-6 border-b border-hairline py-10 md:grid-cols-[1fr_1.4fr] md:gap-12 lg:py-12">
                 <div>
+                  <Stage scene={BADGES[item.href]} className="h-[130px] w-[150px] -ml-3" />
                   <h3 className="max-w-sm font-headline text-2xl font-semibold leading-tight md:text-3xl"><CyberText>{item.name}</CyberText></h3>
                   <p className="mt-3 text-sm text-muted-foreground">{item.category}</p>
                 </div>

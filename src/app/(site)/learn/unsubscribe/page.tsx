@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
+import { Stage } from '@/components/three/stage';
 import { Button } from '@/components/ui/button';
 
 export const metadata: Metadata = {
@@ -16,7 +17,10 @@ export default async function UnsubscribePage({ searchParams }: Props) {
 
   return (
     <div className="shell max-w-xl py-14 md:py-20">
-      <h1 className="display-2">Course emails.</h1>
+      <div className="flex items-center justify-between gap-4">
+        <h1 className="display-2">Course emails.</h1>
+        <Stage scene="icon-envelope" className="hidden h-[140px] w-[150px] shrink-0 sm:block" />
+      </div>
       {done ? (
         <p className="lede mt-5">Done. We will not send you any more course follow-up emails. Sign-in links still arrive when you ask for one.</p>
       ) : valid ? (

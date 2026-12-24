@@ -113,6 +113,7 @@ export default function CybersecurityPage() {
           <div>
             <h2 id="delivery-model-title">How we deliver</h2>
             <p className={styles.intro}>Work moves through four stages, so you know what happens next and who owns it.</p>
+            <Stage scene="icon-lock" className="mt-6 h-[150px] w-[170px] -ml-3" />
           </div>
           <ol className={`${styles.rows} ${styles.numbered}`}>
             {stages.map(stage => <li key={stage.name}><h3>{stage.name}</h3><p>{stage.text}</p></li>)}
@@ -146,7 +147,10 @@ export default function CybersecurityPage() {
 
       <section className={styles.section} aria-labelledby="resources-title">
         <div className={`shell ${styles.split}`}>
-          <h2 id="resources-title">Research and tools</h2>
+          <div>
+            <h2 id="resources-title">Research and tools</h2>
+            <Stage scene="icon-magnifier" className="mt-6 h-[150px] w-[170px] -ml-3" />
+          </div>
           <dl className={styles.rows}>
             {resources.map(item => <div key={item.name}><dt><Link href={item.href}>{item.name}</Link></dt><dd>{item.text}</dd></div>)}
           </dl>

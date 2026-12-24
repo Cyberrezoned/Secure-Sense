@@ -3,6 +3,7 @@ import { ArrowRight, ArrowUpRight } from 'lucide-react';
 
 import { DeliveryAchievements } from '@/components/company/delivery-achievements';
 import { JsonLd, breadcrumbs } from '@/components/json-ld';
+import { Stage } from '@/components/three/stage';
 import { ShareLinks } from '@/components/share-links';
 import { SULEZEEN_MVP_URL } from '@/lib/company';
 import { CALL_HREF, emailHref } from '@/lib/contact';
@@ -26,6 +27,7 @@ export default function InvestorsPage() {
       <section className="shell editorial-section">
         <p className="section-index">For investors</p>
         <h1 className="editorial-title mt-8 max-w-4xl">One Nigerian group. Three technology businesses.</h1>
+        <Stage scene="group" className="mt-10 h-[300px] sm:h-[380px] lg:h-[460px]" />
         <div className="mt-10 max-w-3xl space-y-6 text-lg leading-relaxed text-muted-foreground">
           {investorBio.long.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
         </div>
@@ -37,7 +39,10 @@ export default function InvestorsPage() {
 
       <section className="border-y border-hairline bg-surface">
         <div className="shell editorial-section">
-          <h2 className="display-2">The group at a glance.</h2>
+          <div className="flex items-center justify-between gap-6">
+            <h2 className="display-2">The group at a glance.</h2>
+            <Stage scene="icon-globe" className="h-[150px] w-[170px] shrink-0" />
+          </div>
           <dl className="mt-10 border-t border-hairline">
             {investorBio.facts.map(([term, detail]) => (
               <div key={term} className="grid gap-2 border-b border-hairline py-6 md:grid-cols-[14rem_1fr] md:gap-8">

@@ -13,6 +13,8 @@ import { pageMetadata } from '@/lib/page-metadata';
 
 export const metadata = pageMetadata('Technology Group: Logistics, Cybersecurity and Training in Nigeria', COMPANY_DESCRIPTION, '/');
 
+const BADGES = { '/logistics': 'icon-truck', '/cybersecurity': 'icon-shield', '/academy': 'icon-screen' } as const;
+
 export default function HomePage() {
   return (
     <div data-motion-area="home">
@@ -42,6 +44,7 @@ export default function HomePage() {
             {businesses.map(item => (
               <article key={item.href} className="grid gap-6 border-b border-foreground/20 py-10 lg:grid-cols-[1fr_1.1fr_1fr] lg:gap-14">
                 <div>
+                  <Stage scene={BADGES[item.href]} className="h-[130px] w-[150px] -ml-3" />
                   <h3 className="text-2xl font-semibold sm:text-3xl"><CyberText>{item.name}</CyberText></h3>
                   <p className="mt-3 text-sm text-muted-foreground">For {item.audience.charAt(0).toLowerCase() + item.audience.slice(1)}</p>
                 </div>

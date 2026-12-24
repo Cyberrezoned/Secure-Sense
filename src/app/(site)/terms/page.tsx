@@ -66,6 +66,7 @@ export default function TermsPage() {
   return (
     <LegalPage
       title="Terms of use"
+      badge="icon-document"
       summary="The rules for using this website, its tools and its published material."
       effective="28 November 2026"
       sections={sections}
