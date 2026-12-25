@@ -13,7 +13,6 @@ import { pageMetadata } from '@/lib/page-metadata';
 
 type StepPageProps = { params: Promise<{ course: string; step: string }> };
 
-export const dynamicParams = false;
 export const generateStaticParams = () =>
   courses.flatMap(course => courseSteps(course).map(step => ({ course: course.slug, step: step.slug })));
 

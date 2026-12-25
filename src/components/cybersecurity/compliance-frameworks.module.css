@@ -14,3 +14,6 @@
 .note { border-top: 1px solid #d8e3ef; padding-top: 18px; color: #51667f; font-size: 11px; line-height: 1.6; }
 .panel button:focus-visible, .panel a:focus-visible { outline: 2px solid #0069cc; outline-offset: 4px; }
 @media (max-width: 480px) { .tabs { gap: 5px; } .tabs button { font-size: 8px; } .logo { height: 32px; } .stage { min-height: 280px; } .top { align-items: start; font-size: 10px; } }
+
+/* Tab pill glide: a white card slides to the chosen framework. */
+.tabs { --glide-bg: #fff; --glide-radius: 8px; --glide-shadow: 0 4px 16px #08233f14; }

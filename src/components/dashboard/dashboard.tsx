@@ -252,7 +252,8 @@ export function Dashboard({ lab, data }: { lab?: Lab; data: DashboardData }) {
         aria-pressed={dark}
         onClick={() => setTheme(dark ? 'light' : 'dark')}
       >
-        {dark ? <Moon size={18} /> : <Sun size={18} />}
+        {/* Toggle squash: the icon lands with a squash each time the theme flips. */}
+        <span key={String(dark)} className="toggle-squash grid place-items-center">{dark ? <Moon size={18} /> : <Sun size={18} />}</span>
       </button>
     );
   }
@@ -379,7 +380,7 @@ export function Dashboard({ lab, data }: { lab?: Lab; data: DashboardData }) {
           </div>
           {tab === 'Home' && (
             <>
-              <div className="subjects" aria-label="Subjects">
+              <div className="subjects" data-glide aria-label="Subjects">
                 {subjects.map((name, i) => {
                   const Icon = subjectIcons[i] ?? BookOpen;
                   return (

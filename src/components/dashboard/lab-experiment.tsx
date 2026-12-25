@@ -17,7 +17,7 @@ export function LabExperiment({ lab, completed, finish }: { lab: Lab; completed:
       </figure>
       <fieldset>
         <legend>{lab.prompt}</legend>
-        <div className="answers">
+        <div className="answers" data-glide>
           {lab.options.map((option, index) => (
             <button key={option.label} aria-pressed={selected === index} onClick={() => setSelected(index)}>{option.label}</button>
           ))}

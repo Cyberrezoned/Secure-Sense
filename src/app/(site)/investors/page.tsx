@@ -45,7 +45,7 @@ export default function InvestorsPage() {
           </div>
           <dl className="mt-10 border-t border-hairline">
             {investorBio.facts.map(([term, detail]) => (
-              <div key={term} className="grid gap-2 border-b border-hairline py-6 md:grid-cols-[14rem_1fr] md:gap-8">
+              <div key={term} data-swing className="grid gap-2 border-b border-hairline py-6 md:grid-cols-[14rem_1fr] md:gap-8">
                 <dt className="text-sm font-semibold">{term}</dt>
                 <dd className="max-w-3xl text-sm leading-7 text-muted-foreground">{detail}</dd>
               </div>

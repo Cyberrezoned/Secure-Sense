@@ -36,7 +36,7 @@ export function ComplianceFrameworks() {
   const item = frameworks[active];
   return <div ref={root} className={styles.panel} aria-label="Regulatory and compliance practices">
     <div className={styles.top}><span>Regulatory &amp; compliance practices</span><button type="button" onClick={() => setPaused(value => !value)} disabled={reduced}>{reduced ? 'Motion reduced' : paused ? 'Play rotation' : 'Pause rotation'}</button></div>
-    <div className={styles.tabs} aria-label="Select a framework">
+    <div className={styles.tabs} data-glide aria-label="Select a framework">
       {frameworks.map((framework, index) => <button type="button" key={framework.name} aria-pressed={active === index} onClick={() => { setActive(index); setPaused(true); }} style={{ borderColor: active === index ? framework.color : undefined }}>
         <span className={styles.logo} style={{ aspectRatio: `${framework.crop[2]} / ${framework.crop[3]}` }}>
           {/* Display only the supplied mark, without redrawing or recolouring it. */}

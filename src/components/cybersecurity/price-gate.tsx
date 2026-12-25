@@ -69,7 +69,7 @@ export function PriceForm({ id, service }: { id: string; service?: string }) {
         <label htmlFor={`${id}-email`}>Enter your work email to view prices</label>
         <div className={styles.gateRow}>
           <input id={`${id}-email`} name="email" type="email" value={email} onChange={event => setEmail(event.target.value)} required maxLength={254} autoComplete="email" placeholder="you@company.com" aria-describedby={`${id}-note`} aria-invalid={state.error ? true : undefined} />
-          <button type="submit" disabled={pending}>{pending ? 'Checking…' : 'View prices'}</button>
+          <button type="submit" disabled={pending} data-progress={pending || undefined} className="progress-button">{pending ? 'Checking…' : 'View prices'}</button>
         </div>
         {state.error && <p role="alert" className={styles.gateError}>{state.error} <a href={emailHref('Price request', 'Hello ZeenTheCyber,\n\nPlease send me your service prices.')}>Email us instead</a></p>}
         <p id={`${id}-note`} className={styles.note}>We use your email to follow up on this request. It does not add you to a newsletter. See our <a href="/privacy">privacy policy</a>.</p>

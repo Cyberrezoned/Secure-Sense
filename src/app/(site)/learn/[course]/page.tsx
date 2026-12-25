@@ -1,4 +1,5 @@
 import { Stage } from '@/components/three/stage';
+import { SaveCourse } from '@/components/learn/save-course';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -13,7 +14,6 @@ import { SITE_URL } from '@/lib/site';
 
 type CoursePageProps = { params: Promise<{ course: string }> };
 
-export const dynamicParams = false;
 export const generateStaticParams = () => courses.map(course => ({ course: course.slug }));
 
 export async function generateMetadata({ params }: CoursePageProps): Promise<Metadata> {
@@ -61,7 +61,10 @@ export default async function CoursePage({ params }: CoursePageProps) {
       <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground"><Link href="/learn" className="underline underline-offset-4">Courses</Link></nav>
       <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,48rem)_1fr] lg:items-center">
       <header className="max-w-3xl">
-        <h1 className="display-1">{course.title}</h1>
+        <div className="flex items-start gap-2">
+          <h1 className="display-1">{course.title}</h1>
+          <SaveCourse slug={course.slug} title={course.title} />
+        </div>
         <p className="lede mt-5">{course.summary}</p>
         {requires ? <p className="mt-5 text-sm font-semibold">Advanced course. Opens after you finish <Link href={`/learn/${requires.slug}`} className="underline underline-offset-4">{requires.title}</Link>.</p> : null}
         <p className="mt-5 text-sm">{course.level}. Free. {lessonCount(course)} lessons, about {studyHours(course)} hours with activities. {course.audience}</p>

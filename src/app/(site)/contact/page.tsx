@@ -27,7 +27,7 @@ export default function ContactPage() {
         <h2 id="teams-title" className="display-2">Contact a business directly</h2>
         <ul className="mt-8 border-t border-hairline">
           {businesses.map(item => (
-            <li key={item.href} className="grid gap-3 border-b border-hairline py-6 md:grid-cols-[1fr_1.4fr_auto] md:items-center md:gap-8">
+            <li key={item.href} data-swing className="grid gap-3 border-b border-hairline py-6 md:grid-cols-[1fr_1.4fr_auto] md:items-center md:gap-8">
               <p className="text-xl font-semibold"><CyberText>{item.name}</CyberText></p>
               <p className="text-sm leading-7 text-muted-foreground">{item.summary}</p>
               <Link href={`${item.href}/contact`} className="text-link" aria-label={`Contact ${item.name}`}>Contact<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>

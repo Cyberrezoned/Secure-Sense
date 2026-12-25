@@ -980,3 +980,9 @@
     gap: 7px;
   }
 }
+
+/* Tab pill glide for the subject row. */
+.subjects { --glide-bg: #285e43; --glide-radius: 24px; }
+.dark .subjects { --glide-bg: #afd1aa; }
+
+.experiment .answers { --glide-bg: var(--tint); --glide-radius: 8px; }

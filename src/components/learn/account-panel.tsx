@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { HoldButton } from '@/components/hold-button';
 import Link from 'next/link';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowLeft, ArrowRight, BadgeCheck, LogOut, MailCheck, PartyPopper } from 'lucide-react';
@@ -355,16 +356,20 @@ export function AccountPanel({ courses }: { courses: CourseSummary[] }) {
             onClick={toggleEmails}
             className={`relative h-8 w-14 shrink-0 rounded-full transition-colors disabled:opacity-50 ${emails ? 'bg-[#192820]' : 'bg-[#c3cec5]'}`}
           >
-            <span className={`absolute top-1 h-6 w-6 rounded-full transition-all ${emails ? 'left-7 bg-[#bdf35c]' : 'left-1 bg-white'}`} />
+            {/* Toggle squash: the knob squashes each time it slides. */}
+            <span key={String(emails)} className={`toggle-squash absolute top-1 h-6 w-6 rounded-full transition-all ${emails ? 'left-7 bg-[#bdf35c]' : 'left-1 bg-white'}`} />
           </button>
         </div>
         <div className="mt-5 border-t border-[#e3e7df] pt-5">
           <p className="font-bold">Delete your account</p>
           <p className="text-sm leading-6 text-[#526054]">Removes your account, saved progress, project submissions and email settings. This cannot be undone.</p>
           <div className="mt-3 flex flex-wrap gap-3">
-            <button type="button" disabled={busy} onClick={deleteAccount} className={`min-h-11 rounded-xl px-4 text-sm font-bold ${confirmDelete ? 'bg-[#b42318] text-white' : 'border-2 border-[#c3cec5] hover:border-[#b42318] hover:text-[#b42318]'}`}>
-              {confirmDelete ? 'Yes, delete everything' : 'Delete account'}
-            </button>
+            {/* Second step is a hold to confirm, so the account is never deleted by a slip of the finger. */}
+            {confirmDelete ? (
+              <HoldButton styled={false} disabled={busy} onConfirm={deleteAccount} doneLabel="Deleting…" className="min-h-11 rounded-xl bg-[#7a1a12] px-4 text-sm font-bold text-white">Hold to delete everything</HoldButton>
+            ) : (
+              <button type="button" disabled={busy} onClick={deleteAccount} className="min-h-11 rounded-xl border-2 border-[#c3cec5] px-4 text-sm font-bold hover:border-[#b42318] hover:text-[#b42318]">Delete account</button>
+            )}
             {confirmDelete ? <button type="button" className="auth-link" onClick={() => setConfirmDelete(false)}>Cancel</button> : null}
           </div>
         </div>
@@ -412,7 +417,7 @@ export function AccountPanel({ courses }: { courses: CourseSummary[] }) {
               <Field id="auth-password" label="Password">
                 <PasswordInput id="auth-password" required autoComplete="current-password" value={password} onChange={event => setPassword(event.target.value)} />
               </Field>
-              <button type="submit" className="auth-primary" disabled={busy}>{busy ? 'Signing in…' : 'Sign in'}<ArrowRight className="h-5 w-5" aria-hidden="true" /></button>
+              <button type="submit" className="auth-primary progress-button" data-progress={busy || undefined} disabled={busy}>{busy ? 'Signing in…' : 'Sign in'}<ArrowRight className="h-5 w-5" aria-hidden="true" /></button>
               <div className="flex flex-wrap justify-between gap-3 pt-1">
                 <button type="button" className="auth-link" onClick={() => go('code')}>Email me a sign-in code</button>
                 <button type="button" className="auth-link" onClick={() => go('forgot')}>Forgot password?</button>
@@ -431,7 +436,7 @@ export function AccountPanel({ courses }: { courses: CourseSummary[] }) {
                 <input type="checkbox" required className="mt-1 h-4 w-4 accent-[#192820]" checked={consent} onChange={event => setConsent(event.target.checked)} />
                 <span>I am 18 or older, or my parent or guardian agrees, and I have read the <Link href="/privacy" className="underline underline-offset-4">privacy policy</Link>.</span>
               </label>
-              <button type="submit" className="auth-primary" disabled={busy}>{busy ? 'Creating your account…' : 'Create account'}<ArrowRight className="h-5 w-5" aria-hidden="true" /></button>
+              <button type="submit" className="auth-primary progress-button" data-progress={busy || undefined} disabled={busy}>{busy ? 'Creating your account…' : 'Create account'}<ArrowRight className="h-5 w-5" aria-hidden="true" /></button>
               <p className="text-xs text-[#526054]">We email you a 6-digit code to verify your address before your account is active.</p>
             </form>
           ) : mode === 'verify' || mode === 'code-verify' ? (
@@ -446,7 +451,7 @@ export function AccountPanel({ courses }: { courses: CourseSummary[] }) {
               </div>
               {mode === 'verify' && !email ? emailField : null}
               <OtpInput value={code} onChange={setCode} disabled={busy} labelledBy="otp-heading" />
-              <button type="submit" className="auth-primary" disabled={busy || code.length !== 6}>{busy ? 'Checking…' : mode === 'verify' ? 'Verify and activate' : 'Sign in'}<BadgeCheck className="h-5 w-5" aria-hidden="true" /></button>
+              <button type="submit" className="auth-primary progress-button" data-progress={busy || undefined} disabled={busy || code.length !== 6}>{busy ? 'Checking…' : mode === 'verify' ? 'Verify and activate' : 'Sign in'}<BadgeCheck className="h-5 w-5" aria-hidden="true" /></button>
               <p className="text-sm">No email? Check spam, then {resendButton}.</p>
             </form>
           ) : mode === 'code' || mode === 'forgot' ? (
@@ -455,7 +460,7 @@ export function AccountPanel({ courses }: { courses: CourseSummary[] }) {
               <h2 className="text-xl font-black">{mode === 'code' ? 'Sign in with a code' : 'Reset your password'}</h2>
               <p className="text-sm leading-6 text-[#526054]">{mode === 'code' ? 'We email you a 6-digit code. No password needed.' : 'We email you a 6-digit code, then you choose a new password.'}</p>
               {emailField}
-              <button type="submit" className="auth-primary" disabled={busy}>{busy ? 'Sending…' : 'Email me a code'}<ArrowRight className="h-5 w-5" aria-hidden="true" /></button>
+              <button type="submit" className="auth-primary progress-button" data-progress={busy || undefined} disabled={busy}>{busy ? 'Sending…' : 'Email me a code'}<ArrowRight className="h-5 w-5" aria-hidden="true" /></button>
               <button type="button" className="auth-link" onClick={() => go(mode === 'code' ? 'code-verify' : 'reset')}>I already have a code</button>
             </form>
           ) : mode === 'reset' ? (
@@ -467,7 +472,7 @@ export function AccountPanel({ courses }: { courses: CourseSummary[] }) {
               <Field id="auth-reset-password" label="New password" hint={`At least ${MIN_PASSWORD} characters.`}>
                 <PasswordInput id="auth-reset-password" required minLength={MIN_PASSWORD} autoComplete="new-password" value={password} onChange={event => setPassword(event.target.value)} />
               </Field>
-              <button type="submit" className="auth-primary" disabled={busy || code.length !== 6}>{busy ? 'Saving…' : 'Save new password'}<ArrowRight className="h-5 w-5" aria-hidden="true" /></button>
+              <button type="submit" className="auth-primary progress-button" data-progress={busy || undefined} disabled={busy || code.length !== 6}>{busy ? 'Saving…' : 'Save new password'}<ArrowRight className="h-5 w-5" aria-hidden="true" /></button>
               <p className="text-sm">No email? Check spam, then {resendButton}.</p>
             </form>
           ) : (
@@ -476,7 +481,7 @@ export function AccountPanel({ courses }: { courses: CourseSummary[] }) {
               <Field id="auth-recover-password" label="New password" hint={`At least ${MIN_PASSWORD} characters.`}>
                 <PasswordInput id="auth-recover-password" required minLength={MIN_PASSWORD} autoComplete="new-password" value={password} onChange={event => setPassword(event.target.value)} />
               </Field>
-              <button type="submit" className="auth-primary" disabled={busy}>{busy ? 'Saving…' : 'Save new password'}<ArrowRight className="h-5 w-5" aria-hidden="true" /></button>
+              <button type="submit" className="auth-primary progress-button" data-progress={busy || undefined} disabled={busy}>{busy ? 'Saving…' : 'Save new password'}<ArrowRight className="h-5 w-5" aria-hidden="true" /></button>
             </form>
           )}
         </motion.div>

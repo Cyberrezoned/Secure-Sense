@@ -42,7 +42,7 @@ export default function HomePage() {
           <h2 id="businesses-title" className="display-2 max-w-3xl">Go straight to the business you need.</h2>
           <div className="mt-10 border-t border-foreground/20" data-stagger="fade">
             {businesses.map(item => (
-              <article key={item.href} className="grid gap-6 border-b border-foreground/20 py-10 lg:grid-cols-[1fr_1.1fr_1fr] lg:gap-14">
+              <article key={item.href} data-swing className="grid gap-6 border-b border-foreground/20 py-10 lg:grid-cols-[1fr_1.1fr_1fr] lg:gap-14">
                 <div>
                   <Stage scene={BADGES[item.href]} className="h-[130px] w-[150px] -ml-3" />
                   <h3 className="text-2xl font-semibold sm:text-3xl"><CyberText>{item.name}</CyberText></h3>
@@ -75,7 +75,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <div className="shell pb-12"><CtaBanner eyebrow="Work with SuleZeen" title="Partner with the group." description="For partnerships, investment and work that involves more than one of our businesses." primaryHref="/contact" primaryLabel="Contact the group" secondaryHref="/investors" secondaryLabel="For investors" /></div>
+      <div className="shell pb-12"><CtaBanner title="Partner with the group." description="For partnerships, investment and work that involves more than one of our businesses." primaryHref="/contact" primaryLabel="Contact the group" secondaryHref="/investors" secondaryLabel="For investors" /></div>
     </div>
   );
 }

@@ -12,7 +12,7 @@ export function ContactBand({ title, emailLink, whatsappLink }: { title: string;
         <div>
           <h2 id="contact-title">{title}</h2>
           <p>Tell us what you need, your deadline and who is asking for it. We scope the work with you on a free 15-minute call, then send a fixed quote.</p>
-          <div className={styles.actions}><Link href={SECURITY_CONTACT_PATH} className={styles.button}>Contact our team</Link></div>
+          <div className={styles.actions}><Link href={SECURITY_CONTACT_PATH} className={styles.button} data-magnetic>Contact our team</Link></div>
         </div>
         <dl>
           <div><dt>Email</dt><dd><a href={emailLink}>{CONTACT_EMAIL}</a></dd></div>

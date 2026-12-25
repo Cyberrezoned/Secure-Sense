@@ -44,7 +44,9 @@ export interface ButtonProps
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, variant, size, asChild = false, ...props }, ref) => {
     const Comp = asChild ? Slot : 'button';
-    return <Comp className={cn(buttonVariants({ variant, size, className }))} ref={ref} {...props} />;
+    // Solid primary buttons lean slightly toward the mouse (see interaction-layer.tsx).
+    const magnetic = (variant ?? 'default') === 'default' && size !== 'icon' ? true : undefined;
+    return <Comp className={cn(buttonVariants({ variant, size, className }))} ref={ref} data-magnetic={magnetic} {...props} />;
   }
 );
 Button.displayName = 'Button';

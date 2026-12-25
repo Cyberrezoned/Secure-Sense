@@ -4,7 +4,6 @@ import { Dashboard } from '@/components/dashboard/dashboard';
 import { dashboardData, labs } from '@/data/courses';
 import { pageMetadata } from '@/lib/page-metadata';
 
-export const dynamicParams = false;
 
 export function generateStaticParams() {
   return labs.map(({ slug }) => ({ slug }));

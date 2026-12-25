@@ -1,5 +1,7 @@
 import { TiltLayer } from '@/components/tilt-layer';
+import { InteractionLayer } from '@/components/interaction-layer';
 import { SiteHeader } from '@/components/site-header';
+import { buildSearchIndex } from '@/lib/search-index';
 import { BrandScope } from '@/components/brand-scope';
 import { SiteFooter } from '@/components/site-footer';
 import { Analytics } from '@vercel/analytics/next';
@@ -10,6 +12,7 @@ import { COMPANY_DESCRIPTION, businesses } from '@/lib/company';
 import { securityServices } from '@/lib/services';
 import { CONTACT_EMAIL, WHATSAPP_NUMBER } from '@/lib/contact';
 import './public-motion.css';
+import '../micro-interactions.css';
 
 /** Public marketing chrome. */
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
@@ -42,12 +45,13 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
         Skip to content
       </a>
       <BrandScope>
-        <SiteHeader />
+        <SiteHeader searchItems={buildSearchIndex()} />
         <main id="main" tabIndex={-1} className="flex-1">
           {children}
         </main>
         <SiteFooter />
         <TiltLayer />
+        <InteractionLayer />
       </BrandScope>
       {/* Public pages only, so internal workspaces are never measured. */}
       {process.env.VERCEL === '1' ? <><Analytics /><SpeedInsights /></> : null}

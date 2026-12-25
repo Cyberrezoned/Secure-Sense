@@ -18,3 +18,15 @@
   .stage:has(.tag) .toggle { top: 0; bottom: auto; }
 }
 @media (prefers-reduced-motion: reduce) { .stage canvas { transition: none; } }
+/* Skeleton handoff: a soft shimmering shape holds the space while the scene loads, then fades as the model fades in.
+   If the scene never loads (no WebGL), the shimmer gives up after a few seconds. */
+.stage::before {
+  content: ""; position: absolute; inset: 14% 20%; border-radius: 42%; pointer-events: none;
+  background: hsl(var(--foreground) / .045) linear-gradient(100deg, transparent 30%, hsl(var(--foreground) / .07) 50%, transparent 70%) 0 0 / 200% 100%;
+  opacity: 1; transition: opacity .6s ease;
+  animation: sweep 1.3s linear infinite, give-up .5s ease 10s forwards;
+}
+.stage[data-ready]::before { opacity: 0; animation: none; }
+@keyframes sweep { from { background-position: 150% 0; } to { background-position: -50% 0; } }
+@keyframes give-up { to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .stage::before { animation: give-up .5s ease 10s forwards; } }

@@ -5,7 +5,7 @@ import { CyberText } from '@/components/cybersecurity/cyber-logo';
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useState } from 'react';
+import { useState, type CSSProperties } from 'react';
 import { Menu } from 'lucide-react';
 import { motion } from 'motion/react';
 
@@ -13,6 +13,8 @@ import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { BrandLockup } from '@/components/brand-lockup';
 import { ThemeToggle } from '@/components/theme-toggle';
+import { SearchExpand } from '@/components/search-expand';
+import type { SearchItem } from '@/lib/search-index';
 import { cn } from '@/lib/utils';
 import { brandForPath } from '@/lib/brand-scope';
 import { brandMenus } from '@/lib/brand-menus';
@@ -25,11 +27,18 @@ function isActive(pathname: string, { href, label }: { href: string; label: stri
   return pathname === href || label !== 'Overview' && pathname.startsWith(`${href}/`);
 }
 
-export function SiteHeader() {
+export function SiteHeader({ searchItems = [] }: { searchItems?: SearchItem[] }) {
   const pathname = usePathname();
   const { nav: navItems, contact } = brandMenus[brandForPath(pathname)];
   const [open, setOpen] = useState(false);
   const reduced = usePrefersReducedMotion();
+  // Origin-aware menu: where the menu button sits, relative to the menu panel, so the panel grows out of it.
+  const [origin, setOrigin] = useState<CSSProperties>({});
+  const rememberOrigin = (button: HTMLElement) => {
+    const box = button.getBoundingClientRect();
+    const width = Math.min(window.innerWidth * .86, 384);
+    setOrigin({ '--ox': `${box.left + box.width / 2 - (window.innerWidth - width)}px`, '--oy': `${box.top + box.height / 2}px` } as CSSProperties);
+  };
 
   return (
     <header className="sticky top-0 z-50 border-b border-hairline bg-background/85 backdrop-blur-md supports-[backdrop-filter]:bg-surface">
@@ -66,9 +75,10 @@ export function SiteHeader() {
         </div>
 
         <div className="hidden items-center gap-3 lg:flex">
+          <SearchExpand items={searchItems} />
           <ThemeToggle />
           <Link href={contact.href} className="nav-link hidden xl:inline-flex">Contact</Link>
-          <Button asChild size="sm">
+          <Button asChild size="sm" data-magnetic>
             <a href={CALL_HREF}>Book a call</a>
           </Button>
         </div>
@@ -77,14 +87,15 @@ export function SiteHeader() {
           <ThemeToggle />
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>
-              <Button variant="outline" size="icon" aria-label="Open navigation">
+              <Button variant="outline" size="icon" aria-label="Open navigation" onPointerDown={event => rememberOrigin(event.currentTarget)} onKeyDown={event => rememberOrigin(event.currentTarget)}>
                 <Menu className="h-4 w-4" />
               </Button>
             </SheetTrigger>
-            <SheetContent side="right" className="w-[86vw] max-w-sm border-hairline p-0">
+            <SheetContent side="right" className="origin-menu w-[86vw] max-w-sm border-hairline p-0" style={origin}>
               <div className="flex h-full flex-col p-6">
                 <SheetTitle className="sr-only">Navigation</SheetTitle>
                 <BrandLockup onNavigate={() => setOpen(false)} />
+                <div className="mt-6"><SearchExpand items={searchItems} alwaysOpen onNavigate={() => setOpen(false)} /></div>
 
                 <nav aria-label="Main" className="public-menu mt-8 flex flex-col">
                   {navItems.map((item) => (

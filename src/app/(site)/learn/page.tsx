@@ -3,6 +3,7 @@ import { ArrowRight, Lock } from 'lucide-react';
 
 import { JsonLd, breadcrumbs } from '@/components/json-ld';
 import { Stage } from '@/components/three/stage';
+import { SaveCourse, SavedCourses } from '@/components/learn/save-course';
 import { courses, findCourse, lessonCount, studyHours } from '@/lib/learn';
 import type { Course } from '@/lib/learn/types';
 import { pageMetadata } from '@/lib/page-metadata';
@@ -20,7 +21,10 @@ function CourseCard({ course }: { course: Course }) {
   const required = course.requires ? findCourse(course.requires) : undefined;
   return (
     <article data-tilt className="surface flex flex-col p-7 sm:p-9">
-      <p className="section-index">{course.level} / Free</p>
+      <div className="-mr-3 -mt-3 flex items-start justify-between gap-3">
+        <p className="section-index pt-3">{course.level} / Free</p>
+        <SaveCourse slug={course.slug} title={course.title} />
+      </div>
       <h3 className="mt-5 font-headline text-3xl font-semibold">{course.title}</h3>
       <p className="mt-4 leading-8 text-muted-foreground">{course.tagline}</p>
       {required ? (
@@ -48,6 +52,8 @@ export default function LearnPage() {
         </div>
         <Stage scene="books" className="h-[280px] sm:h-[340px] lg:h-[420px]" />
       </section>
+
+      <SavedCourses courses={courses.map(({ slug, title }) => ({ slug, title }))} />
 
       <section className="shell pb-16 md:pb-20" aria-labelledby="intro-courses">
         <h2 id="intro-courses" className="font-headline text-3xl font-semibold">Start here</h2>

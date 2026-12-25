@@ -1,7 +1,7 @@
 ﻿.studio { --studio-accent: #bdf35c; --studio-ink: #192820; --studio-paper: #f4f3eb; }
 .masthead { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-block: 16px; border-top: 1px solid hsl(var(--foreground) / .35); border-bottom: 1px solid hsl(var(--foreground) / .2); font-size: 14px; }
 .masthead strong { margin-left: 12px; font-weight: 500; }
-.masthead > span, .kicker, .boardTop, .boardCaption, .number, .output > span, .note, .formats, .subjectStrip { font-family: monospace; font-size: 11px; line-height: 1.7; letter-spacing: .04em; }
+.masthead > span, .kicker, .boardTop, .boardCaption, .number, .output > span, .note, .formats { font-family: monospace; font-size: 11px; line-height: 1.7; letter-spacing: .04em; }
 .masthead > span, .kicker, .output > span { text-transform: uppercase; }
 .masthead > span { color: hsl(var(--muted-foreground)); }
 .hero { display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; gap: 7%; padding-block: 64px; }
@@ -24,7 +24,6 @@
 .timeline > div { display: flex; flex-direction: column; gap: 9px; padding: 12px 10px; background: #304637; font-size: 12px; }
 .timeline span { font-family: monospace; color: var(--studio-accent); font-size: 10px; }
 .boardCaption { margin-top: 18px; color: #b9c8bb; font-size: 9px; }
-.subjectStrip { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 25px; border-top: 1px solid hsl(var(--foreground) / .2); padding-top: 22px; text-transform: uppercase; }
 .learning { background: hsl(var(--surface)); border-block: 1px solid hsl(var(--hairline)); }
 .sectionHeading { display: grid; grid-template-columns: 1fr 2fr; gap: 30px; }
 .sectionHeading h2 { font-size: clamp(2rem, 3.8vw, 3.5rem); line-height: 1.1; letter-spacing: -.045em; font-weight: 500; }
@@ -71,7 +70,7 @@
 .formats { display: flex; flex-wrap: wrap; gap: 9px 20px; margin-top: 26px; }
 .formats span { border-bottom: 1px solid hsl(var(--foreground) / .2); padding-bottom: 8px; }
 @media (max-width: 900px) { .hero { grid-template-columns: 1fr 1fr; gap: 35px; } .title { font-size: 4rem; } .composition { padding: 17px; } .boardTop { font-size: 9px; } .storyFrame { padding: 20px; min-height: 250px; } .storyFrame p { font-size: 3rem; } .learningRow { grid-template-columns: 30px 1fr 1.1fr; gap: 20px; } }
-@media (max-width: 640px) { .masthead > span { font-size: 9px; } .hero { grid-template-columns: 1fr; padding-block: 38px; gap: 42px; } .title { font-size: clamp(3.2rem, 13vw, 4.5rem); } .composition { transform: none; margin-right: 8px; } .storyFrame p { font-size: 3.5rem; } .subjectStrip { font-size: 9px; justify-content: flex-start; } .sectionHeading, .awarenessGrid, .remixOutput { grid-template-columns: 1fr; gap: 25px; } .learningRow { grid-template-columns: 25px 1fr; gap: 14px; } .learningRow > div:last-child { grid-column: 2; } .learningRow h3 { font-size: 23px; } .brief { grid-template-columns: 1fr; padding: 23px; } .brief .note { grid-column: 1; } .formatButtons { grid-template-columns: 1fr 1fr; } .formatButtons button { min-height: 66px; font-size: 11px; padding: 14px; } .formatButtons button:nth-child(2) { border-right: 0; } .formatButtons button:nth-child(-n+2) { border-bottom: 1px solid hsl(var(--foreground) / .2); } .remixOutput { padding: 26px 23px; min-height: 0; } .awarenessGrid { margin-top: 30px; gap: 35px; } }
+@media (max-width: 640px) { .masthead > span { font-size: 9px; } .hero { grid-template-columns: 1fr; padding-block: 38px; gap: 42px; } .title { font-size: clamp(3.2rem, 13vw, 4.5rem); } .composition { transform: none; margin-right: 8px; } .storyFrame p { font-size: 3.5rem; } .sectionHeading, .awarenessGrid, .remixOutput { grid-template-columns: 1fr; gap: 25px; } .learningRow { grid-template-columns: 25px 1fr; gap: 14px; } .learningRow > div:last-child { grid-column: 2; } .learningRow h3 { font-size: 23px; } .brief { grid-template-columns: 1fr; padding: 23px; } .brief .note { grid-column: 1; } .formatButtons { grid-template-columns: 1fr 1fr; } .formatButtons button { min-height: 66px; font-size: 11px; padding: 14px; } .formatButtons button:nth-child(2) { border-right: 0; } .formatButtons button:nth-child(-n+2) { border-bottom: 1px solid hsl(var(--foreground) / .2); } .remixOutput { padding: 26px 23px; min-height: 0; } .awarenessGrid { margin-top: 30px; gap: 35px; } }
 /* The Academy has its own art direction; all rules stay inside this CSS module. */
 .studio { --studio-lilac: #d8c8f5; --studio-peach: #ffba98; }
 .canvasWrap { position: relative; padding: 12px 12px 20px 0; min-width: 0; }
@@ -91,8 +90,6 @@
 .canvasControls button[aria-pressed="true"] { background: #405a45; }
 .canvasControls button:hover { background: #4a6550; }
 .canvasControls button:focus-visible { outline-color: var(--studio-accent); }
-.subjectStrip span { display: inline-flex; align-items: center; gap: 16px; }
-.subjectStrip span::before { content: '+'; color: hsl(var(--primary)); font-size: 18px; }
 .learningRow { transition: padding 180ms ease, background 180ms ease; }
 .learningRow:hover { background: hsl(var(--foreground) / .025); padding-inline: 12px; }
 .number { display: flex; justify-content: center; align-items: center; width: 35px; height: 35px; border-radius: 50%; background: var(--studio-lilac); color: var(--studio-ink); }
@@ -133,7 +130,7 @@
 .remixDetails dl { margin-top: 26px; border-top: 1px solid hsl(var(--foreground) / .2); padding-top: 22px; }
 .remixDetails .remixHook { margin-top: 14px; }
 @media (max-width: 900px) { .orbitStamp { width: 76px; height: 76px; font-size: 9px; right: -3px; } .remixOutput { gap: 30px; padding: 35px 25px; } .contentMockup { padding: 20px; } .contentMockup > p { font-size: 2.8rem; } .contentMockup[data-format="1"] > p { font-size: 2.4rem; } }
-@media (max-width: 640px) { .canvasWrap { padding-right: 4px; margin-top: 12px; } .orbitStamp { right: -2px; top: -27px; } .canvasSticker { right: 15px; padding: 11px 15px; } .canvasControls button { font-size: 10px; min-height: 75px; } .subjectStrip span { gap: 7px; } .subjectStrip { gap: 9px 17px; } .number { width: 25px; height: 25px; font-size: 9px; } .learningRow:hover { padding-inline: 0; } .remixOutput { grid-template-columns: 1fr; padding: 35px 23px; gap: 35px; } .contentMockup { min-height: 300px; } .contentMockup > p { font-size: 3rem; } .contentMockup[data-format="2"] { min-height: 330px; } }
+@media (max-width: 640px) { .canvasWrap { padding-right: 4px; margin-top: 12px; } .orbitStamp { right: -2px; top: -27px; } .canvasSticker { right: 15px; padding: 11px 15px; } .canvasControls button { font-size: 10px; min-height: 75px; } .number { width: 25px; height: 25px; font-size: 9px; } .learningRow:hover { padding-inline: 0; } .remixOutput { grid-template-columns: 1fr; padding: 35px 23px; gap: 35px; } .contentMockup { min-height: 300px; } .contentMockup > p { font-size: 3rem; } .contentMockup[data-format="2"] { min-height: 330px; } }
 @media (prefers-reduced-motion: reduce) { .studio *, .studio *::before, .studio *::after { animation: none !important; transition: none !important; } }
 .studioNav { display: flex; flex-wrap: wrap; gap: 10px 24px; padding-top: 18px; font: 11px/1.8 monospace; }
 .studioNav a { color: hsl(var(--muted-foreground)); border-bottom: 1px solid transparent; }
@@ -275,3 +272,9 @@
 .trackFoot .output { margin-top: 8px; margin-bottom: 18px; }
 @media (max-width: 900px) { .trackGrid { grid-template-columns: 1fr; } }
 @media (max-width: 480px) { .trackHead, .trackFoot { padding-inline: 21px; } .trackTopics { grid-template-columns: 1fr; padding-inline: 21px; } }
+
+/* Tab pill glide: the colour of the pill that slides to the chosen option. */
+.formatButtons, .sprintButtons { --glide-bg: var(--studio-ink); }
+.sprintButtons { background: hsl(var(--background)); }
+.earnChoices { --glide-bg: var(--studio-accent); }
+.pathChoices > div { --glide-bg: var(--studio-lilac); }

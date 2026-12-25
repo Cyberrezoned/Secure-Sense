@@ -20,7 +20,7 @@ export function LearningPath() {
     <div className={styles.pathFinder}>
       <div className={styles.pathChoices}>
         <p className={styles.kicker}>Choose what you want to work on</p>
-        <div role="group" aria-label="Your learning goal">{paths.map((path, index) => <button key={path.goal} type="button" aria-pressed={goal === index} onClick={() => setGoal(index)}><span>{path.goal}</span>{goal === index ? <Check size={17} aria-hidden="true" /> : <ArrowDownRight size={17} aria-hidden="true" />}</button>)}</div>
+        <div role="group" data-glide aria-label="Your learning goal">{paths.map((path, index) => <button key={path.goal} type="button" aria-pressed={goal === index} onClick={() => setGoal(index)}><span>{path.goal}</span>{goal === index ? <Check size={17} aria-hidden="true" /> : <ArrowDownRight size={17} aria-hidden="true" />}</button>)}</div>
         <label className={styles.fieldLabel} htmlFor="studio-experience">Where are you starting?</label>
         <select id="studio-experience" value={experience} onChange={event => setExperience(event.target.value)}><option>Starting out</option><option>Already creating</option></select>
       </div>
@@ -28,7 +28,7 @@ export function LearningPath() {
         <p className={styles.kicker}>Your suggested practice path / {experience}</p><h3>{active.title}</h3><p>{active.focus}</p>
         <ol>{active.steps.map((step, i) => <li key={step}><span>0{i + 1}</span>{step}</li>)}</ol>
         <div className={styles.pathProject}><span className={styles.kicker}>{experience === 'Starting out' ? 'Your first practice project' : 'Your next improvement'}</span><p>{experience === 'Starting out' ? active.project : active.next}</p></div>
-        <a href={goal === 3 ? "#earn" : "#planner"} className={styles.primaryLink}>{goal === 3 ? "Compare ways to earn" : "Put it into a plan"} <ArrowRight size={17} aria-hidden="true" /></a>
+        <a href={goal === 3 ? "#earn" : "#planner"} className={styles.primaryLink} data-magnetic>{goal === 3 ? "Compare ways to earn" : "Put it into a plan"} <ArrowRight size={17} aria-hidden="true" /></a>
         <p className={styles.smallNote}>A self-guided starting point. This does not enroll you in a course.</p>
       </div>
     </div>

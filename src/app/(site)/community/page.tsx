@@ -4,6 +4,7 @@ import { ArrowRight, BookOpen, FileSearch, GraduationCap, Sparkles } from 'lucid
 import { CtaBanner } from '@/components/company/cta-banner';
 import { PageHero } from '@/components/company/page-hero';
 import { SectionHeading } from '@/components/company/section-heading';
+import { SaveCourse, SavedCourses } from '@/components/learn/save-course';
 import { ContentAnalysis } from '@/components/community/content-analysis';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
@@ -105,6 +106,8 @@ export default function CommunityPage() {
         </div>
       </section>
 
+      <SavedCourses kind="article" hrefBase="/community/blog" heading="Your saved articles" courses={articles.map(({ slug, title }) => ({ slug, title }))} />
+
       <section className="shell pb-20 md:pb-24">
         <SectionHeading
           eyebrow="Articles"
@@ -113,9 +116,10 @@ export default function CommunityPage() {
         />
         <div data-stagger className="mt-10 grid gap-6 md:grid-cols-2">
           {articles.map((article) => (
-            <Card key={article.slug} className="rounded-lg border-hairline bg-card/75">
-              <CardHeader>
+            <Card key={article.slug} data-tilt className="rounded-lg border-hairline bg-card/75">
+              <CardHeader className="flex-row items-start justify-between gap-3 space-y-0">
                 <CardTitle className="font-headline text-2xl">{article.title}</CardTitle>
+                <SaveCourse kind="article" slug={article.slug} title={article.title} />
               </CardHeader>
               <CardContent>
                 <p className="text-sm leading-7 text-muted-foreground">{article.summary}</p>

@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 import { Stage } from '@/components/three/stage';
-import { Button } from '@/components/ui/button';
+import { HoldButton } from '@/components/hold-button';
 
 export const metadata: Metadata = {
   title: 'Course Emails',
@@ -27,7 +27,7 @@ export default async function UnsubscribePage({ searchParams }: Props) {
         <>
           <p className="lede mt-5">Stop welcome, results, project review and reminder emails about your SuleZeen courses?</p>
           <form method="post" action={`/api/learn/unsubscribe?u=${encodeURIComponent(u)}&t=${encodeURIComponent(t)}`} className="mt-8">
-            <Button type="submit" size="lg">Stop course emails</Button>
+            <HoldButton>Stop course emails</HoldButton>
           </form>
         </>
       ) : (

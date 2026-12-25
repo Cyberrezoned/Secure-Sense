@@ -124,7 +124,7 @@ export function ProjectForm({ course }: { course: string }) {
         <Label htmlFor="project-notes">Notes for the reviewer</Label>
         <Textarea id="project-notes" rows={5} maxLength={4000} value={notes} onChange={event => setNotes(event.target.value)} />
       </div>
-      <Button type="submit" disabled={busy}>{busy ? 'Saving…' : user ? 'Submit for review' : 'Save my project'}</Button>
+      <Button type="submit" disabled={busy} data-progress={busy || undefined} className="progress-button data-[progress]:opacity-100">{busy ? 'Saving…' : user ? 'Submit for review' : 'Save my project'}</Button>
       <p className="text-sm font-semibold" role="status">{notice}</p>
     </form>
   );

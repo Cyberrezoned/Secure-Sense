@@ -40,7 +40,7 @@
 .sub-brand-name { display: block; font-size: 1.375rem; font-weight: 700; line-height: 1.1; letter-spacing: -.035em; }
 
 /* 3D card tilt (see components/tilt-layer.tsx). Flat until a mouse is over the card. */
-[data-tilt] { position: relative; transform: perspective(1000px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)); transition: transform .5s cubic-bezier(.2, .8, .2, 1.2), box-shadow .5s ease; }
+[data-tilt] { position: relative; transform: perspective(1000px) rotateX(calc(var(--tilt-x, 0deg) + var(--scroll-tilt, 0deg))) rotateY(var(--tilt-y, 0deg)); transition: transform .5s cubic-bezier(.2, .8, .2, 1.2), box-shadow .5s ease; }
 /* Repeated attributes outrank the staggered reveal, so a hovered card follows the mouse at once. */
 [data-tilt][data-tilting][data-tilting] { transition: transform .12s ease-out, box-shadow .3s ease; transition-delay: 0s; box-shadow: 0 22px 40px -24px hsl(var(--foreground) / .35); z-index: 1; }
 [data-tilt]::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s ease; background: radial-gradient(420px circle at var(--shine-x, 50%) var(--shine-y, 50%), hsl(0 0% 100% / .22), transparent 45%); z-index: 2; }
@@ -58,4 +58,9 @@
 @keyframes card-swing-up {
   from { rotate: x 24deg; translate: 0 48px; scale: .94; }
   to { rotate: x 0deg; translate: 0 0; scale: 1; }
+}
+
+/* Velocity tilt for list rows: they lean back while the page scrolls fast (value set by tilt-layer.tsx). */
+@media (prefers-reduced-motion: no-preference) {
+  [data-swing] { transform: perspective(1000px) rotateX(var(--scroll-tilt, 0deg)); transition: transform .5s cubic-bezier(.2, .8, .2, 1.2); }
 }

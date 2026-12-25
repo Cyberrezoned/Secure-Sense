@@ -231,11 +231,7 @@ export function ProductReel() {
 
   return (
     <section className="shell pb-14 lg:pb-20" aria-labelledby="product-reel-heading">
-      <div className="flex flex-wrap items-end justify-between gap-4 border-t border-foreground/20 pt-4">
-        <p className="section-index">Our businesses</p>
-        <p className="font-code text-[0.625rem] uppercase tracking-widest text-muted-foreground">Logistics / Cybersecurity / Academy</p>
-      </div>
-      <h2 id="product-reel-heading" className="mt-6 max-w-3xl text-3xl font-medium leading-tight sm:text-4xl">See what we build.</h2>
+      <h2 id="product-reel-heading" className="border-t border-foreground/20 pt-10 max-w-3xl text-3xl font-medium leading-tight sm:text-4xl">See what we build.</h2>
 
       <div ref={stage} className="relative mt-8 aspect-[4/5] overflow-hidden rounded-lg border border-hairline shadow-sm sm:aspect-[16/9]" aria-hidden="true">
         <motion.div key={scene.id} className="absolute inset-0" initial={reduced ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.45 }}>

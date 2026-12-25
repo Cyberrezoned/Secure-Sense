@@ -72,7 +72,7 @@ export function QuizForm({ course, module, step, questions, nextHref, nextLabel 
         </fieldset>
       ))}
       <div className="mt-8 flex flex-wrap items-center gap-4">
-        <Button type="submit" size="lg" disabled={pending || answers.includes(-1)}>{pending ? 'Checking…' : 'Check my answers'}</Button>
+        <Button type="submit" size="lg" disabled={pending || answers.includes(-1)} data-progress={pending || undefined} className="progress-button data-[progress]:opacity-100">{pending ? 'Checking…' : 'Check my answers'}</Button>
         {graded?.passed ? <Button asChild size="lg" variant="outline"><Link href={nextHref}>{nextLabel}</Link></Button> : null}
       </div>
       <p className="mt-4 text-sm font-semibold" role="status">

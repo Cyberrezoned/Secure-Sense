@@ -64,7 +64,7 @@ function SubmitButton({ securityReview = false }: { securityReview?: boolean }) 
 
   // Both labels share one grid cell, so the button keeps its size while sending.
   return (
-    <Button type="submit" disabled={pending} className="grid h-12">
+    <Button type="submit" disabled={pending} data-progress={pending || undefined} className="progress-button grid h-12 disabled:opacity-100">
       <span className={pending ? 'invisible col-start-1 row-start-1' : 'col-start-1 row-start-1'}>
         {securityReview ? 'Email my call request' : 'Send enquiry by email'}
       </span>

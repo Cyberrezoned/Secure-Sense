@@ -52,7 +52,7 @@ export default function LogisticsPage() {
             </div>
           </div>
           <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
-            <Button asChild size="lg"><Link href="/logistics/contact">Talk to our team<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link></Button>
+            <Button asChild size="lg" data-magnetic><Link href="/logistics/contact">Talk to our team<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link></Button>
             <a href={SULEZEEN_MVP_URL} className="text-link">Try the MVP<ArrowUpRight className="h-4 w-4" aria-hidden="true" /></a>
           </div>
           <Stage scene="route" className="mt-10 h-[320px] sm:h-[420px] lg:h-[500px]" />
@@ -63,7 +63,7 @@ export default function LogisticsPage() {
         <h2 id="capabilities-title" className="display-2 max-w-2xl">Three questions, answered on every trip.</h2>
         <dl data-stagger className="mt-10 grid gap-10 md:grid-cols-3 md:gap-8">
           {capabilities.map((item, index) => (
-            <div key={item.name} className="border-t-2 border-primary pt-6">
+            <div key={item.name} data-swing className="border-t-2 border-primary pt-6">
               <Stage scene={CAPABILITY_BADGES[index]} className="mb-2 h-[120px] w-[140px] -ml-3" />
               <dt className="text-sm font-semibold text-primary">{item.name}</dt>
               <dd className="mt-3 text-2xl font-medium leading-snug">{item.question}</dd>
@@ -97,7 +97,7 @@ export default function LogisticsPage() {
         </div>
         <dl data-stagger>
           {participants.map(participant => (
-            <div key={participant.name} className="grid gap-3 border-t border-hairline py-7 first:border-t-0 first:pt-0 sm:grid-cols-[11rem_1fr] sm:gap-8">
+            <div key={participant.name} data-swing className="grid gap-3 border-t border-hairline py-7 first:border-t-0 first:pt-0 sm:grid-cols-[11rem_1fr] sm:gap-8">
               <dt className="text-sm font-semibold">{participant.name}</dt>
               <dd>
                 <p className="text-xl font-medium leading-snug">{participant.action}</p>

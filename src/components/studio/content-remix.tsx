@@ -133,7 +133,7 @@ export function ContentRemix() {
   return (
     <div className={styles.remix}>
       <div className={styles.brief}><span className={styles.kicker}>Example brief / Cyber awareness</span><p>Help a new creator recognise a suspicious brand collaboration.</p><span className={styles.note}>Illustrative content plan</span></div>
-      <div className={styles.formatButtons} role="group" aria-label="Choose a content format">
+      <div className={styles.formatButtons} data-glide role="group" aria-label="Choose a content format">
         {formats.map((format, index) => (
           <button key={format.name} type="button" aria-pressed={selected === index} aria-controls="remix-output" onClick={() => select(index)}>
             {format.name}<ArrowUpRight size={15} aria-hidden="true" />

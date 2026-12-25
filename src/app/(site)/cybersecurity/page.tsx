@@ -80,7 +80,7 @@ export default function CybersecurityPage() {
             <h1 id="security-title">Security testing, compliance and engineering for Nigerian organisations</h1>
             <p className={styles.lead}>ZeenTheCyber helps banks, fintechs and growing businesses find security weaknesses, fix them, and show the evidence to customers, auditors and regulators.</p>
             <div className={styles.actions}>
-              <Link href={SECURITY_CONTACT_PATH} className={styles.button}>Contact our team</Link>
+              <Link href={SECURITY_CONTACT_PATH} className={styles.button} data-magnetic>Contact our team</Link>
               <a href="#services" className={styles.buttonQuiet}>View services and pricing</a>
             </div>
           </div>
@@ -116,7 +116,7 @@ export default function CybersecurityPage() {
             <Stage scene="icon-lock" className="mt-6 h-[150px] w-[170px] -ml-3" />
           </div>
           <ol className={`${styles.rows} ${styles.numbered}`}>
-            {stages.map(stage => <li key={stage.name}><h3>{stage.name}</h3><p>{stage.text}</p></li>)}
+            {stages.map(stage => <li key={stage.name} data-swing><h3>{stage.name}</h3><p>{stage.text}</p></li>)}
           </ol>
         </div>
         <div className={`shell ${styles.split}`}>

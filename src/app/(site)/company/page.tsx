@@ -31,7 +31,7 @@ export default function CompanyPage() {
           <h2 className="display-2">Three businesses, each with one focus.</h2>
           <div data-stagger="fade" className="mt-10 border-t border-hairline">
             {businesses.map(item => (
-              <article key={item.name} className="grid gap-6 border-b border-hairline py-10 md:grid-cols-[1fr_1.4fr] md:gap-12 lg:py-12">
+              <article key={item.name} data-swing className="grid gap-6 border-b border-hairline py-10 md:grid-cols-[1fr_1.4fr] md:gap-12 lg:py-12">
                 <div>
                   <Stage scene={BADGES[item.href]} className="h-[130px] w-[150px] -ml-3" />
                   <h3 className="max-w-sm font-headline text-2xl font-semibold leading-tight md:text-3xl"><CyberText>{item.name}</CyberText></h3>
@@ -60,8 +60,7 @@ export default function CompanyPage() {
 
       <section data-reveal="fade" className="shell editorial-section grid gap-8 md:grid-cols-[1.4fr_1fr] md:items-end">
         <div>
-          <p className="section-index">Work with SuleZeen</p>
-          <h2 className="mt-5 max-w-xl font-headline text-3xl font-semibold leading-tight md:text-4xl">Talk to the group.</h2>
+          <h2 className="max-w-xl font-headline text-3xl font-semibold leading-tight md:text-4xl">Talk to the group.</h2>
         </div>
         <div className="md:justify-self-end">
           <Link href="/contact" className="text-link">Contact us<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>

@@ -10,7 +10,6 @@ import { pageMetadata } from '@/lib/page-metadata';
 
 type ProjectPageProps = { params: Promise<{ course: string }> };
 
-export const dynamicParams = false;
 export const generateStaticParams = () => courses.map(course => ({ course: course.slug }));
 
 export async function generateMetadata({ params }: ProjectPageProps): Promise<Metadata> {

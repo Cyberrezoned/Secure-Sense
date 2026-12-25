@@ -13,7 +13,6 @@ import { SITE_URL } from '@/lib/site';
 
 type ServicePageProps = { params: Promise<{ service: string }> };
 
-export const dynamicParams = false;
 export const generateStaticParams = () => securityServices.map(service => ({ service: service.slug }));
 
 export async function generateMetadata({ params }: ServicePageProps): Promise<Metadata> {
@@ -64,7 +63,7 @@ export default async function SecurityServicePage({ params }: ServicePageProps) 
               <h1 id="service-title">{service.name}</h1>
               <p className={styles.lead}>{service.summary}</p>
               <div className={styles.actions}>
-                <Link href={SECURITY_CONTACT_PATH} className={styles.button}>Contact our team</Link>
+                <Link href={SECURITY_CONTACT_PATH} className={styles.button} data-magnetic>Contact our team</Link>
                 <a href={emailLink} className={styles.buttonQuiet}>Email your requirements</a>
               </div>
             </div>
@@ -87,7 +86,7 @@ export default async function SecurityServicePage({ params }: ServicePageProps) 
             <Stage scene="icon-clipboard" className="mt-6 h-[150px] w-[170px] -ml-3" />
           </div>
           <ol className={`${styles.rows} ${styles.numbered}`}>
-            {service.phases.map(phase => <li key={phase.title}><h3>{phase.title}</h3><p>{phase.text}</p></li>)}
+            {service.phases.map(phase => <li key={phase.title} data-swing><h3>{phase.title}</h3><p>{phase.text}</p></li>)}
           </ol>
         </div>
       </section>

@@ -40,7 +40,7 @@ export function EnquiryPage({ brand, name, title, description, formTitle, formDe
         scene="mail"
         actions={
           <>
-            <Button asChild size="lg"><a href="#engagement-form">Send an enquiry<ArrowRight className="h-4 w-4" aria-hidden="true" /></a></Button>
+            <Button asChild size="lg" data-magnetic><a href="#engagement-form">Send an enquiry<ArrowRight className="h-4 w-4" aria-hidden="true" /></a></Button>
             <Button asChild variant="outline" size="lg"><a href={ways[0].href}>Message us on WhatsApp</a></Button>
           </>
         }
@@ -49,7 +49,7 @@ export function EnquiryPage({ brand, name, title, description, formTitle, formDe
       <section className="shell py-14 md:py-16" aria-label="Ways to reach us">
         <dl data-stagger className="grid gap-8 md:grid-cols-3">
           {ways.map(way => (
-            <div key={way.term} className="border-t-2 border-primary pt-5">
+            <div key={way.term} data-swing className="border-t-2 border-primary pt-5">
               <Stage scene={way.badge} className="mb-1 h-[110px] w-[130px] -ml-3" />
               <dt className="font-semibold">{way.term}</dt>
               <dd className="mt-2 text-sm leading-7 text-muted-foreground">{way.text}</dd>
